@@ -1,0 +1,408 @@
+[
+  {
+    "startMs": 0,
+    "endMs": 2250,
+    "text": "Ủa, mình vừa mơ gì nhỉ?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 2250,
+    "endMs": 3520,
+    "text": "Thử hình dung nhé.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 3520,
+    "endMs": 5100,
+    "text": "Lúc chuông báo thức vừa reo,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 5100,
+    "endMs": 6660,
+    "text": "bạn còn nhớ rõ mồn một.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 6660,
+    "endMs": 9110,
+    "text": "Giữa sân trường cũ\ncó hẳn một cái chợ nổi.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 9110,
+    "endMs": 12340,
+    "text": "Bạn ngồi trên xuồng,\nhai tay bưng hai bát bún riêu.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 12340,
+    "endMs": 14810,
+    "text": "Còn người ngồi đối diện\nlà ai ấy nhỉ?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 14810,
+    "endMs": 17850,
+    "text": "Đến lúc đánh răng,\nbạn quên luôn cả cái chợ.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 17850,
+    "endMs": 21260,
+    "text": "Chỉ còn cảm giác là vừa\ngặp lại một người mình nhớ lắm.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 21260,
+    "endMs": 25180,
+    "text": "Sao một giấc mơ sống động\nđến thế lại biến mất nhanh vậy?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 25180,
+    "endMs": 28280,
+    "text": "Sáng nay bạn cầm tuýp kem\nđánh răng bằng tay nào?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 28280,
+    "endMs": 30250,
+    "text": "Bạn có thể đoán\ntheo thói quen.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 30250,
+    "endMs": 33070,
+    "text": "Nhưng bạn có nhớ đúng\nkhoảnh khắc ấy không?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 33070,
+    "endMs": 34350,
+    "text": "Ngay cả khi tỉnh táo,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 34350,
+    "endMs": 36400,
+    "text": "đâu phải chuyện gì\nmình vừa trải qua",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 36400,
+    "endMs": 38430,
+    "text": "cũng kịp ghi sâu vào trí nhớ.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 38430,
+    "endMs": 40000,
+    "text": "Với giấc mơ,\ncác nhà khoa học",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 40000,
+    "endMs": 42890,
+    "text": "vẫn đang tìm hiểu vì sao\nmình lại dễ quên đến vậy.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 42890,
+    "endMs": 45750,
+    "text": "Trước hết, mình có kịp\nghi nhớ giấc mơ không?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 45750,
+    "endMs": 47140,
+    "text": "Và nếu đã ghi nhớ rồi,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 47140,
+    "endMs": 49880,
+    "text": "sao có lúc cố mãi\nvẫn chẳng nhớ ra?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 49880,
+    "endMs": 51650,
+    "text": "Trong các nghiên cứu\nvề giấc ngủ,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 51650,
+    "endMs": 53520,
+    "text": "người ta thường đánh thức\nngười tham gia",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 53520,
+    "endMs": 56180,
+    "text": "ngay trong đêm để hỏi\nhọ vừa mơ thấy gì.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 56180,
+    "endMs": 58760,
+    "text": "Nếu đợi đến sáng\nmà họ bảo chẳng nhớ gì,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 58760,
+    "endMs": 60500,
+    "text": "làm sao biết được\nhọ không mơ,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 60500,
+    "endMs": 62400,
+    "text": "hay có mơ mà đã quên?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 62400,
+    "endMs": 64400,
+    "text": "Một cách giải thích\nlà lúc vừa tỉnh,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 64400,
+    "endMs": 66640,
+    "text": "ký ức về giấc mơ\ncòn mong manh.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 66640,
+    "endMs": 67750,
+    "text": "Nếu nhẩm lại ngay,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 67750,
+    "endMs": 70760,
+    "text": "mình có dịp nối từng chi tiết\nthành một câu chuyện.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 70760,
+    "endMs": 74290,
+    "text": "Nhờ vậy, mình có thể giữ được\ncâu chuyện ấy lâu hơn.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 74290,
+    "endMs": 75910,
+    "text": "Nhưng thường thì\nvừa mở mắt,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 75910,
+    "endMs": 77380,
+    "text": "bạn đã với lấy điện thoại.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 77380,
+    "endMs": 78340,
+    "text": "Mấy giờ rồi?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 78340,
+    "endMs": 79440,
+    "text": "Trời còn mưa không?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 79440,
+    "endMs": 81130,
+    "text": "Hôm nay phải mang\ntheo những gì?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 81130,
+    "endMs": 82750,
+    "text": "Mải lo từng ấy việc,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 82750,
+    "endMs": 85080,
+    "text": "bạn chẳng còn dịp nào\nđể nhẩm lại giấc mơ",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 85080,
+    "endMs": 86920,
+    "text": "trước khi nó nhạt dần.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 86920,
+    "endMs": 90190,
+    "text": "Thế còn những chi tiết\nđã kịp ghi vào trí nhớ?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 90190,
+    "endMs": 91840,
+    "text": "Ngoài đời, bước vào lớp cũ,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 91840,
+    "endMs": 93470,
+    "text": "nhìn thấy cái bàn cuối dãy,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 93470,
+    "endMs": 95610,
+    "text": "bạn có thể nhớ ra\nbao nhiêu chuyện.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 95610,
+    "endMs": 97470,
+    "text": "Nhưng biết tìm đâu ra\ncái chợ nổi",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 97470,
+    "endMs": 99550,
+    "text": "giữa sân trường\nđể mà quay lại?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 99550,
+    "endMs": 102020,
+    "text": "Rồi bạn đi ngang\nhàng bún riêu đầu ngõ.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 102020,
+    "endMs": 103600,
+    "text": "Mùi hành phi vừa thoảng qua,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 103600,
+    "endMs": 104900,
+    "text": "tự nhiên bạn nhớ ra.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 104900,
+    "endMs": 106750,
+    "text": "À, bát thứ hai là của bà.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 106750,
+    "endMs": 108050,
+    "text": "Bà đang bẻ đôi cái quẩy,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 108050,
+    "endMs": 109640,
+    "text": "thả một nửa vào bát mình,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 109640,
+    "endMs": 111500,
+    "text": "y như hồi mình còn bé.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 111500,
+    "endMs": 114480,
+    "text": "Hóa ra đôi khi,\nmột phần giấc mơ vẫn còn đó.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 114480,
+    "endMs": 117410,
+    "text": "Mình chỉ thiếu một manh mối\nđể tìm lại thôi.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 117410,
+    "endMs": 119220,
+    "text": "Bạn đã bao giờ\nchợt nhớ lại",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 119220,
+    "endMs": 121080,
+    "text": "một giấc mơ\ngiữa ban ngày chưa?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 121080,
+    "endMs": 122730,
+    "text": "Điều gì đã gợi bạn nhớ lại?",
+    "timestampMs": null,
+    "confidence": null
+  }
+]

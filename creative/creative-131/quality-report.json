@@ -1,0 +1,245 @@
+{
+  "status": "needs_review",
+  "checks": {
+    "narrative_alignment": true,
+    "background_relevance": true,
+    "composition": true,
+    "motion": true,
+    "subtitles": true,
+    "audio": false,
+    "timeline": true,
+    "visual_evidence_inspected": true
+  },
+  "inspected_scenes": [
+    "axis",
+    "atlas",
+    "fracture",
+    "rumour",
+    "ellipse",
+    "archive",
+    "lens",
+    "galileo",
+    "depth",
+    "exchange",
+    "eye",
+    "summit",
+    "wanderer",
+    "reflection",
+    "self",
+    "speck",
+    "inward",
+    "open",
+    "revision",
+    "question",
+    "return",
+    "reply"
+  ],
+  "blocking_issues": [
+    "Listening verification of voice intelligibility and music audibility in the composition remains outstanding.",
+    "Node failed at startup (0xC0000142) for lint and composition listing. Bundled Chromium failed to capture a test image. Compilation, runtime registration and native Remotion frame appearance remain unverified.",
+    "Editorial review required for claims about Kepler being blind from childhood, seeing Andromeda, a printing house and erroneous maps, and the characterization of Galileo and the Church. The script also conflates apparent planetary motion and distance. Canonical speech preserved."
+  ],
+  "limitations": [
+    "Estimated phrase timing reviewed against the caption schedule and waveform around scene boundaries. No word-level alignment.",
+    "Still and consecutive-frame inspection only. No playback. The local Python renderer uses the actual PNG layers, motion samples, font outlines and captions but approximates CSS and browser text rendering.",
+    "The observer is a stationary illustration. No walking or articulated movement occurs. No external fact checking."
+  ],
+  "evidence": [
+    "creative/creative-131/review.png",
+    "creative/creative-131/type-review.png",
+    "creative/creative-131/cuts.png",
+    "creative/creative-131/sequence.png",
+    "creative/creative-131/sheet0.png",
+    "creative/creative-131/sheet6.png",
+    "creative/creative-131/sheet12.png",
+    "creative/creative-131/sheet18.png"
+  ],
+  "preview_method": "review.png has two scenes per row, each at local frames 0, 11, midpoint, length minus 9 and last. cuts.png shows consecutive local frames 0 through 9 of every incoming scene and exchange frames 67 through 76. type-review.png shows atlas, lens and summit.",
+  "timing_method": "estimated",
+  "duration_frames": 4393,
+  "fps": 30,
+  "validation": "All 22 contiguous intervals and 80 caption cues cover the canonical text in order. No gaps. Local Arial Bold and Times New Roman Bold cover all NFC text. Widest subtitle line measures 508 of 612 px.",
+  "audio_measurements": "Both PCM WAVs are 24 kHz mono, 3514320 samples, 146.43 s. Root audio starts at frame zero. Narration at 1.0 measures -19.62 dBFS RMS. Original instrumental meridian.wav at 0.115 measures -32.69 dBFS RMS. Offline summed peak 0.8295. The score uses a developing D minor motif, plucked notes, sustained harmony and fades.",
+  "changes": [
+    "Regrouped split Vietnamese phrases and names in captions.",
+    "Corrected solar focus in ellipse and revision, telescope aim in lens and magnifier clearance in inward."
+  ],
+  "scene_review": [
+    {
+      "id": "axis",
+      "frames": [
+        0,
+        236
+      ],
+      "note": "Sun circles a stationary Earth under the opening question."
+    },
+    {
+      "id": "atlas",
+      "frames": [
+        237,
+        529
+      ],
+      "note": "Parchment places the Moon and Mars around Earth."
+    },
+    {
+      "id": "fracture",
+      "frames": [
+        530,
+        603
+      ],
+      "note": "The chart splits on the question about collapse."
+    },
+    {
+      "id": "rumour",
+      "frames": [
+        604,
+        798
+      ],
+      "note": "The spiral is framed as a question. No purported witness is depicted."
+    },
+    {
+      "id": "ellipse",
+      "frames": [
+        799,
+        1032
+      ],
+      "note": "The mathematical diagram shows the planet tracking the ellipse with the Sun at a focus."
+    },
+    {
+      "id": "archive",
+      "frames": [
+        1033,
+        1277
+      ],
+      "note": "Separating charts compare models without depicting a purported discovery."
+    },
+    {
+      "id": "lens",
+      "frames": [
+        1278,
+        1426
+      ],
+      "note": "The telescope turns toward the star as the narrative shifts to observation."
+    },
+    {
+      "id": "galileo",
+      "frames": [
+        1427,
+        1659
+      ],
+      "note": "Jupiter and its moons represent observation. The image does not establish the Church claim."
+    },
+    {
+      "id": "depth",
+      "frames": [
+        1660,
+        1880
+      ],
+      "note": "The widening galaxy field is a metaphor for scale, not a seventeenth-century eyepiece view."
+    },
+    {
+      "id": "exchange",
+      "frames": [
+        1881,
+        2046
+      ],
+      "note": "Earth yields the center to the Sun. The label changes during the handoff."
+    },
+    {
+      "id": "eye",
+      "frames": [
+        2047,
+        2292
+      ],
+      "note": "The globe in the iris ties belief to the limits of sight."
+    },
+    {
+      "id": "summit",
+      "frames": [
+        2293,
+        2498
+      ],
+      "note": "Fixed lights appear over a stationary observer grounded on the ridge."
+    },
+    {
+      "id": "wanderer",
+      "frames": [
+        2499,
+        2713
+      ],
+      "note": "Successive planet positions make slow movement legible."
+    },
+    {
+      "id": "reflection",
+      "frames": [
+        2714,
+        2901
+      ],
+      "note": "The moving highlight shifts attention to perception."
+    },
+    {
+      "id": "self",
+      "frames": [
+        2902,
+        3077
+      ],
+      "note": "The displaced rings move the center away from the observer."
+    },
+    {
+      "id": "speck",
+      "frames": [
+        3078,
+        3392
+      ],
+      "note": "Earth shrinks to a point in the star field."
+    },
+    {
+      "id": "inward",
+      "frames": [
+        3393,
+        3550
+      ],
+      "note": "The magnifier scans the chart and stays clear of the caption."
+    },
+    {
+      "id": "open",
+      "frames": [
+        3551,
+        3696
+      ],
+      "note": "The diagram opens to reveal a spiral as inquiry begins."
+    },
+    {
+      "id": "revision",
+      "frames": [
+        3697,
+        3869
+      ],
+      "note": "The fading circle and emerging ellipse illustrate revision."
+    },
+    {
+      "id": "question",
+      "frames": [
+        3870,
+        4040
+      ],
+      "note": "Stars form a question mark during the invitation to question received ideas."
+    },
+    {
+      "id": "return",
+      "frames": [
+        4041,
+        4238
+      ],
+      "note": "The returning observer looks toward the moving light."
+    },
+    {
+      "id": "reply",
+      "frames": [
+        4239,
+        4392
+      ],
+      "note": "The meteor fades above the same ridge as the closing question holds."
+    }
+  ]
+}

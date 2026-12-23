@@ -1,0 +1,562 @@
+[
+  {
+    "text": "Hãy tưởng tượng\nmột thế giới nơi",
+    "startMs": 0,
+    "endMs": 1568,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Mặt Trời là một\nngôi sao xa vời",
+    "startMs": 1568,
+    "endMs": 3360,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "di chuyển trên bầu trời,",
+    "startMs": 3360,
+    "endMs": 4800,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "trong khi Trái Đất",
+    "startMs": 4800,
+    "endMs": 5811,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đứng im bất động\nở chính giữa.",
+    "startMs": 5811,
+    "endMs": 7900,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Đó là nhận thức của hầu hết",
+    "startMs": 7900,
+    "endMs": 9483,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "con người hàng\nnghìn năm trước.",
+    "startMs": 9483,
+    "endMs": 11160,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Họ vẽ những bản đồ",
+    "startMs": 11160,
+    "endMs": 12360,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "với Mặt Trăng và\nSao Hỏa quay quanh mình,",
+    "startMs": 12360,
+    "endMs": 14840,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "tin rằng địa cầu là\ntrung tâm của mọi thứ.",
+    "startMs": 14840,
+    "endMs": 17650,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nhưng tại sao niềm tin\nnày lại sụp đổ?",
+    "startMs": 17650,
+    "endMs": 20130,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Không phải vì một\nthí nghiệm trong phòng lab,",
+    "startMs": 20130,
+    "endMs": 22350,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "mà nhờ một\nngười đàn ông mù từ nhỏ",
+    "startMs": 22350,
+    "endMs": 24732,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đã nhìn thấy\nthiên hà Andromeda.",
+    "startMs": 24732,
+    "endMs": 26640,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Người mù tên Johannes Kepler",
+    "startMs": 26640,
+    "endMs": 28780,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "không thể nhìn thấy ánh sáng",
+    "startMs": 28780,
+    "endMs": 30460,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "nhưng ông vẫn vẽ ra quỹ đạo",
+    "startMs": 30460,
+    "endMs": 31812,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "của các hành tinh\ndựa trên toán học.",
+    "startMs": 31812,
+    "endMs": 34430,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Sau đó,",
+    "startMs": 34430,
+    "endMs": 35270,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "người ta tìm thấy\nnhà máy in của ông",
+    "startMs": 35270,
+    "endMs": 37345,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "nơi có chứa những\nbản đồ sai lầm,",
+    "startMs": 37345,
+    "endMs": 39510,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "cho thấy ông từng tin vào",
+    "startMs": 39510,
+    "endMs": 40890,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "mô hình Trái Đất ở giữa.",
+    "startMs": 40890,
+    "endMs": 42590,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nhưng điều khiến\nchúng ta giật mình",
+    "startMs": 42590,
+    "endMs": 44620,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "là cách nhân loại đã",
+    "startMs": 44620,
+    "endMs": 45703,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "chấp nhận sự thật sau này.",
+    "startMs": 45703,
+    "endMs": 47580,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Galileo không phải\nlà người đầu tiên",
+    "startMs": 47580,
+    "endMs": 49314,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "phát hiện ra các hành tinh\nquay quanh Mặt Trời",
+    "startMs": 49314,
+    "endMs": 52040,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "mà ông chỉ là người dám",
+    "startMs": 52040,
+    "endMs": 53276,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "công bố nó\ntrước mặt Giáo hội.",
+    "startMs": 53276,
+    "endMs": 55330,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Việc này xảy ra\nvào những năm 1600,",
+    "startMs": 55330,
+    "endMs": 58060,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "thời điểm con người\nbắt đầu hiểu",
+    "startMs": 58060,
+    "endMs": 59920,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "rằng vũ trụ rộng lớn",
+    "startMs": 59920,
+    "endMs": 60947,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "hơn nhiều\nso với tưởng tượng.",
+    "startMs": 60947,
+    "endMs": 62710,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Từ đó,",
+    "startMs": 62710,
+    "endMs": 63240,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "chúng ta chuyển từ tư duy\nđịa tâm sang nhật tâm,",
+    "startMs": 63240,
+    "endMs": 66020,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "mở ra kỷ nguyên\nkhoa học hiện đại.",
+    "startMs": 66020,
+    "endMs": 68240,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nhưng câu hỏi sâu xa hơn là",
+    "startMs": 68240,
+    "endMs": 69930,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "tại sao niềm tin sai lệch",
+    "startMs": 69930,
+    "endMs": 71458,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "này lại tồn tại lâu đến vậy?",
+    "startMs": 71458,
+    "endMs": 73510,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Đó là do giới hạn của\ntri thức thời bấy giờ.",
+    "startMs": 73510,
+    "endMs": 76420,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Khi con người\nnhìn lên bầu trời đêm,",
+    "startMs": 76420,
+    "endMs": 78340,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "họ thấy những điểm sáng\ndường như cố định,",
+    "startMs": 78340,
+    "endMs": 80960,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "tạo cảm giác\nTrái Đất không di chuyển.",
+    "startMs": 80960,
+    "endMs": 83290,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Sự thật là các hành tinh\nthực sự đang di chuyển",
+    "startMs": 83290,
+    "endMs": 85960,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "nhưng tốc độ rất chậm",
+    "startMs": 85960,
+    "endMs": 87470,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "khiến mắt thường khó",
+    "startMs": 87470,
+    "endMs": 88364,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "nhận biết được\nkhoảng cách khổng lồ.",
+    "startMs": 88364,
+    "endMs": 90460,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Và điều thú vị nhất là",
+    "startMs": 90460,
+    "endMs": 91600,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "niềm tin này không chỉ\nsai lầm về khoa học",
+    "startMs": 91600,
+    "endMs": 94420,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "mà còn phản ánh\ntâm lý con người.",
+    "startMs": 94420,
+    "endMs": 96750,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Chúng ta luôn có xu hướng",
+    "startMs": 96750,
+    "endMs": 98070,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đặt mình vào\ntrung tâm của câu chuyện,",
+    "startMs": 98070,
+    "endMs": 100150,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "dù đó là vũ trụ hay xã hội.",
+    "startMs": 100150,
+    "endMs": 102590,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Ngày nay,",
+    "startMs": 102590,
+    "endMs": 103440,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "khi chúng ta hiểu\nrằng Trái Đất",
+    "startMs": 103440,
+    "endMs": 105126,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "chỉ là một hành tinh\nnhỏ bé quay quanh",
+    "startMs": 105126,
+    "endMs": 106750,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "một ngôi sao trong\nvô vàn vũ trụ,",
+    "startMs": 106750,
+    "endMs": 109540,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "niềm tin cũ đã biến",
+    "startMs": 109540,
+    "endMs": 110697,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "thành bài học về\nkhiêm tốn trước tự nhiên.",
+    "startMs": 110697,
+    "endMs": 113100,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nhưng thay vì chỉ dừng lại\nở sự thật khoa học,",
+    "startMs": 113100,
+    "endMs": 115850,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "hãy nhìn sâu hơn\nvào ý nghĩa của nó.",
+    "startMs": 115850,
+    "endMs": 118380,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Sự sụp đổ của thuyết địa tâm",
+    "startMs": 118380,
+    "endMs": 119887,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "không phải là kết thúc",
+    "startMs": 119887,
+    "endMs": 120890,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "mà là khởi đầu cho\ntư duy phản biện.",
+    "startMs": 120890,
+    "endMs": 123220,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nó dạy chúng ta rằng",
+    "startMs": 123220,
+    "endMs": 124360,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "kiến thức\nkhông ngừng phát triển",
+    "startMs": 124360,
+    "endMs": 125810,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "và những niềm tin tưởng như",
+    "startMs": 125810,
+    "endMs": 127095,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "chắc chắn có thể\nbị thách thức.",
+    "startMs": 127095,
+    "endMs": 129010,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Và điều quan trọng nhất là",
+    "startMs": 129010,
+    "endMs": 130413,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "chúng ta cần dám đặt câu hỏi",
+    "startMs": 130413,
+    "endMs": 132020,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "thay vì chấp nhận\nnhững gì người lớn kể lại.",
+    "startMs": 132020,
+    "endMs": 134710,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Bây giờ,",
+    "startMs": 134710,
+    "endMs": 135500,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "bạn có bao giờ cảm thấy mình",
+    "startMs": 135500,
+    "endMs": 137171,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đang ở vị trí trung tâm",
+    "startMs": 137171,
+    "endMs": 138603,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "trong các vấn đề đang",
+    "startMs": 138603,
+    "endMs": 139797,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "xảy ra xung quanh không?",
+    "startMs": 139797,
+    "endMs": 141310,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Hãy viết vào phần bình luận",
+    "startMs": 141310,
+    "endMs": 142619,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "nếu bạn từng tin\nmột điều gì đó",
+    "startMs": 142619,
+    "endMs": 144365,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "quá mức về địa điểm\ncủa chính mình.",
+    "startMs": 144365,
+    "endMs": 146430,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

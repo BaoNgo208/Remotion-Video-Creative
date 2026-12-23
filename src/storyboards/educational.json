@@ -1,0 +1,134 @@
+{
+  "storyboard": {
+    "version": 1,
+    "theme": "dark-educational",
+    "locale": "vi-VN",
+    "scenes": [
+      {
+        "id": "rain-title",
+        "type": "title",
+        "durationInFrames": 74,
+        "eyebrow": "Toán học đời thường",
+        "title": "Một mái nhà hứng bao nhiêu mưa?",
+        "motif": "orbit",
+        "animation": {
+          "entrance": "spring",
+          "frames": 23
+        }
+      },
+      {
+        "id": "rain-question",
+        "type": "question",
+        "durationInFrames": 72,
+        "title": "10 mm mưa là nhiều hay ít?",
+        "prompt": "Hãy thử tính với mái nhà 24 m².",
+        "layout": "center",
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        },
+        "animation": {
+          "entrance": "reveal",
+          "frames": 19
+        }
+      },
+      {
+        "id": "rain-statistic",
+        "type": "statistic",
+        "durationInFrames": 105,
+        "eyebrow": "Mái nhà 24 m²",
+        "title": "10 mm mưa cho 240 lít",
+        "body": "Lượng nước lý thuyết, giả sử thu được toàn bộ nước mưa.",
+        "value": 240,
+        "unit": "L",
+        "bars": [
+          {
+            "label": "5 mm mưa",
+            "value": 120
+          },
+          {
+            "label": "10 mm mưa",
+            "value": 240
+          },
+          {
+            "label": "15 mm mưa",
+            "value": 360
+          }
+        ],
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        }
+      },
+      {
+        "id": "rain-comparison",
+        "type": "comparison",
+        "durationInFrames": 87,
+        "eyebrow": "Cùng trận mưa 10 mm",
+        "title": "Mái gấp đôi, nước gấp đôi",
+        "items": [
+          {
+            "label": "Mái 12 m²",
+            "value": 120
+          },
+          {
+            "label": "Mái 24 m²",
+            "value": 240
+          }
+        ],
+        "unit": "L",
+        "layout": "center",
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        },
+        "animation": {
+          "entrance": "scale"
+        }
+      },
+      {
+        "id": "rain-timeline",
+        "type": "timeline",
+        "durationInFrames": 105,
+        "eyebrow": "Đường đi của nước",
+        "title": "Từ mái xuống bể",
+        "events": [
+          {
+            "time": "Khi mưa rơi",
+            "label": "Mái nhà hứng nước."
+          },
+          {
+            "time": "Trong trận mưa",
+            "label": "Máng dẫn nước về ống thu."
+          },
+          {
+            "time": "Sau trận mưa",
+            "label": "Đọc lượng nước trong bể."
+          }
+        ],
+        "layout": "center",
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        }
+      },
+      {
+        "id": "rain-explanation",
+        "type": "explanation",
+        "durationInFrames": 99,
+        "eyebrow": "Cách tính",
+        "title": "Một milimét, một lít",
+        "points": [
+          "1 mm mưa trên 1 m² = 1 lít.",
+          "Nhân độ sâu mưa với diện tích mái chiếu bằng.",
+          "Thu thực tế có thể ít hơn do tràn hay rò rỉ."
+        ],
+        "layout": "center",
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        }
+      }
+    ]
+  }
+}

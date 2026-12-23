@@ -1,0 +1,479 @@
+{
+  "timing_method": "estimated",
+  "timing_detail": "Speech pauses measured in narration.wav with phrase boundaries interpolated by syllable group.",
+  "duration_frames": 3769,
+  "art_direction": {
+    "concept": "Orange glass as a witness to changing priorities",
+    "palette": [
+      "lunar graphite",
+      "burnt amber",
+      "ivory stock",
+      "Prussian blue",
+      "vermilion",
+      "oxidised steel"
+    ],
+    "graphic_language": "Cut paper relief, screenprint dots, spot-colour engravings and blue drafting lines. Restrained date type and white Vietnamese subtitles.",
+    "recurring_motifs": [
+      "glass bead to volcanic ejecta",
+      "orbit to finish line",
+      "boot sole to possible future footprint"
+    ],
+    "rhythm": "A slow discovery, quick newspaper cuts, industrial deceleration and a still question."
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "title": "A geological surprise",
+      "start_frame": 0,
+      "end_frame": 370,
+      "narration_excerpt": "Lên được Mặt Trăng rồi, sao lại dừng?\n\nTháng mười hai năm một nghìn chín trăm bảy mươi hai, nhà địa chất Harrison Schmitt đang đi bộ trên Mặt Trăng thì chợt thấy một vệt màu cam giữa bạt ngàn đất đá xám xịt.",
+      "visual_goal": "Read the tiniest shift in colour as a discovery.",
+      "shots": [
+        {
+          "id": "heel",
+          "start_frame": 0,
+          "end_frame": 83,
+          "narration_cue": "Lên được Mặt Trăng rồi, sao lại dừng?",
+          "shot_type": "Ground-level macro",
+          "composition": "Ribbed boot across the upper frame",
+          "background": "Dust plain",
+          "visual_action": "Heel lifts and grains arc away to expose rust",
+          "transition": "Cut wider"
+        },
+        {
+          "id": "ridge",
+          "start_frame": 83,
+          "end_frame": 257,
+          "narration_cue": "Tháng mười hai năm một nghìn chín trăm bảy mươi hai, nhà địa chất Harrison Schmitt đang đi bộ trên Mặt Trăng",
+          "shot_type": "Extreme wide",
+          "composition": "A sampling site below dark peaks",
+          "background": "Taurus–Littrow in sharp sidelight",
+          "visual_action": "Camera descends past a boulder toward a tool and trail",
+          "transition": "Follow the tool"
+        },
+        {
+          "id": "sample",
+          "start_frame": 257,
+          "end_frame": 370,
+          "narration_cue": "thì chợt thấy một vệt màu cam giữa bạt ngàn đất đá xám xịt.",
+          "shot_type": "Overhead detail",
+          "composition": "A steel scoop crosses a thin orange vein",
+          "background": "Broken grey soil",
+          "visual_action": "Blade slips into the vein and carries grains up",
+          "transition": "Match on grains"
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "title": "Glass and fire",
+      "start_frame": 370,
+      "end_frame": 959,
+      "narration_excerpt": "Khi các nhà khoa học soi mẫu đất ấy dưới kính hiển vi, họ thấy vô số hạt thủy tinh li ti. Đó là những giọt dung nham bắn lên rồi nguội đi trong một vụ phun trào núi lửa hàng tỷ năm trước.\n\nRõ ràng Mặt Trăng vẫn còn nhiều điều để khám phá. Vậy mà hơn nửa thế kỷ kể từ chuyến bay của A-pô-lô mười bảy, chưa ai đặt chân trở lại.",
+      "visual_goal": "Connect a microscopic object to an ancient eruption and an empty landscape.",
+      "shots": [
+        {
+          "id": "lab",
+          "start_frame": 370,
+          "end_frame": 463,
+          "narration_cue": "Khi các nhà khoa học soi mẫu đất ấy dưới kính hiển vi,",
+          "shot_type": "Laboratory close-up",
+          "composition": "Objective above glowing slide",
+          "background": "Dark optical bench",
+          "visual_action": "Lens closes on sample as aperture opens",
+          "transition": "Circular match"
+        },
+        {
+          "id": "glass",
+          "start_frame": 463,
+          "end_frame": 535,
+          "narration_cue": "họ thấy vô số hạt thủy tinh li ti.",
+          "shot_type": "Microscope POV",
+          "composition": "Translucent amber spheres at unequal depths",
+          "background": "Cream field in black iris",
+          "visual_action": "One bead fills the field",
+          "transition": "Match on glow"
+        },
+        {
+          "id": "fountain",
+          "start_frame": 535,
+          "end_frame": 713,
+          "narration_cue": "Đó là những giọt dung nham bắn lên rồi nguội đi trong một vụ phun trào núi lửa hàng tỷ năm trước.",
+          "shot_type": "Geological reconstruction",
+          "composition": "Spray above a low fissure",
+          "background": "Basalt ridges under black sky",
+          "visual_action": "A fan of molten droplets traces long ballistic arcs then darkens",
+          "transition": "Time cut"
+        },
+        {
+          "id": "valley",
+          "start_frame": 713,
+          "end_frame": 794,
+          "narration_cue": "Rõ ràng Mặt Trăng vẫn còn nhiều điều để khám phá.",
+          "shot_type": "Aerial panorama",
+          "composition": "Overlapping crater rims",
+          "background": "Moon in raking light",
+          "visual_action": "Sweep across crater floors to the terminator",
+          "transition": "Cut to broadcast"
+        },
+        {
+          "id": "television",
+          "start_frame": 794,
+          "end_frame": 959,
+          "narration_cue": "Vậy mà hơn nửa thế kỷ kể từ chuyến bay của A-pô-lô mười bảy, chưa ai đặt chân trở lại.",
+          "shot_type": "Over the sofa",
+          "composition": "Viewers facing a television",
+          "background": "Lamplit sitting room",
+          "visual_action": "A lander dwindles on the tube and picture collapses into a line",
+          "transition": "Black to paper"
+        }
+      ]
+    },
+    {
+      "id": "scene-03",
+      "title": "The missing journeys",
+      "start_frame": 959,
+      "end_frame": 1152,
+      "narration_excerpt": "Thật ra, hai năm trước khi Schmitt tìm thấy vệt đất ấy, những chuyến bay tiếp theo đã bị gạch khỏi kế hoạch.",
+      "visual_goal": "Place the cancellation before the last landing.",
+      "shots": [
+        {
+          "id": "dates",
+          "start_frame": 959,
+          "end_frame": 1058,
+          "narration_cue": "Thật ra, hai năm trước khi Schmitt tìm thấy vệt đất ấy,",
+          "shot_type": "Print montage",
+          "composition": "Two dated leaves on one axis",
+          "background": "Newsprint and binder holes",
+          "visual_action": "Peel back December 1972 to reveal 1970 beside it",
+          "transition": "Cut on rule"
+        },
+        {
+          "id": "routes",
+          "start_frame": 1058,
+          "end_frame": 1152,
+          "narration_cue": "những chuyến bay tiếp theo đã bị gạch khỏi kế hoạch.",
+          "shot_type": "Editorial diagram",
+          "composition": "Three projected flight arcs",
+          "background": "Ink map between two worlds",
+          "visual_action": "Red strokes cut the arcs and ink vanishes",
+          "transition": "Pages reverse"
+        }
+      ]
+    },
+    {
+      "id": "scene-04",
+      "title": "A race in print",
+      "start_frame": 1152,
+      "end_frame": 1758,
+      "narration_excerpt": "Chuyện bắt đầu vào năm một nghìn chín trăm sáu mươi mốt. Liên Xô vừa đưa người đầu tiên bay vào vũ trụ. Chỉ hơn một tháng sau, Tổng thống Mỹ Kennedy đặt ra mục tiêu đưa người lên Mặt Trăng rồi trở về an toàn trước khi thập niên ấy kết thúc.\n\nĐể vượt lên trong cuộc đua vào vũ trụ, Mỹ sẵn sàng chi những khoản tiền khổng lồ cho chương trình A-pô-lô.",
+      "visual_goal": "Show the political pledge and the resources behind it.",
+      "shots": [
+        {
+          "id": "press",
+          "start_frame": 1152,
+          "end_frame": 1235,
+          "narration_cue": "Chuyện bắt đầu vào năm một nghìn chín trăm sáu mươi mốt.",
+          "shot_type": "Newspaper cascade",
+          "composition": "Large year in a broadside",
+          "background": "Stacked halftone pages",
+          "visual_action": "Earlier years turn over to 1961",
+          "transition": "Cut along diagonal"
+        },
+        {
+          "id": "orbit",
+          "start_frame": 1235,
+          "end_frame": 1320,
+          "narration_cue": "Liên Xô vừa đưa người đầu tiên bay vào vũ trụ.",
+          "shot_type": "Orbital poster",
+          "composition": "Spherical spacecraft above curved horizon",
+          "background": "Red sky and engraved Earth",
+          "visual_action": "Craft follows white orbit around Earth",
+          "transition": "Cut to microphones"
+        },
+        {
+          "id": "pledge",
+          "start_frame": 1320,
+          "end_frame": 1418,
+          "narration_cue": "Chỉ hơn một tháng sau, Tổng thống Mỹ Kennedy đặt ra mục tiêu",
+          "shot_type": "Low angle",
+          "composition": "Cluster of chrome microphones",
+          "background": "Striped drapery and rostrum",
+          "visual_action": "Move past microphones to reveal the Moon",
+          "transition": "Match on Moon"
+        },
+        {
+          "id": "return",
+          "start_frame": 1418,
+          "end_frame": 1568,
+          "narration_cue": "đưa người lên Mặt Trăng rồi trở về an toàn trước khi thập niên ấy kết thúc.",
+          "shot_type": "Mission diagram",
+          "composition": "Moon high right and Earth low left",
+          "background": "Blue ephemeris",
+          "visual_action": "Draw outbound and return legs in sequence",
+          "transition": "Cut to launch"
+        },
+        {
+          "id": "gantry",
+          "start_frame": 1568,
+          "end_frame": 1637,
+          "narration_cue": "Để vượt lên trong cuộc đua vào vũ trụ,",
+          "shot_type": "Vertical tracking shot",
+          "composition": "Rocket on pad beside red tower",
+          "background": "Morning launch range",
+          "visual_action": "Tower slips downward as engine ignites and rocket clears frame",
+          "transition": "Cut to engraving"
+        },
+        {
+          "id": "funding",
+          "start_frame": 1637,
+          "end_frame": 1758,
+          "narration_cue": "Mỹ sẵn sàng chi những khoản tiền khổng lồ cho chương trình A-pô-lô.",
+          "shot_type": "Currency collage",
+          "composition": "Fanned engraved bills across press",
+          "background": "Ink rollers",
+          "visual_action": "Bills feed in and accumulate beneath Apollo lettering",
+          "transition": "Cut to lunar surface"
+        }
+      ]
+    },
+    {
+      "id": "scene-05",
+      "title": "First place",
+      "start_frame": 1758,
+      "end_frame": 2018,
+      "narration_excerpt": "Tháng bảy năm một nghìn chín trăm sáu mươi chín, phi hành đoàn A-pô-lô mười một hoàn thành nhiệm vụ ấy.\n\nNhưng làm sao để về nhất lần thứ hai?",
+      "visual_goal": "Let the finish line interrupt the fanfare.",
+      "shots": [
+        {
+          "id": "landing",
+          "start_frame": 1758,
+          "end_frame": 1833,
+          "narration_cue": "Tháng bảy năm một nghìn chín trăm sáu mươi chín,",
+          "shot_type": "Surface view",
+          "composition": "Gold foil lunar module",
+          "background": "Tranquil plain",
+          "visual_action": "Descent stage settles into a burst of dust",
+          "transition": "Cut home"
+        },
+        {
+          "id": "splash",
+          "start_frame": 1833,
+          "end_frame": 1933,
+          "narration_cue": "phi hành đoàn A-pô-lô mười một hoàn thành nhiệm vụ ấy.",
+          "shot_type": "Waterline",
+          "composition": "Striped parachutes and capsule",
+          "background": "Rolling open sea",
+          "visual_action": "Capsule hits water with a crown of foam",
+          "transition": "Match curved wake"
+        },
+        {
+          "id": "finish",
+          "start_frame": 1933,
+          "end_frame": 2018,
+          "narration_cue": "Nhưng làm sao để về nhất lần thứ hai?",
+          "shot_type": "Graphic metaphor",
+          "composition": "A red flight path meets chequered tape",
+          "background": "Bare page",
+          "visual_action": "Line crosses and fragments to dry ink",
+          "transition": "Hold then hard cut"
+        }
+      ]
+    },
+    {
+      "id": "scene-06",
+      "title": "Which flights survive",
+      "start_frame": 2018,
+      "end_frame": 2711,
+      "narration_excerpt": "Với các nhà khoa học, mỗi điểm hạ cánh mới đều đáng để tìm đến. Còn ở Quốc hội Mỹ, khi mục tiêu chính trị đã đạt được, việc thuyết phục các nghị sĩ tiếp tục chi tiền trở nên khó hơn.\n\nNgay năm sau, khi ngân sách bị cắt giảm, ba chuyến đổ bộ cuối trong kế hoạch lần lượt bị hủy. Một tên lửa vốn dành cho hành trình lên Mặt Trăng sau đó được dùng để phóng trạm vũ trụ đầu tiên của Mỹ.",
+      "visual_goal": "Contrast exploration with appropriations and show a new destination.",
+      "shots": [
+        {
+          "id": "survey",
+          "start_frame": 2018,
+          "end_frame": 2141,
+          "narration_cue": "Với các nhà khoa học, mỗi điểm hạ cánh mới đều đáng để tìm đến.",
+          "shot_type": "Cartographer POV",
+          "composition": "Survey lens on crater field",
+          "background": "Lunar atlas",
+          "visual_action": "Magnifier picks out fresh terrain and pencil circles appear",
+          "transition": "Circle to dome"
+        },
+        {
+          "id": "capitol",
+          "start_frame": 2141,
+          "end_frame": 2239,
+          "narration_cue": "Còn ở Quốc hội Mỹ, khi mục tiêu chính trị đã đạt được,",
+          "shot_type": "Architectural print",
+          "composition": "Capitol dome in steep perspective",
+          "background": "Vermilion sky",
+          "visual_action": "Camera tracks down colonnade to a shadow of paperwork",
+          "transition": "Cut to desk"
+        },
+        {
+          "id": "ledger",
+          "start_frame": 2239,
+          "end_frame": 2356,
+          "narration_cue": "việc thuyết phục các nghị sĩ tiếp tục chi tiền trở nên khó hơn.",
+          "shot_type": "Desk macro",
+          "composition": "Pencil and expense columns",
+          "background": "Green shaded lamp pool",
+          "visual_action": "A narrowing strip of light leaves fewer columns visible",
+          "transition": "Turn sheet"
+        },
+        {
+          "id": "cancel",
+          "start_frame": 2356,
+          "end_frame": 2528,
+          "narration_cue": "Ngay năm sau, khi ngân sách bị cắt giảm, ba chuyến đổ bộ cuối trong kế hoạch lần lượt bị hủy.",
+          "shot_type": "Over shoulder",
+          "composition": "Dated schedule with three small landing drawings",
+          "background": "Budget desk",
+          "visual_action": "Pencil crosses three drawings in order beside Apollo 17 date",
+          "transition": "Cut on pencil"
+        },
+        {
+          "id": "launch",
+          "start_frame": 2528,
+          "end_frame": 2632,
+          "narration_cue": "Một tên lửa vốn dành cho hành trình lên Mặt Trăng sau đó được dùng",
+          "shot_type": "Worm’s eye",
+          "composition": "Booster and broad payload fairing",
+          "background": "Clouds above pad",
+          "visual_action": "Ignition lifts rocket through cloud layers",
+          "transition": "Cut to orbit"
+        },
+        {
+          "id": "skylab",
+          "start_frame": 2632,
+          "end_frame": 2711,
+          "narration_cue": "để phóng trạm vũ trụ đầu tiên của Mỹ.",
+          "shot_type": "Orbital wide",
+          "composition": "Skylab with solar arrays",
+          "background": "Earth fills lower field",
+          "visual_action": "Station passes along Earth’s limb with Moon distant",
+          "transition": "Mechanical match"
+        }
+      ]
+    },
+    {
+      "id": "scene-07",
+      "title": "The workshop",
+      "start_frame": 2711,
+      "end_frame": 3226,
+      "narration_excerpt": "Vậy sau này muốn quay lại, sao không lấy bản vẽ cũ ra làm theo?\n\nLấy riêng động cơ tên lửa thôi nhé. Dây chuyền sản xuất đã ngừng từ lâu. Đội ngũ kỹ sư và thợ lành nghề cũng đã tản đi. Dù còn bản vẽ, bạn vẫn phải tìm nơi chế tạo từng bộ phận, lắp ráp rồi thử nghiệm lại.",
+      "visual_goal": "Show the gap between a drawing and a working engine.",
+      "shots": [
+        {
+          "id": "blueprint",
+          "start_frame": 2711,
+          "end_frame": 2840,
+          "narration_cue": "Vậy sau này muốn quay lại, sao không lấy bản vẽ cũ ra làm theo?",
+          "shot_type": "Top-down drafting table",
+          "composition": "Curled plan and straightedge",
+          "background": "Workshop desk",
+          "visual_action": "Sheet unfurls over ruled board exposing nozzle contours",
+          "transition": "Push into plan"
+        },
+        {
+          "id": "nozzle",
+          "start_frame": 2840,
+          "end_frame": 2904,
+          "narration_cue": "Lấy riêng động cơ tên lửa thôi nhé.",
+          "shot_type": "Technical elevation",
+          "composition": "Ribbed bell and plumbing",
+          "background": "Cyanotype grid",
+          "visual_action": "Trace feed lines then lift the paper",
+          "transition": "Paper wipe"
+        },
+        {
+          "id": "factory",
+          "start_frame": 2904,
+          "end_frame": 2974,
+          "narration_cue": "Dây chuyền sản xuất đã ngừng từ lâu.",
+          "shot_type": "One-point interior",
+          "composition": "Empty assembly fixtures",
+          "background": "Trussed high bay",
+          "visual_action": "Light retreats down idle production line",
+          "transition": "Cut closer"
+        },
+        {
+          "id": "lockers",
+          "start_frame": 2974,
+          "end_frame": 3067,
+          "narration_cue": "Đội ngũ kỹ sư và thợ lành nghề cũng đã tản đi.",
+          "shot_type": "Human detail",
+          "composition": "Abandoned gloves and hard hat",
+          "background": "Open lockers",
+          "visual_action": "Slide along vacant hooks toward a single hat",
+          "transition": "Cut to flange"
+        },
+        {
+          "id": "parts",
+          "start_frame": 3067,
+          "end_frame": 3164,
+          "narration_cue": "Dù còn bản vẽ, bạn vẫn phải tìm nơi chế tạo từng bộ phận,",
+          "shot_type": "Exploded assembly",
+          "composition": "Machined rings and bolt holes",
+          "background": "Dark workbench",
+          "visual_action": "Separate layers converge onto bolt shafts",
+          "transition": "Cut on impact"
+        },
+        {
+          "id": "test",
+          "start_frame": 3164,
+          "end_frame": 3226,
+          "narration_cue": "lắp ráp rồi thử nghiệm lại.",
+          "shot_type": "Test stand",
+          "composition": "Nozzle bolted into frame",
+          "background": "Shadowed test bay",
+          "visual_action": "Jet blooms down between braces",
+          "transition": "Carry light"
+        }
+      ]
+    },
+    {
+      "id": "scene-08",
+      "title": "What comes next",
+      "start_frame": 3226,
+      "end_frame": 3769,
+      "narration_excerpt": "Để trở lại Mặt Trăng, ngoài chuyện biết cách bay, còn cần một lý do đủ thuyết phục để duy trì đầu tư suốt nhiều năm.\n\nNhớ vệt đất màu cam mà Schmitt tình cờ nhìn thấy chứ? Nếu được quyết định ngân sách cho chuyến thám hiểm tiếp theo, bạn sẽ đưa người trở lại hay gửi rô bốt lên khám phá? Vì sao?",
+      "visual_goal": "Return the choice to the viewer.",
+      "shots": [
+        {
+          "id": "years",
+          "start_frame": 3226,
+          "end_frame": 3441,
+          "narration_cue": "Để trở lại Mặt Trăng, ngoài chuyện biết cách bay, còn cần một lý do đủ thuyết phục để duy trì đầu tư suốt nhiều năm.",
+          "shot_type": "Time lapse",
+          "composition": "Launch structure in profile",
+          "background": "Sky above coastal flats",
+          "visual_action": "Multiple shifts of sun and light reveal construction in stages",
+          "transition": "Cut to detail"
+        },
+        {
+          "id": "rust",
+          "start_frame": 3441,
+          "end_frame": 3544,
+          "narration_cue": "Nhớ vệt đất màu cam mà Schmitt tình cờ nhìn thấy chứ?",
+          "shot_type": "Extreme close-up",
+          "composition": "An orange glass bead among stones",
+          "background": "Grey lunar dust",
+          "visual_action": "Pull back to find a ribbon of orange",
+          "transition": "Match terrain"
+        },
+        {
+          "id": "choice",
+          "start_frame": 3544,
+          "end_frame": 3769,
+          "narration_cue": "Nếu được quyết định ngân sách cho chuyến thám hiểm tiếp theo, bạn sẽ đưa người trở lại hay gửi rô bốt lên khám phá? Vì sao?",
+          "shot_type": "Imagined overhead view",
+          "composition": "Two paths converging toward a speck",
+          "background": "Untouched crater slope",
+          "visual_action": "Boot prints appear then twin rover treads approach from the other side",
+          "transition": "Hold on both"
+        }
+      ]
+    }
+  ]
+}

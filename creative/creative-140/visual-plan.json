@@ -1,0 +1,541 @@
+{
+  "timing_method": "estimated",
+  "timing_notes": "PCM pauses, phrase lengths and punctuation. Exclusive ends.",
+  "duration_frames": 3682,
+  "art_direction": {
+    "concept": "An interrupted river dream seen through the second bowl of bún riêu",
+    "palette": [
+      "jade water",
+      "tomato vermilion",
+      "porcelain cream",
+      "midnight indigo",
+      "turmeric gold"
+    ],
+    "graphic_language": "Gouache cutouts, fine pen details, translucent paper washes, unbroken silhouettes and negative space",
+    "recurring_motifs": [
+      "five-petal print",
+      "ripples",
+      "two porcelain bowls"
+    ],
+    "rhythm": "Brief glimpses, a held question, pencil strokes, a rushed morning and a slow return"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "name": "Mặt nước",
+      "start_frame": 0,
+      "end_frame": 444,
+      "narration_excerpt": "Ủa, mình vừa mơ gì nhỉ? Thử hình dung nhé. Lúc chuông báo thức vừa reo, bạn còn nhớ rõ mồn một. Giữa sân trường cũ có hẳn một cái chợ nổi. Bạn ngồi trên xuồng, hai tay bưng hai bát bún riêu. Còn người ngồi đối diện là ai ấy nhỉ?",
+      "visual_goal": "Look for the second passenger without seeing her face.",
+      "background": "River greens, ochre school walls and a red flowered cuff.",
+      "shots": [
+        {
+          "id": "pov",
+          "start_frame": 0,
+          "end_frame": 68,
+          "narration_cue": "Ủa, mình vừa mơ gì nhỉ?",
+          "shot_type": "Seated POV",
+          "focal_subject": "Two bowls at the gunwales",
+          "background": "Water and a sliver of timber",
+          "visual_action": "Hands steady the porcelain against the roll.",
+          "transition": "Cut on a glint"
+        },
+        {
+          "id": "echo",
+          "start_frame": 68,
+          "end_frame": 200,
+          "narration_cue": "Thử hình dung nhé. Lúc chuông báo thức vừa reo, bạn còn nhớ rõ mồn một.",
+          "shot_type": "Over the side",
+          "focal_subject": "Upside-down floral reflection",
+          "background": "Deep water",
+          "visual_action": "The alarm sends rings across the fabric and scatters the silhouette.",
+          "transition": "Wave to horizon"
+        },
+        {
+          "id": "market",
+          "start_frame": 200,
+          "end_frame": 273,
+          "narration_cue": "Giữa sân trường cũ có hẳn một cái chợ nổi.",
+          "shot_type": "Wide",
+          "focal_subject": "Produce sampan beneath the flag",
+          "background": "Flooded school and flame trees",
+          "visual_action": "A vendor glides past the arcade.",
+          "transition": "Cut in"
+        },
+        {
+          "id": "carry",
+          "start_frame": 273,
+          "end_frame": 370,
+          "narration_cue": "Bạn ngồi trên xuồng, hai tay bưng hai bát bún riêu.",
+          "shot_type": "Low close",
+          "focal_subject": "Paired steaming bowls",
+          "background": "Market receding behind the bow",
+          "visual_action": "The second bowl rises to the first.",
+          "transition": "Look across"
+        },
+        {
+          "id": "cuff",
+          "start_frame": 370,
+          "end_frame": 444,
+          "narration_cue": "Còn người ngồi đối diện là ai ấy nhỉ?",
+          "shot_type": "Detail",
+          "focal_subject": "A flowered sleeve at the far edge",
+          "background": "Water between two boats",
+          "visual_action": "The cuff withdraws and bright water fills the view.",
+          "transition": "Flash to porcelain"
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "name": "Khoảnh khắc bị mất",
+      "start_frame": 444,
+      "end_frame": 992,
+      "narration_excerpt": "Đến lúc đánh răng, bạn quên luôn cả cái chợ. Chỉ còn cảm giác là vừa gặp lại một người mình nhớ lắm. Sao một giấc mơ sống động đến thế lại biến mất nhanh vậy? Sáng nay bạn cầm tuýp kem đánh răng bằng tay nào? Bạn có thể đoán theo thói quen. Nhưng bạn có nhớ đúng khoảnh khắc ấy không?",
+      "visual_goal": "Ask the audience to reconstruct an everyday gesture.",
+      "background": "Morning tile and bleached glass.",
+      "shots": [
+        {
+          "id": "mirror",
+          "start_frame": 444,
+          "end_frame": 536,
+          "narration_cue": "Đến lúc đánh răng, bạn quên luôn cả cái chợ.",
+          "shot_type": "Bathroom wide",
+          "focal_subject": "Rim of a mirror and brush cup",
+          "background": "Window light on tiles",
+          "visual_action": "Market fragments drain out of the glass.",
+          "transition": "Cut to eyes"
+        },
+        {
+          "id": "look",
+          "start_frame": 536,
+          "end_frame": 638,
+          "narration_cue": "Chỉ còn cảm giác là vừa gặp lại một người mình nhớ lắm.",
+          "shot_type": "Reflected portrait",
+          "focal_subject": "A young adult looking sideways",
+          "background": "Streaked mirror",
+          "visual_action": "Eyes lower as a flower reflection dissolves.",
+          "transition": "Match a droplet"
+        },
+        {
+          "id": "drain",
+          "start_frame": 638,
+          "end_frame": 755,
+          "narration_cue": "Sao một giấc mơ sống động đến thế lại biến mất nhanh vậy?",
+          "shot_type": "Overhead macro",
+          "focal_subject": "Sink drain",
+          "background": "Porcelain basin",
+          "visual_action": "Coloured traces spiral into the drain.",
+          "transition": "Cut to tap"
+        },
+        {
+          "id": "paste",
+          "start_frame": 755,
+          "end_frame": 848,
+          "narration_cue": "Sáng nay bạn cầm tuýp kem đánh răng bằng tay nào?",
+          "shot_type": "Cropped insert",
+          "focal_subject": "Toothpaste and fingers",
+          "background": "Edge of mirror",
+          "visual_action": "Paste curls onto a brush before the hand disappears.",
+          "transition": "Split"
+        },
+        {
+          "id": "choice",
+          "start_frame": 848,
+          "end_frame": 908,
+          "narration_cue": "Bạn có thể đoán theo thói quen.",
+          "shot_type": "Diptych",
+          "focal_subject": "Mirrored grips",
+          "background": "Warm and cool tile",
+          "visual_action": "Two plausible gestures appear in opposition.",
+          "transition": "Snap back"
+        },
+        {
+          "id": "absence",
+          "start_frame": 908,
+          "end_frame": 992,
+          "narration_cue": "Nhưng bạn có nhớ đúng khoảnh khắc ấy không?",
+          "shot_type": "Negative space",
+          "focal_subject": "Abandoned toothbrush",
+          "background": "Empty basin ledge",
+          "visual_action": "A small bead falls from the tap and rings the water.",
+          "transition": "Cut on impact"
+        }
+      ]
+    },
+    {
+      "id": "scene-03",
+      "name": "Ghi nhớ và nhớ lại",
+      "start_frame": 992,
+      "end_frame": 1496,
+      "narration_excerpt": "Ngay cả khi tỉnh táo, đâu phải chuyện gì mình vừa trải qua cũng kịp ghi sâu vào trí nhớ. Với giấc mơ, các nhà khoa học vẫn đang tìm hiểu vì sao mình lại dễ quên đến vậy. Trước hết, mình có kịp ghi nhớ giấc mơ không? Và nếu đã ghi nhớ rồi, sao có lúc cố mãi vẫn chẳng nhớ ra?",
+      "visual_goal": "Separate leaving a trace from retrieving one.",
+      "background": "Tabletop impressions and ink on cream stock.",
+      "shots": [
+        {
+          "id": "table",
+          "start_frame": 992,
+          "end_frame": 1092,
+          "narration_cue": "Ngay cả khi tỉnh táo, đâu phải chuyện gì mình vừa trải qua",
+          "shot_type": "Bird’s eye",
+          "focal_subject": "Coffee glass, keys and spoon",
+          "background": "Patterned kitchen table",
+          "visual_action": "The glass slides away leaving a wet ring.",
+          "transition": "Match circle"
+        },
+        {
+          "id": "print",
+          "start_frame": 1092,
+          "end_frame": 1153,
+          "narration_cue": "cũng kịp ghi sâu vào trí nhớ.",
+          "shot_type": "Macro",
+          "focal_subject": "Incomplete stain",
+          "background": "Paper fibres",
+          "visual_action": "The mark dries away in patches.",
+          "transition": "Dissolve to night"
+        },
+        {
+          "id": "sleep",
+          "start_frame": 1153,
+          "end_frame": 1287,
+          "narration_cue": "Với giấc mơ, các nhà khoa học vẫn đang tìm hiểu vì sao mình lại dễ quên đến vậy.",
+          "shot_type": "Profile",
+          "focal_subject": "A sleeping face and pillow",
+          "background": "Moonlit bedroom",
+          "visual_action": "Clouds part over the sleeper, stars retreat.",
+          "transition": "Cut to paper"
+        },
+        {
+          "id": "record",
+          "start_frame": 1287,
+          "end_frame": 1373,
+          "narration_cue": "Trước hết, mình có kịp ghi nhớ giấc mơ không?",
+          "shot_type": "Graphic metaphor",
+          "focal_subject": "A pressed flower and ghi nhớ",
+          "background": "Notebook page",
+          "visual_action": "Petals lift to reveal a partial imprint.",
+          "transition": "Turn the page"
+        },
+        {
+          "id": "search",
+          "start_frame": 1373,
+          "end_frame": 1496,
+          "narration_cue": "Và nếu đã ghi nhớ rồi, sao có lúc cố mãi vẫn chẳng nhớ ra?",
+          "shot_type": "Graphic metaphor",
+          "focal_subject": "A lens and nhớ lại",
+          "background": "Scattered flower studies",
+          "visual_action": "Lens searches across fragments and misses the complete bloom.",
+          "transition": "Circle match to moon"
+        }
+      ]
+    },
+    {
+      "id": "scene-04",
+      "name": "Giữa đêm",
+      "start_frame": 1496,
+      "end_frame": 1872,
+      "narration_excerpt": "Trong các nghiên cứu về giấc ngủ, người ta thường đánh thức người tham gia ngay trong đêm để hỏi họ vừa mơ thấy gì. Nếu đợi đến sáng mà họ bảo chẳng nhớ gì, làm sao biết được họ không mơ, hay có mơ mà đã quên?",
+      "visual_goal": "Show how a question is asked without claiming access to a dream.",
+      "background": "Midnight blues through observation glass.",
+      "shots": [
+        {
+          "id": "lab",
+          "start_frame": 1496,
+          "end_frame": 1606,
+          "narration_cue": "Trong các nghiên cứu về giấc ngủ, người ta thường đánh thức người tham gia",
+          "shot_type": "Through glass",
+          "focal_subject": "Bed and lamp",
+          "background": "Night research room",
+          "visual_action": "A bedside light reveals a waking participant.",
+          "transition": "Cut closer"
+        },
+        {
+          "id": "report",
+          "start_frame": 1606,
+          "end_frame": 1685,
+          "narration_cue": "ngay trong đêm để hỏi họ vừa mơ thấy gì.",
+          "shot_type": "Shoulder view",
+          "focal_subject": "Speaker and listening researcher",
+          "background": "Lit bedside",
+          "visual_action": "The speaker talks while a pencil follows on paper.",
+          "transition": "Time cut"
+        },
+        {
+          "id": "dawn",
+          "start_frame": 1685,
+          "end_frame": 1763,
+          "narration_cue": "Nếu đợi đến sáng mà họ bảo chẳng nhớ gì,",
+          "shot_type": "Window view",
+          "focal_subject": "Sun rising through blinds",
+          "background": "Empty bed at daybreak",
+          "visual_action": "Warm light replaces night in strips.",
+          "transition": "Cut to blank page"
+        },
+        {
+          "id": "unknown",
+          "start_frame": 1763,
+          "end_frame": 1872,
+          "narration_cue": "làm sao biết được họ không mơ, hay có mơ mà đã quên?",
+          "shot_type": "Parallel drawing",
+          "focal_subject": "Two similar empty answer spaces",
+          "background": "Dark blue ruled card",
+          "visual_action": "One faint flower vanishes, leaving both bubbles empty.",
+          "transition": "Cut to a line"
+        }
+      ]
+    },
+    {
+      "id": "scene-05",
+      "name": "Nối lại",
+      "start_frame": 1872,
+      "end_frame": 2229,
+      "narration_excerpt": "Một cách giải thích là lúc vừa tỉnh, ký ức về giấc mơ còn mong manh. Nếu nhẩm lại ngay, mình có dịp nối từng chi tiết thành một câu chuyện. Nhờ vậy, mình có thể giữ được câu chuyện ấy lâu hơn.",
+      "visual_goal": "Make the effort of rehearsal tangible.",
+      "background": "Soft pencil, red thread and paper.",
+      "shots": [
+        {
+          "id": "loose",
+          "start_frame": 1872,
+          "end_frame": 1999,
+          "narration_cue": "Một cách giải thích là lúc vừa tỉnh, ký ức về giấc mơ còn mong manh.",
+          "shot_type": "Macro drawing",
+          "focal_subject": "Loose graphite boat",
+          "background": "Sketchbook",
+          "visual_action": "Broken contours flake and separate.",
+          "transition": "Pull out"
+        },
+        {
+          "id": "join",
+          "start_frame": 1999,
+          "end_frame": 2123,
+          "narration_cue": "Nếu nhẩm lại ngay, mình có dịp nối từng chi tiết thành một câu chuyện.",
+          "shot_type": "Overhead",
+          "focal_subject": "Boat, blossom and bowl",
+          "background": "Open sketchbook",
+          "visual_action": "A pencil links the scattered clues in order.",
+          "transition": "Follow thread"
+        },
+        {
+          "id": "bind",
+          "start_frame": 2123,
+          "end_frame": 2229,
+          "narration_cue": "Nhờ vậy, mình có thể giữ được câu chuyện ấy lâu hơn.",
+          "shot_type": "Detail to wide",
+          "focal_subject": "A folded booklet",
+          "background": "Wooden desk",
+          "visual_action": "A cover closes over the drawing and a bookmark settles.",
+          "transition": "Match rectangle"
+        }
+      ]
+    },
+    {
+      "id": "scene-06",
+      "name": "Buổi sáng",
+      "start_frame": 2229,
+      "end_frame": 2706,
+      "narration_excerpt": "Nhưng thường thì vừa mở mắt, bạn đã với lấy điện thoại. Mấy giờ rồi? Trời còn mưa không? Hôm nay phải mang theo những gì? Mải lo từng ấy việc, bạn chẳng còn dịp nào để nhẩm lại giấc mơ trước khi nó nhạt dần. Thế còn những chi tiết đã kịp ghi vào trí nhớ?",
+      "visual_goal": "Interrupt the drawing with accumulating demands.",
+      "background": "Crowded room and rainwashed street.",
+      "shots": [
+        {
+          "id": "reach",
+          "start_frame": 2229,
+          "end_frame": 2321,
+          "narration_cue": "Nhưng thường thì vừa mở mắt, bạn đã với lấy điện thoại.",
+          "shot_type": "Bedside",
+          "focal_subject": "Phone beside alarm and books",
+          "background": "Dawn windowsill",
+          "visual_action": "A hand lifts the screen into view.",
+          "transition": "Cut closer"
+        },
+        {
+          "id": "time",
+          "start_frame": 2321,
+          "end_frame": 2350,
+          "narration_cue": "Mấy giờ rồi?",
+          "shot_type": "Extreme close",
+          "focal_subject": "Lit digits",
+          "background": "Lock screen",
+          "visual_action": "Time comes into focus.",
+          "transition": "Cut to window"
+        },
+        {
+          "id": "rain",
+          "start_frame": 2350,
+          "end_frame": 2383,
+          "narration_cue": "Trời còn mưa không?",
+          "shot_type": "Exterior",
+          "focal_subject": "Raindrops and rooftops",
+          "background": "Window pane",
+          "visual_action": "Drops slide over wires.",
+          "transition": "Cut to bag"
+        },
+        {
+          "id": "pack",
+          "start_frame": 2383,
+          "end_frame": 2434,
+          "narration_cue": "Hôm nay phải mang theo những gì?",
+          "shot_type": "Overhead",
+          "focal_subject": "Notebook and keys",
+          "background": "Canvas satchel",
+          "visual_action": "Objects tuck into the bag.",
+          "transition": "Cut to desk"
+        },
+        {
+          "id": "interrupt",
+          "start_frame": 2434,
+          "end_frame": 2608,
+          "narration_cue": "Mải lo từng ấy việc, bạn chẳng còn dịp nào để nhẩm lại giấc mơ trước khi nó nhạt dần.",
+          "shot_type": "Collage",
+          "focal_subject": "Unfinished graphite line",
+          "background": "Cluttered table",
+          "visual_action": "Phone and keys cover the page and halt the stroke.",
+          "transition": "Let marks fade"
+        },
+        {
+          "id": "trace",
+          "start_frame": 2608,
+          "end_frame": 2706,
+          "narration_cue": "Thế còn những chi tiết đã kịp ghi vào trí nhớ?",
+          "shot_type": "Macro",
+          "focal_subject": "A pressed red petal",
+          "background": "Ruled paper",
+          "visual_action": "A page peels away revealing a surviving petal.",
+          "transition": "Match to school desk"
+        }
+      ]
+    },
+    {
+      "id": "scene-07",
+      "name": "Dấu vết",
+      "start_frame": 2706,
+      "end_frame": 2987,
+      "narration_excerpt": "Ngoài đời, bước vào lớp cũ, nhìn thấy cái bàn cuối dãy, bạn có thể nhớ ra bao nhiêu chuyện. Nhưng biết tìm đâu ra cái chợ nổi giữa sân trường để mà quay lại?",
+      "visual_goal": "Contrast an accessible classroom with an impossible market.",
+      "background": "Afternoon gold and empty tiled ground.",
+      "shots": [
+        {
+          "id": "class",
+          "start_frame": 2706,
+          "end_frame": 2804,
+          "narration_cue": "Ngoài đời, bước vào lớp cũ, nhìn thấy cái bàn cuối dãy,",
+          "shot_type": "Doorway",
+          "focal_subject": "Rows of wooden desks",
+          "background": "Quiet classroom",
+          "visual_action": "Door opens onto the last desk.",
+          "transition": "Cut down"
+        },
+        {
+          "id": "desk",
+          "start_frame": 2804,
+          "end_frame": 2868,
+          "narration_cue": "bạn có thể nhớ ra bao nhiêu chuyện.",
+          "shot_type": "Close",
+          "focal_subject": "Scratched paper boat",
+          "background": "Old wood",
+          "visual_action": "An etched boat becomes a paper boat.",
+          "transition": "Match to yard"
+        },
+        {
+          "id": "yard",
+          "start_frame": 2868,
+          "end_frame": 2987,
+          "narration_cue": "Nhưng biết tìm đâu ra cái chợ nổi giữa sân trường để mà quay lại?",
+          "shot_type": "Wide",
+          "focal_subject": "Dry school court",
+          "background": "Same flag and flame tree",
+          "visual_action": "A ghost of the market recedes below the paving.",
+          "transition": "Follow falling blossom"
+        }
+      ]
+    },
+    {
+      "id": "scene-08",
+      "name": "Bát thứ hai",
+      "start_frame": 2987,
+      "end_frame": 3682,
+      "narration_excerpt": "Rồi bạn đi ngang hàng bún riêu đầu ngõ. Mùi hành phi vừa thoảng qua, tự nhiên bạn nhớ ra. À, bát thứ hai là của bà. Bà đang bẻ đôi cái quẩy, thả một nửa vào bát mình, y như hồi mình còn bé. Hóa ra đôi khi, một phần giấc mơ vẫn còn đó. Mình chỉ thiếu một manh mối để tìm lại thôi. Bạn đã bao giờ chợt nhớ lại một giấc mơ giữa ban ngày chưa? Điều gì đã gợi bạn nhớ lại?",
+      "visual_goal": "Resolve the identity through the gesture and leave space for the viewer.",
+      "background": "Street steam, jade water and warm ceramics.",
+      "shots": [
+        {
+          "id": "street",
+          "start_frame": 2987,
+          "end_frame": 3061,
+          "narration_cue": "Rồi bạn đi ngang hàng bún riêu đầu ngõ.",
+          "shot_type": "Street level",
+          "focal_subject": "Pot beneath an awning",
+          "background": "Narrow lane after rain",
+          "visual_action": "Pass the nearest stool toward the steam.",
+          "transition": "Cut in"
+        },
+        {
+          "id": "sizzle",
+          "start_frame": 3061,
+          "end_frame": 3147,
+          "narration_cue": "Mùi hành phi vừa thoảng qua, tự nhiên bạn nhớ ra.",
+          "shot_type": "Food macro",
+          "focal_subject": "Shallots in broth",
+          "background": "Stall pot",
+          "visual_action": "Bubbles break and steam reveals the flower pattern.",
+          "transition": "Steam wipe"
+        },
+        {
+          "id": "grandmother",
+          "start_frame": 3147,
+          "end_frame": 3203,
+          "narration_cue": "À, bát thứ hai là của bà.",
+          "shot_type": "Reverse portrait",
+          "focal_subject": "Grandmother in her floral blouse",
+          "background": "Boat under the school tree",
+          "visual_action": "She inclines her head and smiles.",
+          "transition": "Cut to hands"
+        },
+        {
+          "id": "share",
+          "start_frame": 3203,
+          "end_frame": 3345,
+          "narration_cue": "Bà đang bẻ đôi cái quẩy, thả một nửa vào bát mình, y như hồi mình còn bé.",
+          "shot_type": "Hands and bowl",
+          "focal_subject": "Two halves of a fritter",
+          "background": "Table across the boat",
+          "visual_action": "The hands pull apart and release a half into the broth.",
+          "transition": "Hold contact"
+        },
+        {
+          "id": "after",
+          "start_frame": 3345,
+          "end_frame": 3434,
+          "narration_cue": "Hóa ra đôi khi, một phần giấc mơ vẫn còn đó.",
+          "shot_type": "Reflection",
+          "focal_subject": "The now familiar flowered reflection",
+          "background": "Golden water",
+          "visual_action": "A ripple clears and the floral print holds.",
+          "transition": "Match flower"
+        },
+        {
+          "id": "clue",
+          "start_frame": 3434,
+          "end_frame": 3522,
+          "narration_cue": "Mình chỉ thiếu một manh mối để tìm lại thôi.",
+          "shot_type": "Match detail",
+          "focal_subject": "Flower on a ceramic rim",
+          "background": "Street table",
+          "visual_action": "The print resolves into a ceramic decoration as steam curls past.",
+          "transition": "Widen"
+        },
+        {
+          "id": "meal",
+          "start_frame": 3522,
+          "end_frame": 3682,
+          "narration_cue": "Bạn đã bao giờ chợt nhớ lại một giấc mơ giữa ban ngày chưa? Điều gì đã gợi bạn nhớ lại?",
+          "shot_type": "Quiet still life",
+          "focal_subject": "Half a fritter on the bowl",
+          "background": "Street beyond a breakfast table",
+          "visual_action": "Steam thins, sunlight moves over the place setting.",
+          "transition": "Hold to end"
+        }
+      ]
+    }
+  ]
+}

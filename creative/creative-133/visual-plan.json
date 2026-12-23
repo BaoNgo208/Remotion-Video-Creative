@@ -1,0 +1,217 @@
+{
+  "timing_method": "estimated",
+  "duration_frames": 1080,
+  "art_direction": {
+    "concept": "A paper boat crosses the cinema screen",
+    "palette": [
+      "ink",
+      "periwinkle",
+      "apricot",
+      "saffron"
+    ],
+    "graphic_language": "Layered cut-paper silhouettes, etched water, luminous reflections and Arial subtitles",
+    "recurring_motifs": [
+      "tear",
+      "folded paper",
+      "paired seats"
+    ],
+    "rhythm": "slow descent, rising waves, quiet morning"
+  },
+  "scenes": [
+    {
+      "id": "A tear in the projector",
+      "visual_goal": "Introduce the paradox through reflected light",
+      "start_frame": 0,
+      "end_frame": 190,
+      "narration_excerpt": "Điều kỳ lạ này không phải là ngẫu nhiên mà phản ánh một cơ chế tâm lý sâu sắc gọi là 'nghịch lý nỗi buồn'.",
+      "shots": [
+        {
+          "id": "eye",
+          "start_frame": 0,
+          "end_frame": 61,
+          "narration_cue": "Điều kỳ lạ này không phải là ngẫu nhiên",
+          "shot_type": "Extreme close-up",
+          "composition": "A reflected rectangular screen in a wet indigo iris",
+          "visual_action": "The lid dips and a tear slides down the cheek",
+          "transition": "Follow the drop"
+        },
+        {
+          "id": "fall",
+          "start_frame": 61,
+          "end_frame": 130,
+          "narration_cue": "mà phản ánh một cơ chế tâm lý sâu sắc",
+          "shot_type": "Macro",
+          "composition": "Suspended tear over violet currents",
+          "visual_action": "The tear falls into its mirror and sends ripples outward",
+          "transition": "Ripple match"
+        },
+        {
+          "id": "fold",
+          "start_frame": 130,
+          "end_frame": 190,
+          "narration_cue": "gọi là 'nghịch lý nỗi buồn'.",
+          "shot_type": "Waterline",
+          "composition": "Paper folds in the luminous rings",
+          "visual_action": "A small boat emerges from the water",
+          "transition": "Pull back to cinema"
+        }
+      ]
+    },
+    {
+      "id": "Crossing the screen",
+      "visual_goal": "Connect the audience to the storm",
+      "start_frame": 190,
+      "end_frame": 402,
+      "narration_excerpt": "Khi chúng ta ngồi trước màn hình để xem những câu chuyện đau thương, não bộ của chúng ta thực đang thực hiện một nhiệm vụ giải cứu.",
+      "shots": [
+        {
+          "id": "cinema",
+          "start_frame": 190,
+          "end_frame": 237,
+          "narration_cue": "Khi chúng ta ngồi trước màn hình",
+          "shot_type": "Rear wide",
+          "composition": "A lone viewer among scalloped velvet seats",
+          "visual_action": "Screen light picks out the viewer beneath a sea projection",
+          "transition": "Cut into projection"
+        },
+        {
+          "id": "storm",
+          "start_frame": 237,
+          "end_frame": 289,
+          "narration_cue": "để xem những câu chuyện đau thương,",
+          "shot_type": "Low angle",
+          "composition": "Fragile boat between tall swells",
+          "visual_action": "Rain sweeps past as a crest lifts the bow",
+          "transition": "Cut below surface"
+        },
+        {
+          "id": "under",
+          "start_frame": 289,
+          "end_frame": 330,
+          "narration_cue": "não bộ của chúng ta thực",
+          "shot_type": "Underwater",
+          "composition": "A hull silhouette above submerged ribbons",
+          "visual_action": "Light threads converge beneath the hull",
+          "transition": "Follow a thread"
+        },
+        {
+          "id": "lift",
+          "start_frame": 330,
+          "end_frame": 402,
+          "narration_cue": "đang thực hiện một nhiệm vụ giải cứu.",
+          "shot_type": "Side detail",
+          "composition": "Bright threads under a folded keel",
+          "visual_action": "A luminous cradle catches and lifts the paper boat",
+          "transition": "Dissolve to lamp"
+        }
+      ]
+    },
+    {
+      "id": "Two currents",
+      "visual_goal": "Show how a burden might be shared",
+      "start_frame": 402,
+      "end_frame": 636,
+      "narration_excerpt": "Cơ chế cảm xúc này hoạt động như một cuộc trị liệu tự nhiên: sự đồng cảm với nhân vật giúp chúng ta tạm thời chia sẻ gánh nặng của nỗi đau,",
+      "shots": [
+        {
+          "id": "chairs",
+          "start_frame": 402,
+          "end_frame": 495,
+          "narration_cue": "Cơ chế cảm xúc này hoạt động như một cuộc trị liệu tự nhiên:",
+          "shot_type": "Interior",
+          "composition": "Two facing chairs and a pool of reading light",
+          "visual_action": "Light widens across the floor between the chairs",
+          "transition": "Cut on light"
+        },
+        {
+          "id": "echo",
+          "start_frame": 495,
+          "end_frame": 542,
+          "narration_cue": "sự đồng cảm với nhân vật",
+          "shot_type": "Split close-up",
+          "composition": "Two eyes in consecutive film frames",
+          "visual_action": "The same glint passes to the second gaze",
+          "transition": "Match to two lights"
+        },
+        {
+          "id": "pair",
+          "start_frame": 542,
+          "end_frame": 636,
+          "narration_cue": "giúp chúng ta tạm thời chia sẻ gánh nặng của nỗi đau,",
+          "shot_type": "Overhead",
+          "composition": "Two paper boats on separate currents",
+          "visual_action": "Their wakes join around one pool of light",
+          "transition": "Cut to horizon"
+        }
+      ]
+    },
+    {
+      "id": "Through the swell",
+      "visual_goal": "Use sunrise as a metaphor for relief",
+      "start_frame": 636,
+      "end_frame": 791,
+      "narration_excerpt": "và việc chứng kiến họ vượt qua nghịch cảnh kích hoạt phản ứng giải phóng endorphin trong não.",
+      "shots": [
+        {
+          "id": "crest",
+          "start_frame": 636,
+          "end_frame": 703,
+          "narration_cue": "và việc chứng kiến họ vượt qua nghịch cảnh",
+          "shot_type": "Wide seascape",
+          "composition": "A boat at a high dark wave",
+          "visual_action": "It rides over the wave into a break in the clouds",
+          "transition": "Sun match"
+        },
+        {
+          "id": "sun",
+          "start_frame": 703,
+          "end_frame": 791,
+          "narration_cue": "kích hoạt phản ứng giải phóng endorphin trong não.",
+          "shot_type": "Telephoto",
+          "composition": "Rising amber sun and reflected path",
+          "visual_action": "Light spreads in gold flecks across the water",
+          "transition": "Cut to catchlight"
+        }
+      ]
+    },
+    {
+      "id": "Coming home",
+      "visual_goal": "Return to a shared everyday moment",
+      "start_frame": 791,
+      "end_frame": 1080,
+      "narration_excerpt": "Đây chính là lý do tại sao những giọt nước mắt rơi xuống đôi khi lại mang đến cho ta cảm giác thanh thản, như một lời nhắc nhở rằng chúng ta không cô đơn trong cảm xúc của mình.",
+      "shots": [
+        {
+          "id": "return",
+          "start_frame": 791,
+          "end_frame": 891,
+          "narration_cue": "Đây chính là lý do tại sao những giọt nước mắt rơi xuống",
+          "shot_type": "Close-up",
+          "composition": "The first eye lit by sunrise",
+          "visual_action": "A final tear gathers and falls",
+          "transition": "Cut on falling drop"
+        },
+        {
+          "id": "tea",
+          "start_frame": 891,
+          "end_frame": 968,
+          "narration_cue": "đôi khi lại mang đến cho ta cảm giác thanh thản,",
+          "shot_type": "Still life",
+          "composition": "A ripple in tea beside a folded paper boat",
+          "visual_action": "Rings settle and steam rises",
+          "transition": "Widen to window"
+        },
+        {
+          "id": "home",
+          "start_frame": 968,
+          "end_frame": 1080,
+          "narration_cue": "như một lời nhắc nhở rằng chúng ta không cô đơn trong cảm xúc của mình.",
+          "shot_type": "Wide room",
+          "composition": "A warm window above paired seats and two cups",
+          "visual_action": "Light fills the room as a question appears",
+          "transition": "Hold to end"
+        }
+      ]
+    }
+  ]
+}

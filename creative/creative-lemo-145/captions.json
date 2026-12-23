@@ -1,0 +1,282 @@
+[
+  {
+    "text": "Kim giây đang trôi\nhay đang bước?",
+    "startMs": 0,
+    "endMs": 1867,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Trên chiếc đồng hồ cơ này,",
+    "startMs": 1867,
+    "endMs": 3133,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đầu kim lướt qua từng vạch,\nêm ru.",
+    "startMs": 3133,
+    "endMs": 5267,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Giờ mình thử quay chậm lại nhé.",
+    "startMs": 5267,
+    "endMs": 7200,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nhích một chút, khựng lại,\nrồi nhích tiếp.",
+    "startMs": 7200,
+    "endMs": 9467,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Cái gì chia một giây\nthành từng bước nhỏ như thế?",
+    "startMs": 9467,
+    "endMs": 12233,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Thử vặn núm bên hông đồng hồ.",
+    "startMs": 12233,
+    "endMs": 14367,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Mỗi lần vặn, bạn cuộn chặt thêm",
+    "startMs": 14367,
+    "endMs": 16333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "một dải kim loại mỏng\nnằm trong chiếc hộp tròn.",
+    "startMs": 16333,
+    "endMs": 19000,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Đó là dây cót.",
+    "startMs": 19000,
+    "endMs": 20267,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Khi bung dần ra,\ndây cót làm hộp cót quay,",
+    "startMs": 20267,
+    "endMs": 22900,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "kéo theo cả một dãy bánh răng.",
+    "startMs": 22900,
+    "endMs": 24867,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nếu cứ để chúng quay tự do,\ncót sẽ xả rất nhanh.",
+    "startMs": 24867,
+    "endMs": 28400,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Nhìn bánh răng cuối dãy nhé.",
+    "startMs": 28400,
+    "endMs": 30333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Một cái cần nhỏ\nmà thợ đồng hồ gọi là ngựa",
+    "startMs": 30333,
+    "endMs": 32667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đang giữ chặt một chiếc răng.",
+    "startMs": 32667,
+    "endMs": 34633,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Cả dãy bánh răng phải chờ.",
+    "startMs": 34633,
+    "endMs": 36400,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Chờ gì cơ?",
+    "startMs": 36400,
+    "endMs": 37467,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Ngay bên cạnh có một bánh xe",
+    "startMs": 37467,
+    "endMs": 39100,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "cứ xoay qua rồi xoay lại.",
+    "startMs": 39100,
+    "endMs": 40867,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Đó là bánh lắc.",
+    "startMs": 40867,
+    "endMs": 42133,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Gắn với nó là một sợi dây tóc\ncuộn thành hình xoắn ốc.",
+    "startMs": 42133,
+    "endMs": 45333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Mỗi khi bánh lắc xoay lệch đi,",
+    "startMs": 45333,
+    "endMs": 47233,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "dây tóc lại kéo nó trở về.",
+    "startMs": 47233,
+    "endMs": 49267,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Khi bánh lắc đi qua vị trí giữa,",
+    "startMs": 49267,
+    "endMs": 51233,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "một chốt nhỏ\ngạt ngựa sang bên.",
+    "startMs": 51233,
+    "endMs": 53067,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Bánh răng vừa được thả ra",
+    "startMs": 53067,
+    "endMs": 54667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "liền tiến một đoạn ngắn\nrồi lại bị chặn.",
+    "startMs": 54667,
+    "endMs": 56767,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Trong lúc tiến lên,\nbánh răng còn truyền qua ngựa",
+    "startMs": 56767,
+    "endMs": 59200,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "một cú đẩy nhẹ cho bánh lắc.",
+    "startMs": 59200,
+    "endMs": 61267,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Cứ thế, bánh lắc giữ nhịp\ncho dãy bánh răng,",
+    "startMs": 61267,
+    "endMs": 64133,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "còn dãy bánh răng\nlại tiếp sức cho bánh lắc.",
+    "startMs": 64133,
+    "endMs": 66700,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Tiếng tích tắc quen thuộc",
+    "startMs": 66700,
+    "endMs": 68667,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "phát ra khi những chi tiết ấy\nchạm nhau.",
+    "startMs": 68667,
+    "endMs": 70833,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Mỗi lần dãy bánh răng được nhả,",
+    "startMs": 70833,
+    "endMs": 72800,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "kim giây lại nhích một bước.",
+    "startMs": 72800,
+    "endMs": 74700,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Các bước sát nhau đến mức\nta cứ ngỡ kim đang trôi.",
+    "startMs": 74700,
+    "endMs": 77567,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "Lần này mình quay chậm lại,",
+    "startMs": 77567,
+    "endMs": 79333,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "bạn thử đếm xem\ntừ vạch giây này sang vạch kế bên,",
+    "startMs": 79333,
+    "endMs": 82233,
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "text": "đầu kim nhích mấy lần?",
+    "startMs": 82233,
+    "endMs": 83633,
+    "timestampMs": null,
+    "confidence": null
+  }
+]

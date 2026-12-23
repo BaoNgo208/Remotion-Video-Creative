@@ -1,0 +1,795 @@
+{
+  "timing_method": "estimated",
+  "duration_frames": 9828,
+  "fps": 30,
+  "art_direction": {
+    "concept": "A postcard mailed from a time we never lived. Stage the unverified anecdotes as fiction.",
+    "palette": [
+      "midnight ink",
+      "vermilion",
+      "aged cream",
+      "sea glass",
+      "honey"
+    ],
+    "graphic_language": "Layered linocut landscapes, optical tricks, paper theatre and italic serif lettering",
+    "recurring_motifs": [
+      "a boat in the iris becomes a folded letter",
+      "a rose becomes a single pressed petal"
+    ],
+    "rhythm": "Quick sensory details, measured mechanical gestures, a slow dawn return"
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "title": "A time before us",
+      "visual_goal": "Introduce longing as an open question",
+      "transition": "eye to aperture",
+      "shots": [
+        {
+          "id": "iris",
+          "start_frame": 0,
+          "shot_type": "Extreme close-up",
+          "focal_subject": "The horizon inside an eye",
+          "background": "indigo lashes on cream stock",
+          "visual_action": "The lid opens and reveals a sailing boat inside the iris",
+          "end_frame": 125,
+          "narration_cue": "Chúng ta thường gọi nó bằng một từ tiếng Hy Lạp kỳ lạ: Anemoia."
+        },
+        {
+          "id": "name",
+          "start_frame": 125,
+          "shot_type": "Type and negative space",
+          "focal_subject": "Anemoia",
+          "background": "a coral sun over a dark tide",
+          "visual_action": "The reflection breaks the letters into strips of light",
+          "end_frame": 261,
+          "narration_cue": "Nhưng thực chất, đây không phải là bệnh lý của não bộ hay ảo giác do tuổi tác."
+        },
+        {
+          "id": "age",
+          "start_frame": 261,
+          "shot_type": "Portrait in profile",
+          "focal_subject": "A silhouette with silver hair",
+          "background": "a daylit ochre wall",
+          "visual_action": "A second profile slips out of register as light crosses both",
+          "end_frame": 481,
+          "narration_cue": "Đây là một hiện tượng tâm lý học được nghiên cứu sâu sắc, chỉ xuất hiện ở những người đã trải qua quá trình già đi hoàn toàn."
+        }
+      ],
+      "start_frame": 0,
+      "end_frame": 481,
+      "narration_excerpt": "Chúng ta thường gọi nó bằng một từ tiếng Hy Lạp kỳ lạ: Anemoia. Nhưng thực chất, đây không phải là bệnh lý của não bộ hay ảo giác do tuổi tác. Đây là một hiện tượng tâm lý học được nghiên cứu sâu sắc, chỉ xuất hiện ở những người đã trải qua quá trình già đi hoàn toàn."
+    },
+    {
+      "id": "scene-02",
+      "title": "Impossible coast",
+      "visual_goal": "Enter an explicitly imaginary postcard",
+      "transition": "wave to curtain",
+      "shots": [
+        {
+          "id": "beach",
+          "start_frame": 481,
+          "shot_type": "Wide panorama",
+          "focal_subject": "Striped parasol and empty chair",
+          "background": "an invented coast with a distant tower",
+          "visual_action": "Wind moves the canopy and swallows cross the horizon",
+          "end_frame": 602,
+          "narration_cue": "Hãy tưởng tượng bạn đang ngồi trên bãi biển Paris năm 1920,"
+        },
+        {
+          "id": "wind",
+          "start_frame": 602,
+          "shot_type": "Low shore POV",
+          "focal_subject": "A curling breaker",
+          "background": "bands of turquoise water",
+          "visual_action": "Foam advances diagonally over a small shell",
+          "end_frame": 704,
+          "narration_cue": "cảm nhận mùi muối mặn mà khác biệt của gió biển thời bấy giờ,"
+        },
+        {
+          "id": "motor",
+          "start_frame": 704,
+          "shot_type": "Lateral tracking",
+          "focal_subject": "A red touring car",
+          "background": "the sea road",
+          "visual_action": "Spoked wheels carry the car past lamps and into mist",
+          "end_frame": 892,
+          "narration_cue": "nghe tiếng xe hơi diesel roared rầm rã và thấy mọi thứ mờ ảo như một giấc mơ xa xỉ."
+        },
+        {
+          "id": "room",
+          "start_frame": 892,
+          "shot_type": "Interior wide",
+          "focal_subject": "A seated figure facing the sea",
+          "background": "high apartment window",
+          "visual_action": "The window darkens and gauze draws in from the right",
+          "end_frame": 1024,
+          "narration_cue": "Đó chính là khoảnh khắc một người lớn tuổi bắt đầu hồi tưởng lại thế kỷ XIX,"
+        },
+        {
+          "id": "door",
+          "start_frame": 1024,
+          "shot_type": "Reverse view",
+          "focal_subject": "A glowing doorway",
+          "background": "a long blue corridor",
+          "visual_action": "The sunlit slit narrows to a line",
+          "end_frame": 1139,
+          "narration_cue": "dù họ chưa từng bước chân ra khỏi nhà cửa trong suốt cuộc đời mình."
+        }
+      ],
+      "start_frame": 481,
+      "end_frame": 1139,
+      "narration_excerpt": "Hãy tưởng tượng bạn đang ngồi trên bãi biển Paris năm 1920, cảm nhận mùi muối mặn mà khác biệt của gió biển thời bấy giờ, nghe tiếng xe hơi diesel roared rầm rã và thấy mọi thứ mờ ảo như một giấc mơ xa xỉ. Đó chính là khoảnh khắc một người lớn tuổi bắt đầu hồi tưởng lại thế kỷ XIX, dù họ chưa từng bước chân ra khỏi nhà cửa trong suốt cuộc đời mình."
+    },
+    {
+      "id": "scene-03",
+      "title": "An interior geography",
+      "visual_goal": "Let present and imagined memories share the same space",
+      "transition": "wax to rose",
+      "shots": [
+        {
+          "id": "dial",
+          "start_frame": 1139,
+          "shot_type": "Macro",
+          "focal_subject": "An old watch",
+          "background": "a sloping desktop",
+          "visual_action": "Hands sweep back and the face loses its hour marks",
+          "end_frame": 1277,
+          "narration_cue": "Hiện tượng này không phải do trí nhớ kém hay sự suy thoái thần kinh theo nghĩa tiêu cực."
+        },
+        {
+          "id": "sands",
+          "start_frame": 1277,
+          "shot_type": "Cutaway",
+          "focal_subject": "An hourglass with two horizons",
+          "background": "a teal void",
+          "visual_action": "Sand drains into a miniature landscape",
+          "end_frame": 1536,
+          "narration_cue": "Thay vào đó, nó là hệ quả tất yếu của sự thay đổi cấu trúc ký ức khi não bộ mất dần khả năng phân biệt giữa thực tại và quá khứ xa xôi."
+        },
+        {
+          "id": "spool",
+          "start_frame": 1536,
+          "shot_type": "Top view",
+          "focal_subject": "Spools and an unwinding strand",
+          "background": "warm paper",
+          "visual_action": "Thread curves from one hub to another and draws a coastline",
+          "end_frame": 1735,
+          "narration_cue": "Khi người cao tuổi bắt đầu sống sót với những ký ức rất sớm, họ dần xây dựng nên một thế giới ký ức liên tục,"
+        },
+        {
+          "id": "border",
+          "start_frame": 1735,
+          "shot_type": "Double exposure",
+          "focal_subject": "Two banks of a river",
+          "background": "overlapping hills",
+          "visual_action": "Two skylines exchange places across a rising tide",
+          "end_frame": 1842,
+          "narration_cue": "nơi ranh giới giữa hiện tại và quá khứ trở nên mờ nhạt."
+        },
+        {
+          "id": "cake",
+          "start_frame": 1842,
+          "shot_type": "Still life",
+          "focal_subject": "A single birthday candle",
+          "background": "a dark dining room",
+          "visual_action": "The flame goes out and a ribbon of smoke rises",
+          "end_frame": 1916,
+          "narration_cue": "Họ không nhớ rõ ngày sinh nhật năm nào cả,"
+        },
+        {
+          "id": "rose",
+          "start_frame": 1916,
+          "shot_type": "Botanical close-up",
+          "focal_subject": "A red rose",
+          "background": "garden trellis",
+          "visual_action": "Layered petals unfurl and one sails free",
+          "end_frame": 2011,
+          "narration_cue": "nhưng họ lại nhớ đến mùi hoa hồng trong vườn hoàng gia Pháp"
+        },
+        {
+          "id": "garden",
+          "start_frame": 2011,
+          "shot_type": "Long perspective",
+          "focal_subject": "An avenue of clipped trees",
+          "background": "a garden at dusk",
+          "visual_action": "Passing hedges disclose a fountain and a pair of birds",
+          "end_frame": 2103,
+          "narration_cue": "hay cách người ta nói chuyện cách đây vài trăm năm."
+        }
+      ],
+      "start_frame": 1139,
+      "end_frame": 2103,
+      "narration_excerpt": "Hiện tượng này không phải do trí nhớ kém hay sự suy thoái thần kinh theo nghĩa tiêu cực. Thay vào đó, nó là hệ quả tất yếu của sự thay đổi cấu trúc ký ức khi não bộ mất dần khả năng phân biệt giữa thực tại và quá khứ xa xôi. Khi người cao tuổi bắt đầu sống sót với những ký ức rất sớm, họ dần xây dựng nên một thế giới ký ức liên tục, nơi ranh giới giữa hiện tại và quá khứ trở nên mờ nhạt. Họ không nhớ rõ ngày sinh nhật năm nào cả, nhưng họ lại nhớ đến mùi hoa hồng trong vườn hoàng gia Pháp hay cách người ta nói chuyện cách đây vài trăm năm."
+    },
+    {
+      "id": "scene-04",
+      "title": "Margaret as a story",
+      "visual_goal": "Mark the anecdote as unverified and stage it in paper",
+      "transition": "stage to countryside",
+      "shots": [
+        {
+          "id": "book",
+          "start_frame": 2103,
+          "shot_type": "Overhead",
+          "focal_subject": "A closed storybook",
+          "background": "scattered sheets on walnut",
+          "visual_action": "A cover swings away to a question mark and a name",
+          "end_frame": 2354,
+          "narration_cue": "Một cuộc nghiên cứu nổi tiếng từ Đại học New York vào những năm 1960 đã ghi nhận một trường hợp đặc biệt của cô gái tên Margaret."
+        },
+        {
+          "id": "cameo",
+          "start_frame": 2354,
+          "shot_type": "Cameo portrait",
+          "focal_subject": "An imagined Margaret",
+          "background": "a gilded oval on blue cloth",
+          "visual_action": "Side light reveals the face then the portrait fades",
+          "end_frame": 2513,
+          "narration_cue": "Cô ấy sống sót hơn tám mươi tuổi, và khi gần đến lúc mất đi hoàn toàn ký ức về hiện tại,"
+        },
+        {
+          "id": "stage",
+          "start_frame": 2513,
+          "shot_type": "Toy theatre",
+          "focal_subject": "A paper city",
+          "background": "crimson curtains",
+          "visual_action": "Curtains part over a miniature city and a tricolour",
+          "end_frame": 2649,
+          "narration_cue": "cô bắt đầu kể lại câu chuyện về Cách mạng Pháp với chi tiết tinh tế đến kinh ngạc."
+        },
+        {
+          "id": "chess",
+          "start_frame": 2649,
+          "shot_type": "Low angle",
+          "focal_subject": "Opposing chess pieces",
+          "background": "vanishing checkerboard",
+          "visual_action": "A king leans and topples between two ranks",
+          "end_frame": 2853,
+          "narration_cue": "Cô không chỉ nhớ tên các vị vua mà còn nhớ rõ ràng về những cuộc đấu tranh giữa các phe phái chính trị vào thời đó."
+        },
+        {
+          "id": "farm",
+          "start_frame": 2853,
+          "shot_type": "Landscape",
+          "focal_subject": "A farmhouse in rolling fields",
+          "background": "wheat and evening sun",
+          "visual_action": "A flock leaves the roof as the foreground passes",
+          "end_frame": 3039,
+          "narration_cue": "Điều đáng sợ và thú vị là sự thật rằng Margaret đã từng sống sót trong một gia đình nông thôn yên tĩnh,"
+        },
+        {
+          "id": "steam",
+          "start_frame": 3039,
+          "shot_type": "Industrial panorama",
+          "focal_subject": "A flywheel and stacks",
+          "background": "smoke against apricot sky",
+          "visual_action": "A piston turns and steam covers the chimneys",
+          "end_frame": 3170,
+          "narration_cue": "chưa bao giờ biết đến khái niệm về nhà máy hơi nước hay cuộc cách mạng công nghiệp."
+        }
+      ],
+      "start_frame": 2103,
+      "end_frame": 3170,
+      "narration_excerpt": "Một cuộc nghiên cứu nổi tiếng từ Đại học New York vào những năm 1960 đã ghi nhận một trường hợp đặc biệt của cô gái tên Margaret. Cô ấy sống sót hơn tám mươi tuổi, và khi gần đến lúc mất đi hoàn toàn ký ức về hiện tại, cô bắt đầu kể lại câu chuyện về Cách mạng Pháp với chi tiết tinh tế đến kinh ngạc. Cô không chỉ nhớ tên các vị vua mà còn nhớ rõ ràng về những cuộc đấu tranh giữa các phe phái chính trị vào thời đó. Điều đáng sợ và thú vị là sự thật rằng Margaret đã từng sống sót trong một gia đình nông thôn yên tĩnh, chưa bao giờ biết đến khái niệm về nhà máy hơi nước hay cuộc cách mạng công nghiệp."
+    },
+    {
+      "id": "scene-05",
+      "title": "Filling an absence",
+      "visual_goal": "Trace how fragments can suggest a whole without depicting clinical mechanisms",
+      "transition": "lines become film",
+      "shots": [
+        {
+          "id": "torn",
+          "start_frame": 3170,
+          "shot_type": "Collage",
+          "focal_subject": "Separated scraps of a city",
+          "background": "a dark worktable",
+          "visual_action": "Irregular torn pieces slide into place leaving a pale gap",
+          "end_frame": 3320,
+          "narration_cue": "Khi cô hồi tưởng lại thế kỷ XIX, não bộ của cô đã tự động điền đầy khoảng trống bằng"
+        },
+        {
+          "id": "fill",
+          "start_frame": 3320,
+          "shot_type": "Macro insert",
+          "focal_subject": "A blank cutout",
+          "background": "paper over brickwork",
+          "visual_action": "An ink drawing grows across the missing section",
+          "end_frame": 3550,
+          "narration_cue": "những chi tiết mà chính người kể chuyện cũng không thể nào nghĩ ra trước đó, bởi thông tin này nằm ngoài phạm vi kinh nghiệm thực tế của cô."
+        },
+        {
+          "id": "loom",
+          "start_frame": 3550,
+          "shot_type": "Overhead diagram",
+          "focal_subject": "A shuttle",
+          "background": "parallel warp threads",
+          "visual_action": "The shuttle crosses and lays a contrasting thread",
+          "end_frame": 3703,
+          "narration_cue": "Đây là minh chứng cho một cơ chế thần kinh kỳ lạ: sự kết nối giữa các ký ức được lưu"
+        },
+        {
+          "id": "links",
+          "start_frame": 3703,
+          "shot_type": "Constellation",
+          "focal_subject": "A flame, a shell and a rose",
+          "background": "a night sky",
+          "visual_action": "Connections bypass a straight row of ticks to join three objects",
+          "end_frame": 3863,
+          "narration_cue": "trữ trong não bộ dựa trên cảm xúc và cảm giác chứ không phải theo thứ tự thời gian tuyến tính."
+        },
+        {
+          "id": "tiles",
+          "start_frame": 3863,
+          "shot_type": "Exploded view",
+          "focal_subject": "Loose ceramic tiles",
+          "background": "a green tiled floor",
+          "visual_action": "Pieces spin toward a vacant diamond",
+          "end_frame": 4027,
+          "narration_cue": "Khi người lớn tuổi bắt đầu mất đi khả năng phân tích hiện tại, não bộ tìm kiếm các mảnh ghép từ quá"
+        },
+        {
+          "id": "mosaic",
+          "start_frame": 4027,
+          "shot_type": "Full frame mosaic",
+          "focal_subject": "A sun in broken glass",
+          "background": "grouted blue tiles",
+          "visual_action": "A missing central shard settles and sunlight spreads",
+          "end_frame": 4137,
+          "narration_cue": "khứ xa xôi để lấp đầy khoảng trống của những gì đã xảy ra."
+        }
+      ],
+      "start_frame": 3170,
+      "end_frame": 4137,
+      "narration_excerpt": "Khi cô hồi tưởng lại thế kỷ XIX, não bộ của cô đã tự động điền đầy khoảng trống bằng những chi tiết mà chính người kể chuyện cũng không thể nào nghĩ ra trước đó, bởi thông tin này nằm ngoài phạm vi kinh nghiệm thực tế của cô. Đây là minh chứng cho một cơ chế thần kinh kỳ lạ: sự kết nối giữa các ký ức được lưu trữ trong não bộ dựa trên cảm xúc và cảm giác chứ không phải theo thứ tự thời gian tuyến tính. Khi người lớn tuổi bắt đầu mất đi khả năng phân tích hiện tại, não bộ tìm kiếm các mảnh ghép từ quá khứ xa xôi để lấp đầy khoảng trống của những gì đã xảy ra."
+    },
+    {
+      "id": "scene-06",
+      "title": "A memory or an invention",
+      "visual_goal": "Move from a concrete event into an imagined scene",
+      "transition": "projector cut",
+      "shots": [
+        {
+          "id": "film",
+          "start_frame": 4137,
+          "shot_type": "Diagonal contact strip",
+          "focal_subject": "Two film negatives",
+          "background": "a light table",
+          "visual_action": "Sprocket holes feed past and a loupe isolates a frame",
+          "end_frame": 4297,
+          "narration_cue": "Sự khác biệt lớn nhất giữa Anemoia và ký ức bình thường là ở độ chi tiết mà người ta nhớ lại."
+        },
+        {
+          "id": "photo",
+          "start_frame": 4297,
+          "shot_type": "Snapshot",
+          "focal_subject": "A bicycle by a wall",
+          "background": "a quiet summer street",
+          "visual_action": "A white exposure clears to reveal a parked bicycle",
+          "end_frame": 4420,
+          "narration_cue": "Người trẻ tuổi thường nhớ lại một sự kiện cụ thể với nhiều chi tiết đúng,"
+        },
+        {
+          "id": "flight",
+          "start_frame": 4420,
+          "shot_type": "Surreal wide",
+          "focal_subject": "The bicycle in the sky",
+          "background": "clouds over roofs",
+          "visual_action": "Wheels turn and the bicycle lifts into the clouds",
+          "end_frame": 4623,
+          "narration_cue": "nhưng người trải qua Anemoia lại có xu hướng tạo ra một câu chuyện hoàn chỉnh về những gì chưa từng xảy ra."
+        },
+        {
+          "id": "beam",
+          "start_frame": 4623,
+          "shot_type": "Projection booth",
+          "focal_subject": "Twin reels",
+          "background": "darkness and dust",
+          "visual_action": "A cone of light widens into the next question",
+          "end_frame": 4747,
+          "narration_cue": "Họ không cố gắng che giấu sự thật mà thực sự tin rằng điều đó đã发生过."
+        }
+      ],
+      "start_frame": 4137,
+      "end_frame": 4747,
+      "narration_excerpt": "Sự khác biệt lớn nhất giữa Anemoia và ký ức bình thường là ở độ chi tiết mà người ta nhớ lại. Người trẻ tuổi thường nhớ lại một sự kiện cụ thể với nhiều chi tiết đúng, nhưng người trải qua Anemoia lại có xu hướng tạo ra một câu chuyện hoàn chỉnh về những gì chưa từng xảy ra. Họ không cố gắng che giấu sự thật mà thực sự tin rằng điều đó đã发生过."
+    },
+    {
+      "id": "scene-07",
+      "title": "An unanswered question",
+      "visual_goal": "Show the gap between storytelling and evidence",
+      "transition": "paper folds into a mirror",
+      "shots": [
+        {
+          "id": "chairs",
+          "start_frame": 4747,
+          "shot_type": "Two shot",
+          "focal_subject": "Two empty chairs",
+          "background": "a pool of lamplight",
+          "visual_action": "Alternating light falls across an empty conversation",
+          "end_frame": 4876,
+          "narration_cue": "Một thí nghiệm thú vị khác cho thấy rằng khi các chuyên gia tâm lý học hỏi những người"
+        },
+        {
+          "id": "marks",
+          "start_frame": 4876,
+          "shot_type": "Kinetic lettering",
+          "focal_subject": "An oversized question mark",
+          "background": "a dark typesetter tray",
+          "visual_action": "Small question marks accumulate into a larger one",
+          "end_frame": 5089,
+          "narration_cue": "cao tuổi về các sự kiện lịch sử họ chưa bao giờ biết đến, họ nhận được những câu trả lời chi tiết đến mức khó tin."
+        },
+        {
+          "id": "scroll",
+          "start_frame": 5089,
+          "shot_type": "Paper panorama",
+          "focal_subject": "A city drawn in ink",
+          "background": "an unrolling scroll",
+          "visual_action": "An illustrated street extends across an empty page",
+          "end_frame": 5309,
+          "narration_cue": "Người lớn tuổi không chỉ mô tả chính xác bối cảnh mà còn đưa ra các suy luận và kết luận phù hợp với thực tế lịch sử."
+        },
+        {
+          "id": "quill",
+          "start_frame": 5309,
+          "shot_type": "Close detail",
+          "focal_subject": "An ink nib",
+          "background": "a field of ruled lines",
+          "visual_action": "The nib draws a winding river across the rules",
+          "end_frame": 5514,
+          "narration_cue": "Điều này cho thấy não bộ có một cơ chế tự động hóa để tái tạo lại quá khứ dựa trên cảm xúc và ký ức sơ khai,"
+        },
+        {
+          "id": "blot",
+          "start_frame": 5514,
+          "shot_type": "Graphic cut",
+          "focal_subject": "A drop of ink",
+          "background": "cream paper",
+          "visual_action": "A spreading bloom obscures the grid",
+          "end_frame": 5590,
+          "narration_cue": "chứ không phải dựa trên dữ liệu khách quan."
+        }
+      ],
+      "start_frame": 4747,
+      "end_frame": 5590,
+      "narration_excerpt": "Một thí nghiệm thú vị khác cho thấy rằng khi các chuyên gia tâm lý học hỏi những người cao tuổi về các sự kiện lịch sử họ chưa bao giờ biết đến, họ nhận được những câu trả lời chi tiết đến mức khó tin. Người lớn tuổi không chỉ mô tả chính xác bối cảnh mà còn đưa ra các suy luận và kết luận phù hợp với thực tế lịch sử. Điều này cho thấy não bộ có một cơ chế tự động hóa để tái tạo lại quá khứ dựa trên cảm xúc và ký ức sơ khai, chứ không phải dựa trên dữ liệu khách quan."
+    },
+    {
+      "id": "scene-08",
+      "title": "Who is remembering",
+      "visual_goal": "Enter a gallery of imagined identities",
+      "transition": "mirror to theatre",
+      "shots": [
+        {
+          "id": "mirror",
+          "start_frame": 5590,
+          "shot_type": "Over the shoulder",
+          "focal_subject": "A profile reflected in glass",
+          "background": "an arched dressing mirror",
+          "visual_action": "The reflection changes colour and looks into a sunset",
+          "end_frame": 5719,
+          "narration_cue": "Anemoia cũng liên quan mật thiết đến sự thay đổi nhận thức về bản thân."
+        },
+        {
+          "id": "train",
+          "start_frame": 5719,
+          "shot_type": "Passenger POV",
+          "focal_subject": "Passing fields",
+          "background": "a railway carriage",
+          "visual_action": "Telegraph poles race past slower distant houses",
+          "end_frame": 5908,
+          "narration_cue": "Khi người lớn tuổi bắt đầu sống sót với những ký ức rất sớm, họ dần xây dựng nên một thế giới ký ức liên tục,"
+        },
+        {
+          "id": "rails",
+          "start_frame": 5908,
+          "shot_type": "One point perspective",
+          "focal_subject": "Two diverging tracks",
+          "background": "mist and pines",
+          "visual_action": "Sleepers pass under the viewer as the tracks separate",
+          "end_frame": 6015,
+          "narration_cue": "nơi ranh giới giữa hiện tại và quá khứ trở nên mờ nhạt."
+        },
+        {
+          "id": "album",
+          "start_frame": 6015,
+          "shot_type": "Overhead montage",
+          "focal_subject": "An open album",
+          "background": "a blue writing desk",
+          "visual_action": "A landscape print slips under photo corners beside a portrait",
+          "end_frame": 6178,
+          "narration_cue": "Họ không chỉ nhớ lại quá khứ mà còn cố gắng tích hợp nó vào câu chuyện cuộc đời của mình."
+        },
+        {
+          "id": "masks",
+          "start_frame": 6178,
+          "shot_type": "Theatrical close-up",
+          "focal_subject": "A painted mask",
+          "background": "a dark backstage space",
+          "visual_action": "A second mask rises behind the first",
+          "end_frame": 6303,
+          "narration_cue": "Một số người thậm chí tin rằng họ từng sống sót trong những thời đại khác,"
+        },
+        {
+          "id": "cast",
+          "start_frame": 6303,
+          "shot_type": "Shadow play",
+          "focal_subject": "A line of silhouettes",
+          "background": "a backlit fabric screen",
+          "visual_action": "Successive profiles take the stage at different depths",
+          "end_frame": 6416,
+          "narration_cue": "tạo ra các nhân vật đa dạng để lấp đầy khoảng trống của ký ức."
+        },
+        {
+          "id": "lamp",
+          "start_frame": 6416,
+          "shot_type": "Bedside still life",
+          "focal_subject": "An amber reading lamp",
+          "background": "a dark wall with framed images",
+          "visual_action": "The beam narrows and one picture remains lit",
+          "end_frame": 6672,
+          "narration_cue": "Sự thật là đây không phải là ảo giác hay điên loạn mà là một cách thức tồn tại đặc biệt của não bộ đối mặt với sự mất mát dần của ký ức hiện tại."
+        }
+      ],
+      "start_frame": 5590,
+      "end_frame": 6672,
+      "narration_excerpt": "Anemoia cũng liên quan mật thiết đến sự thay đổi nhận thức về bản thân. Khi người lớn tuổi bắt đầu sống sót với những ký ức rất sớm, họ dần xây dựng nên một thế giới ký ức liên tục, nơi ranh giới giữa hiện tại và quá khứ trở nên mờ nhạt. Họ không chỉ nhớ lại quá khứ mà còn cố gắng tích hợp nó vào câu chuyện cuộc đời của mình. Một số người thậm chí tin rằng họ từng sống sót trong những thời đại khác, tạo ra các nhân vật đa dạng để lấp đầy khoảng trống của ký ức. Sự thật là đây không phải là ảo giác hay điên loạn mà là một cách thức tồn tại đặc biệt của não bộ đối mặt với sự mất mát dần của ký ức hiện tại."
+    },
+    {
+      "id": "scene-09",
+      "title": "Two layers of paint",
+      "visual_goal": "Show the real and imagined planes visibly combining",
+      "transition": "paint to water",
+      "shots": [
+        {
+          "id": "sheets",
+          "start_frame": 6672,
+          "shot_type": "Oblique cutaway",
+          "focal_subject": "Two transparent sheets",
+          "background": "a midnight workbench",
+          "visual_action": "Floating prints separate to expose the image beneath",
+          "end_frame": 6824,
+          "narration_cue": "Khi bạn nghĩ về nỗi nhớ này, hãy tưởng tượng một bức tranh gồm nhiều lớp chồng lên nhau."
+        },
+        {
+          "id": "street",
+          "start_frame": 6824,
+          "shot_type": "Street level",
+          "focal_subject": "Wet paving and lit windows",
+          "background": "a rainy street",
+          "visual_action": "Reflections shimmer as rain passes through a streetlight",
+          "end_frame": 6960,
+          "narration_cue": "Lớp dưới cùng là thực tại khắc nghiệt của cuộc đời bạn với những gì đã diễn ra,"
+        },
+        {
+          "id": "paint",
+          "start_frame": 6960,
+          "shot_type": "Brush reveal",
+          "focal_subject": "A golden garden",
+          "background": "the rainwashed street",
+          "visual_action": "Broad strokes of sunset replace the rain",
+          "end_frame": 7066,
+          "narration_cue": "và lớp trên cùng là ảo mộng của quá khứ chưa từng đến."
+        },
+        {
+          "id": "union",
+          "start_frame": 7066,
+          "shot_type": "Moving split view",
+          "focal_subject": "The street and garden",
+          "background": "a luminous circular lens",
+          "visual_action": "The lens moves across the street and opens onto the garden",
+          "end_frame": 7290,
+          "narration_cue": "Sự giao thoa giữa hai lớp đó tạo nên thế giới Anemoia đầy poignancy mà chỉ những người lớn tuổi mới có thể cảm nhận được."
+        },
+        {
+          "id": "pool",
+          "start_frame": 7290,
+          "shot_type": "Reflection",
+          "focal_subject": "A moon in water",
+          "background": "a reed lined pond",
+          "visual_action": "A falling petal disturbs the moon",
+          "end_frame": 7431,
+          "narration_cue": "Nó khiến chúng ta suy nghĩ về bản chất của ký ức và ý nghĩa của trải nghiệm thực tế."
+        },
+        {
+          "id": "empty",
+          "start_frame": 7431,
+          "shot_type": "Negative space",
+          "focal_subject": "A vacant silhouette",
+          "background": "a field of wildflowers",
+          "visual_action": "Flowers appear through the absent figure",
+          "end_frame": 7643,
+          "narration_cue": "Có lẽ chính sự vắng mặt của quá khứ thực tế mới là điều giúp hình dung rõ ràng nhất về những gì đã từng xảy ra."
+        }
+      ],
+      "start_frame": 6672,
+      "end_frame": 7643,
+      "narration_excerpt": "Khi bạn nghĩ về nỗi nhớ này, hãy tưởng tượng một bức tranh gồm nhiều lớp chồng lên nhau. Lớp dưới cùng là thực tại khắc nghiệt của cuộc đời bạn với những gì đã diễn ra, và lớp trên cùng là ảo mộng của quá khứ chưa từng đến. Sự giao thoa giữa hai lớp đó tạo nên thế giới Anemoia đầy poignancy mà chỉ những người lớn tuổi mới có thể cảm nhận được. Nó khiến chúng ta suy nghĩ về bản chất của ký ức và ý nghĩa của trải nghiệm thực tế. Có lẽ chính sự vắng mặt của quá khứ thực tế mới là điều giúp hình dung rõ ràng nhất về những gì đã từng xảy ra."
+    },
+    {
+      "id": "scene-10",
+      "title": "What remains",
+      "visual_goal": "Translate a story into light and traces",
+      "transition": "traces to night",
+      "shots": [
+        {
+          "id": "seed",
+          "start_frame": 7643,
+          "shot_type": "Underground section",
+          "focal_subject": "A seed and roots",
+          "background": "dark umber earth",
+          "visual_action": "Roots branch below while a stem rises",
+          "end_frame": 7838,
+          "narration_cue": "Khi người lớn tuổi bắt đầu sống sót với những ký ức rất sớm, họ dần xây dựng nên một thế giới ký ức liên tục,"
+        },
+        {
+          "id": "tree",
+          "start_frame": 7838,
+          "shot_type": "Low angle",
+          "focal_subject": "A spreading tree",
+          "background": "evening hillside",
+          "visual_action": "The crown fills with leaves then releases a handful",
+          "end_frame": 7942,
+          "narration_cue": "nơi ranh giới giữa hiện tại và quá khứ trở nên mờ nhạt."
+        },
+        {
+          "id": "record",
+          "start_frame": 7942,
+          "shot_type": "Macro",
+          "focal_subject": "A record and stylus",
+          "background": "a turntable",
+          "visual_action": "A groove catches the light and a tonearm settles",
+          "end_frame": 8058,
+          "narration_cue": "Anemoia nhắc nhở chúng ta rằng ký ức không chỉ là bản ghi sự kiện"
+        },
+        {
+          "id": "song",
+          "start_frame": 8058,
+          "shot_type": "Ribbon drawing",
+          "focal_subject": "A musical phrase",
+          "background": "the open sky",
+          "visual_action": "The staff curves into a flock of birds",
+          "end_frame": 8186,
+          "narration_cue": "mà còn là một câu chuyện được kể lại bởi cảm xúc và nhận thức."
+        },
+        {
+          "id": "frame",
+          "start_frame": 8186,
+          "shot_type": "Through a frame",
+          "focal_subject": "A gilt rectangle",
+          "background": "a boundless sea",
+          "visual_action": "The framed sky drifts out of alignment with the real horizon",
+          "end_frame": 8311,
+          "narration_cue": "Nó cũng đặt ra câu hỏi sâu sắc về định nghĩa của thực tại trong đời người."
+        },
+        {
+          "id": "seen",
+          "start_frame": 8311,
+          "shot_type": "Diptych",
+          "focal_subject": "A clear and a hazy sail",
+          "background": "two adjacent coastlines",
+          "visual_action": "The visible boat fades as the absent one gains colour",
+          "end_frame": 8501,
+          "narration_cue": "Có những điều bạn nhớ kỹ nhưng chưa từng thấy, và có những điều bạn thấy nhưng đã mờ dần theo thời gian."
+        }
+      ],
+      "start_frame": 7643,
+      "end_frame": 8501,
+      "narration_excerpt": "Khi người lớn tuổi bắt đầu sống sót với những ký ức rất sớm, họ dần xây dựng nên một thế giới ký ức liên tục, nơi ranh giới giữa hiện tại và quá khứ trở nên mờ nhạt. Anemoia nhắc nhở chúng ta rằng ký ức không chỉ là bản ghi sự kiện mà còn là một câu chuyện được kể lại bởi cảm xúc và nhận thức. Nó cũng đặt ra câu hỏi sâu sắc về định nghĩa của thực tại trong đời người. Có những điều bạn nhớ kỹ nhưng chưa từng thấy, và có những điều bạn thấy nhưng đã mờ dần theo thời gian."
+    },
+    {
+      "id": "scene-11",
+      "title": "A light to keep",
+      "visual_goal": "Give the closing reflection a quiet place without making health promises",
+      "transition": "beacon to envelope",
+      "shots": [
+        {
+          "id": "light",
+          "start_frame": 8501,
+          "shot_type": "Night exterior",
+          "focal_subject": "A lighthouse",
+          "background": "a rugged cliff at night",
+          "visual_action": "A beam passes over a tiny boat",
+          "end_frame": 8604,
+          "narration_cue": "Sự thật là những người trải qua Anemoia không bị lạc lối,"
+        },
+        {
+          "id": "boat",
+          "start_frame": 8604,
+          "shot_type": "Water level",
+          "focal_subject": "A drifting sailboat",
+          "background": "night swell",
+          "visual_action": "The hull rides two swells toward a patch of light",
+          "end_frame": 8747,
+          "narration_cue": "mà họ đang tìm kiếm một cách để tồn tại với sự mất mát của ký ức hiện tại."
+        },
+        {
+          "id": "home",
+          "start_frame": 8747,
+          "shot_type": "Distant view",
+          "focal_subject": "One lit window",
+          "background": "a hillside village",
+          "visual_action": "Lights turn on along the path home",
+          "end_frame": 8861,
+          "narration_cue": "Nếu bạn là người lớn tuổi đang sống sót với những ký ức rất sớm,"
+        },
+        {
+          "id": "tea",
+          "start_frame": 8861,
+          "shot_type": "Table detail",
+          "focal_subject": "Two cups of tea",
+          "background": "a warmly lit kitchen",
+          "visual_action": "Crossing steam curls meet above the cups",
+          "end_frame": 9066,
+          "narration_cue": "hãy biết rằng điều này không phải là dấu hiệu của sự suy giảm mà là một phần tự nhiên của quá trình già hóa não bộ."
+        },
+        {
+          "id": "cord",
+          "start_frame": 9066,
+          "shot_type": "Street elevation",
+          "focal_subject": "A clothesline between windows",
+          "background": "a twilight courtyard",
+          "visual_action": "A note travels on a cord as both windows glow",
+          "end_frame": 9281,
+          "narration_cue": "Nó cho thấy khả năng thích ứng phi thường của não bộ để giữ vững kết nối cảm xúc dù thực tại đã thay đổi hoàn toàn."
+        }
+      ],
+      "start_frame": 8501,
+      "end_frame": 9281,
+      "narration_excerpt": "Sự thật là những người trải qua Anemoia không bị lạc lối, mà họ đang tìm kiếm một cách để tồn tại với sự mất mát của ký ức hiện tại. Nếu bạn là người lớn tuổi đang sống sót với những ký ức rất sớm, hãy biết rằng điều này không phải là dấu hiệu của sự suy giảm mà là một phần tự nhiên của quá trình già hóa não bộ. Nó cho thấy khả năng thích ứng phi thường của não bộ để giữ vững kết nối cảm xúc dù thực tại đã thay đổi hoàn toàn."
+    },
+    {
+      "id": "scene-12",
+      "title": "Return address",
+      "visual_goal": "Leave the viewer with a question and a keepsake",
+      "transition": "hold the last trace",
+      "shots": [
+        {
+          "id": "ask",
+          "start_frame": 9281,
+          "shot_type": "Graphic question",
+          "focal_subject": "A handwritten invitation",
+          "background": "an open envelope",
+          "visual_action": "The question emerges from the envelope",
+          "end_frame": 9361,
+          "narration_cue": "Còn bạn nghĩ sao về hiện tượng Anemoia?"
+        },
+        {
+          "id": "build",
+          "start_frame": 9361,
+          "shot_type": "Paper construction",
+          "focal_subject": "A pop-up town",
+          "background": "an unfolded card",
+          "visual_action": "Houses fan up along a crease",
+          "end_frame": 9523,
+          "narration_cue": "Bạn có tin rằng trí nhớ của người lớn tuổi đang xây dựng nên một thế giới mới hoàn toàn,"
+        },
+        {
+          "id": "keep",
+          "start_frame": 9523,
+          "shot_type": "Overhead detail",
+          "focal_subject": "A pressed rose",
+          "background": "a folded letter",
+          "visual_action": "The letter closes around a single petal",
+          "end_frame": 9671,
+          "narration_cue": "hay họ chỉ đang cố gắng giữ lại những gì còn sót lại từ quá khứ thực tế?"
+        },
+        {
+          "id": "post",
+          "start_frame": 9671,
+          "shot_type": "Wide farewell",
+          "focal_subject": "A paper boat carrying the petal",
+          "background": "dawn on the opening sea",
+          "visual_action": "The folded note sails away under a final question",
+          "end_frame": 9828,
+          "narration_cue": "Hãy chia sẻ suy nghĩ của mình trong phần bình luận dưới đây để cùng thảo luận thêm về bí ẩn này."
+        }
+      ],
+      "start_frame": 9281,
+      "end_frame": 9828,
+      "narration_excerpt": "Còn bạn nghĩ sao về hiện tượng Anemoia? Bạn có tin rằng trí nhớ của người lớn tuổi đang xây dựng nên một thế giới mới hoàn toàn, hay họ chỉ đang cố gắng giữ lại những gì còn sót lại từ quá khứ thực tế? Hãy chia sẻ suy nghĩ của mình trong phần bình luận dưới đây để cùng thảo luận thêm về bí ẩn này."
+    }
+  ]
+}

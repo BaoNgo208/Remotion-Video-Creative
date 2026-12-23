@@ -1,0 +1,248 @@
+{
+  "timing_method": "estimated",
+  "duration_frames": 4393,
+  "scenes": [
+    {
+      "id": "axis",
+      "start_frame": 0,
+      "end_frame": 237,
+      "narration_excerpt": "Hãy tưởng tượng một thế giới nơi Mặt Trời là một ngôi sao xa vời di chuyển trên bầu trời, trong khi Trái Đất đứng im bất động ở chính giữa.",
+      "visual_goal": "Introduce apparent motion",
+      "focal_subject": "Earth and sun",
+      "background": "Night wheel",
+      "motion": "Sun sweeps around Earth",
+      "transition": "Direct opening"
+    },
+    {
+      "id": "atlas",
+      "start_frame": 237,
+      "end_frame": 530,
+      "narration_excerpt": "Đó là nhận thức của hầu hết con người hàng nghìn năm trước. Họ vẽ những bản đồ với Mặt Trăng và Sao Hỏa quay quanh mình, tin rằng địa cầu là trung tâm của mọi thứ.",
+      "visual_goal": "Picture inherited model",
+      "focal_subject": "Moon and Mars",
+      "background": "Parchment",
+      "motion": "Reveal Moon and Mars on engraved rings",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "fracture",
+      "start_frame": 530,
+      "end_frame": 604,
+      "narration_excerpt": "Nhưng tại sao niềm tin này lại sụp đổ?",
+      "visual_goal": "Question model",
+      "focal_subject": "Broken rings",
+      "background": "Midnight",
+      "motion": "Separate engraved arcs",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "rumour",
+      "start_frame": 604,
+      "end_frame": 799,
+      "narration_excerpt": "Không phải vì một thí nghiệm trong phòng lab, mà nhờ một người đàn ông mù từ nhỏ đã nhìn thấy thiên hà Andromeda.",
+      "visual_goal": "Question anecdote",
+      "focal_subject": "Spiral",
+      "background": "Star field",
+      "motion": "Reveal a spiral beneath a skeptical headline",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "ellipse",
+      "start_frame": 799,
+      "end_frame": 1033,
+      "narration_excerpt": "Người mù tên Johannes Kepler không thể nhìn thấy ánh sáng nhưng ông vẫn vẽ ra quỹ đạo của các hành tinh dựa trên toán học.",
+      "visual_goal": "Explore mathematics",
+      "focal_subject": "Ellipse",
+      "background": "Drafting table",
+      "motion": "Reveal an ellipse behind a moving planet",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "archive",
+      "start_frame": 1033,
+      "end_frame": 1278,
+      "narration_excerpt": "Sau đó, người ta tìm thấy nhà máy in của ông nơi có chứa những bản đồ sai lầm, cho thấy ông từng tin vào mô hình Trái Đất ở giữa.",
+      "visual_goal": "Signal uncertainty",
+      "focal_subject": "Loose charts",
+      "background": "Wood",
+      "motion": "Separate sheets",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "lens",
+      "start_frame": 1278,
+      "end_frame": 1427,
+      "narration_excerpt": "Nhưng điều khiến chúng ta giật mình là cách nhân loại đã chấp nhận sự thật sau này.",
+      "visual_goal": "Shift to observation",
+      "focal_subject": "Telescope",
+      "background": "Arched window",
+      "motion": "Follow telescope to star",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "galileo",
+      "start_frame": 1427,
+      "end_frame": 1660,
+      "narration_excerpt": "Galileo không phải là người đầu tiên phát hiện ra các hành tinh quay quanh Mặt Trời mà ông chỉ là người dám công bố nó trước mặt Giáo hội.",
+      "visual_goal": "Look through glass",
+      "focal_subject": "Banded planet",
+      "background": "Eyepiece",
+      "motion": "Reveal moons",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "depth",
+      "start_frame": 1660,
+      "end_frame": 1881,
+      "narration_excerpt": "Việc này xảy ra vào những năm 1600, thời điểm con người bắt đầu hiểu rằng vũ trụ rộng lớn hơn nhiều so với tưởng tượng.",
+      "visual_goal": "Expand field",
+      "focal_subject": "Clusters",
+      "background": "Nebula",
+      "motion": "Pull back",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "exchange",
+      "start_frame": 1881,
+      "end_frame": 2047,
+      "narration_excerpt": "Từ đó, chúng ta chuyển từ tư duy địa tâm sang nhật tâm, mở ra kỷ nguyên khoa học hiện đại.",
+      "visual_goal": "Change origin",
+      "focal_subject": "Earth and Sun",
+      "background": "Celestial chart",
+      "motion": "Transfer center",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "eye",
+      "start_frame": 2047,
+      "end_frame": 2293,
+      "narration_excerpt": "Nhưng câu hỏi sâu xa hơn là tại sao niềm tin sai lệch này lại tồn tại lâu đến vậy? Đó là do giới hạn của tri thức thời bấy giờ.",
+      "visual_goal": "Question belief",
+      "focal_subject": "Earth in iris",
+      "background": "Ink sky",
+      "motion": "Focus on iris",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "summit",
+      "start_frame": 2293,
+      "end_frame": 2499,
+      "narration_excerpt": "Khi con người nhìn lên bầu trời đêm, họ thấy những điểm sáng dường như cố định, tạo cảm giác Trái Đất không di chuyển.",
+      "visual_goal": "View from home",
+      "focal_subject": "Observer",
+      "background": "Mountain ridge",
+      "motion": "Reveal stars in succession",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "wanderer",
+      "start_frame": 2499,
+      "end_frame": 2714,
+      "narration_excerpt": "Sự thật là các hành tinh thực sự đang di chuyển nhưng tốc độ rất chậm khiến mắt thường khó nhận biết được khoảng cách khổng lồ.",
+      "visual_goal": "Show displacement",
+      "focal_subject": "Planet",
+      "background": "Night chart",
+      "motion": "Trace successive positions",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "reflection",
+      "start_frame": 2714,
+      "end_frame": 2902,
+      "narration_excerpt": "Và điều thú vị nhất là niềm tin này không chỉ sai lầm về khoa học mà còn phản ánh tâm lý con người.",
+      "visual_goal": "Explore psychology",
+      "focal_subject": "Eye",
+      "background": "Ink sky",
+      "motion": "Move reflection",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "self",
+      "start_frame": 2902,
+      "end_frame": 3078,
+      "narration_excerpt": "Chúng ta luôn có xu hướng đặt mình vào trung tâm của câu chuyện, dù đó là vũ trụ hay xã hội.",
+      "visual_goal": "Locate oneself",
+      "focal_subject": "Observer",
+      "background": "Ridge",
+      "motion": "Shift rings",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "speck",
+      "start_frame": 3078,
+      "end_frame": 3393,
+      "narration_excerpt": "Ngày nay, khi chúng ta hiểu rằng Trái Đất chỉ là một hành tinh nhỏ bé quay quanh một ngôi sao trong vô vàn vũ trụ, niềm tin cũ đã biến thành bài học về khiêm tốn trước tự nhiên.",
+      "visual_goal": "Convey humility",
+      "focal_subject": "Earth",
+      "background": "Stellar field",
+      "motion": "Pull back from globe",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "inward",
+      "start_frame": 3393,
+      "end_frame": 3551,
+      "narration_excerpt": "Nhưng thay vì chỉ dừng lại ở sự thật khoa học, hãy nhìn sâu hơn vào ý nghĩa của nó.",
+      "visual_goal": "Look closer",
+      "focal_subject": "Magnifier",
+      "background": "Paper",
+      "motion": "Scan chart",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "open",
+      "start_frame": 3551,
+      "end_frame": 3697,
+      "narration_excerpt": "Sự sụp đổ của thuyết địa tâm không phải là kết thúc mà là khởi đầu cho tư duy phản biện.",
+      "visual_goal": "Reconsider certainty",
+      "focal_subject": "Broken orbit",
+      "background": "Night wheel",
+      "motion": "Open arcs",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "revision",
+      "start_frame": 3697,
+      "end_frame": 3870,
+      "narration_excerpt": "Nó dạy chúng ta rằng kiến thức không ngừng phát triển và những niềm tin tưởng như chắc chắn có thể bị thách thức.",
+      "visual_goal": "Test assumptions",
+      "focal_subject": "Two paths",
+      "background": "Paper",
+      "motion": "Redraw ellipse",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "question",
+      "start_frame": 3870,
+      "end_frame": 4041,
+      "narration_excerpt": "Và điều quan trọng nhất là chúng ta cần dám đặt câu hỏi thay vì chấp nhận những gì người lớn kể lại.",
+      "visual_goal": "Invite doubt",
+      "focal_subject": "Question mark",
+      "background": "Night sky",
+      "motion": "Light stars in sequence",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "return",
+      "start_frame": 4041,
+      "end_frame": 4239,
+      "narration_excerpt": "Bây giờ, bạn có bao giờ cảm thấy mình đang ở vị trí trung tâm trong các vấn đề đang xảy ra xung quanh không?",
+      "visual_goal": "Address viewer",
+      "focal_subject": "Observer",
+      "background": "Ridge",
+      "motion": "Move focus across sky",
+      "transition": "Match dissolve"
+    },
+    {
+      "id": "reply",
+      "start_frame": 4239,
+      "end_frame": 4393,
+      "narration_excerpt": "Hãy viết vào phần bình luận nếu bạn từng tin một điều gì đó quá mức về địa điểm của chính mình.",
+      "visual_goal": "Invite response",
+      "focal_subject": "Meteor",
+      "background": "Ridge",
+      "motion": "Streak and settle",
+      "transition": "Continuous ridge"
+    }
+  ]
+}

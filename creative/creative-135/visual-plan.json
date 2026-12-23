@@ -1,0 +1,621 @@
+{
+  "timing_method": "estimated",
+  "timing_notes": "WAV pauses, syllable density and phrasing. Frame ends exclusive.",
+  "duration_frames": 7393,
+  "art_direction": {
+    "concept": "Bóng người trên màn bạc",
+    "palette": [
+      "Mực xanh đen",
+      "Giấy ngà",
+      "Son đỏ",
+      "Đồng oxy hóa",
+      "Ánh vàng"
+    ],
+    "graphic_language": "Tranh khắc hai màu, nét xước, lớp giấy và chữ nghiêng trên những mảng tối.",
+    "recurring_motifs": [
+      "Ánh máy chiếu",
+      "Đường rách",
+      "Mắt người xem"
+    ],
+    "rhythm": "Mở nhanh, lắng xuống trong phòng tối rồi rút ngắn nhịp cắt khi câu hỏi trở về với người xem."
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "Sức mạnh biến mất",
+      "visual_goal": "Rời hào quang để nhìn thấy con người",
+      "shots": [
+        {
+          "id": "split",
+          "start_frame": 0,
+          "end_frame": 95,
+          "narration_cue": "Hãy tưởng tượng nếu một siêu anh hùng",
+          "shot_type": "Chân dung đối xứng",
+          "composition": "Hai trắc diện đối đầu trên nền giấy hai màu",
+          "focal_subject": "Hai gương mặt",
+          "visual_action": "Vệt đỏ xé đôi quầng sáng",
+          "transition": "Cắt sát"
+        },
+        {
+          "id": "tear",
+          "start_frame": 95,
+          "end_frame": 175,
+          "narration_cue": "chỉ là một con người già yếu và đau đớn.",
+          "shot_type": "Đặc tả",
+          "composition": "Mắt người cao tuổi giữa các nét khắc",
+          "focal_subject": "Khóe mắt",
+          "visual_action": "Mí hạ xuống, giọt lệ lăn",
+          "transition": "Nối ánh phản chiếu"
+        },
+        {
+          "id": "seat",
+          "start_frame": 175,
+          "end_frame": 287,
+          "narration_cue": "Liệu bạn có thích họ hơn",
+          "shot_type": "Sau vai",
+          "composition": "Ghế rạp chạy chéo dưới màn bạc",
+          "focal_subject": "Khán giả",
+          "visual_action": "Ánh chiếu tràn xuống hàng ghế",
+          "transition": "Bắt tia chiếu"
+        },
+        {
+          "id": "machine",
+          "start_frame": 287,
+          "end_frame": 429,
+          "narration_cue": "Đó chính là bí mật đằng sau",
+          "shot_type": "Cận cơ khí",
+          "composition": "Hai cuộn phim trên thân máy nghiêng",
+          "focal_subject": "Máy chiếu",
+          "visual_action": "Phim chạy, nón sáng mở rộng",
+          "transition": "Cắt theo nhịp cuộn"
+        },
+        {
+          "id": "bill",
+          "start_frame": 429,
+          "end_frame": 609,
+          "narration_cue": "Joker của Christopher Nolan",
+          "shot_type": "Áp phích chữ",
+          "composition": "Hai dải vé đục lỗ xếp chéo",
+          "focal_subject": "Hai cái tên",
+          "visual_action": "Vé thứ hai trượt vào, con dấu hình mắt in xuống",
+          "transition": "Cắt"
+        },
+        {
+          "id": "eclipse",
+          "start_frame": 609,
+          "end_frame": 724,
+          "narration_cue": "cả hai đều từng là người cha tốt nhất thế giới",
+          "shot_type": "Ẩn dụ",
+          "composition": "Mặt trời trên đồi giấy",
+          "focal_subject": "Nhật thực",
+          "visual_action": "Bóng phủ dần đĩa sáng",
+          "transition": "Cắt đen"
+        }
+      ],
+      "start_frame": 0,
+      "end_frame": 724,
+      "narration_excerpt": "Hãy tưởng tượng nếu một siêu anh hùng không còn sức mạnh, chỉ là một con người già yếu và đau đớn. Liệu bạn có thích họ hơn khi biết hết nỗi khổ mà họ phải chịu? Đó chính là bí mật đằng sau những nhân vật phản diện vĩ đại nhất trong lịch sử điện ảnh: Joker của Christopher Nolan hay Darth Vader của Star Wars đều được yêu thương bởi sự thật rằng, cả hai đều từng là người cha tốt nhất thế giới trước khi biến thành ác quỷ."
+    },
+    {
+      "id": "scene-2",
+      "title": "Câu hỏi vì sao",
+      "visual_goal": "Tua ngược để tìm động cơ",
+      "shots": [
+        {
+          "id": "why",
+          "start_frame": 724,
+          "end_frame": 965,
+          "narration_cue": "Vấn đề cốt lõi không nằm ở việc họ làm gì",
+          "shot_type": "Chữ động",
+          "composition": "Hành động ở mép trên của trang in",
+          "focal_subject": "Động cơ",
+          "visual_action": "Trang bị xé mở ra câu hỏi lớn bên dưới",
+          "transition": "Cắt"
+        },
+        {
+          "id": "strip",
+          "start_frame": 965,
+          "end_frame": 1064,
+          "narration_cue": "Chúng ta thường chỉ nhìn thấy",
+          "shot_type": "Bàn dựng",
+          "composition": "Dải phim chéo và các khung cảnh",
+          "focal_subject": "Khung kết",
+          "visual_action": "Dải phim lùi qua khung cuối về ngôi nhà",
+          "transition": "Nối hình"
+        },
+        {
+          "id": "home",
+          "start_frame": 1064,
+          "end_frame": 1186,
+          "narration_cue": "nhưng chính quá trình họ mất đi tất cả",
+          "shot_type": "Toàn cảnh",
+          "composition": "Nhà nhỏ chiếm góc đồi",
+          "focal_subject": "Căn nhà",
+          "visual_action": "Mái và tường tản thành mảnh giấy",
+          "transition": "Cắt"
+        }
+      ],
+      "start_frame": 724,
+      "end_frame": 1186,
+      "narration_excerpt": "Vấn đề cốt lõi không nằm ở việc họ làm gì mà nằm ở lý do họ làm vậy và cách họ phản đối lại những giá trị xã hội. Chúng ta thường chỉ nhìn thấy cái kết cuối cùng của một nhân vật nhưng chính quá trình họ mất đi tất cả đã tạo nên sức hút đó."
+    },
+    {
+      "id": "scene-3",
+      "title": "Thành phố",
+      "visual_goal": "Chuyển từ một cái tên sang sức ép đám đông",
+      "shots": [
+        {
+          "id": "avenue",
+          "start_frame": 1186,
+          "end_frame": 1395,
+          "narration_cue": "Khi Joker điên loạn trong phim Dark Knight,",
+          "shot_type": "Góc thấp",
+          "composition": "Thung lũng cao ốc trong mưa",
+          "focal_subject": "Đô thị",
+          "visual_action": "Máy nhìn lên, các ô cửa trượt nhanh ở tiền cảnh",
+          "transition": "Cắt"
+        },
+        {
+          "id": "crush",
+          "start_frame": 1395,
+          "end_frame": 1544,
+          "narration_cue": "Ông ấy phản đối trực tiếp một hệ thống xã hội",
+          "shot_type": "Phối cảnh",
+          "composition": "Người trú mưa dưới hai vách nhà",
+          "focal_subject": "Đám đông",
+          "visual_action": "Hai vách ép vào vùng trời trống",
+          "transition": "Cắt rộng"
+        },
+        {
+          "id": "grid",
+          "start_frame": 1544,
+          "end_frame": 1736,
+          "narration_cue": "Những hành động bạo tàn của ông",
+          "shot_type": "Toàn thành",
+          "composition": "Mặt trời đỏ sau các lớp tháp",
+          "focal_subject": "Quyền lực",
+          "visual_action": "Dải tối quét tắt đèn từ trái qua phải",
+          "transition": "Rơi"
+        },
+        {
+          "id": "fall",
+          "start_frame": 1736,
+          "end_frame": 1842,
+          "narration_cue": "khiến những người tốt như Harvey Dent",
+          "shot_type": "Nhìn xuống",
+          "composition": "Tờ giấy lọt giữa những tầng sâu",
+          "focal_subject": "Tờ giấy trắng",
+          "visual_action": "Giấy đảo góc rồi mất hút dưới đáy",
+          "transition": "Cắt chuyển động"
+        },
+        {
+          "id": "burn",
+          "start_frame": 1842,
+          "end_frame": 1965,
+          "narration_cue": "Chính sự thất bại đó đã biến thành",
+          "shot_type": "Macro",
+          "composition": "Giấy báo với những vạch mực",
+          "focal_subject": "Vết cháy",
+          "visual_action": "Đốm lửa loang ra ăn hết trang",
+          "transition": "Cắt đen"
+        },
+        {
+          "id": "windows",
+          "start_frame": 1965,
+          "end_frame": 2208,
+          "narration_cue": "观众 thấy trong anh ta",
+          "shot_type": "Mặt đứng",
+          "composition": "Lưới căn hộ với bóng người riêng biệt",
+          "focal_subject": "Những người phía sau",
+          "visual_action": "Ánh sáng lần lượt tắt, còn một ô đơn độc",
+          "transition": "Nối cửa"
+        }
+      ],
+      "start_frame": 1186,
+      "end_frame": 2208,
+      "narration_excerpt": "Khi Joker điên loạn trong phim Dark Knight, ông ấy không phải là kẻ phá luật vì say rượu hay tìm cảm giác. Ông ấy phản đối trực tiếp một hệ thống xã hội đang làm người dân bị tổn thương và bất lực. Những hành động bạo tàn của ông được đặt vào bối cảnh lịch sử của Gotham City nơi quyền lực ăn mòn mọi thứ, khiến những người tốt như Harvey Dent phải rơi xuống vực thẳm. Chính sự thất bại đó đã biến thành nhiên liệu cho cái ác của Joker.观众 thấy trong anh ta không phải là một kẻ thù đơn thuần mà là phản ánh nỗi đau collectively của cả một xã hội bị bỏ lại phía sau."
+    },
+    {
+      "id": "scene-4",
+      "title": "Mất mát",
+      "visual_goal": "Thu nhỏ không gian từ sân khấu đến nơi trú ẩn",
+      "shots": [
+        {
+          "id": "stage",
+          "start_frame": 2208,
+          "end_frame": 2377,
+          "narration_cue": "Tương tự, Darth Vader",
+          "shot_type": "Toàn sân khấu",
+          "composition": "Rèm đỏ mở hai bên ghế dưới đèn",
+          "focal_subject": "Chiếc ghế trống",
+          "visual_action": "Đèn rọi thu dần",
+          "transition": "Cắt"
+        },
+        {
+          "id": "rings",
+          "start_frame": 2377,
+          "end_frame": 2532,
+          "narration_cue": "Anh ấy từng là Anakin Skywalker,",
+          "shot_type": "Tĩnh vật",
+          "composition": "Hai chiếc nhẫn trên mặt bàn có nắng xiên",
+          "focal_subject": "Hai chiếc nhẫn",
+          "visual_action": "Một bóng tối phủ qua một chiếc nhẫn",
+          "transition": "Nối đường dây"
+        },
+        {
+          "id": "strings",
+          "start_frame": 2532,
+          "end_frame": 2632,
+          "narration_cue": "bởi những người đang thao túng thế giới",
+          "shot_type": "Góc cao",
+          "composition": "Hình giấy treo trên dây đỏ",
+          "focal_subject": "Con rối giấy",
+          "visual_action": "Dây kéo nghiêng hình người",
+          "transition": "Buông xuống"
+        },
+        {
+          "id": "shaft",
+          "start_frame": 2632,
+          "end_frame": 2766,
+          "narration_cue": "Nỗi đau mất đi người thân và sự cô đơn",
+          "shot_type": "Phối cảnh sâu",
+          "composition": "Nhiều tầng hầm bao lấy ô sáng nhỏ",
+          "focal_subject": "Đáy giếng",
+          "visual_action": "Góc nhìn rút xa khỏi lối ra",
+          "transition": "Cắt gần"
+        },
+        {
+          "id": "shadow",
+          "start_frame": 2766,
+          "end_frame": 2865,
+          "narration_cue": "đã khiến anh ta trở thành",
+          "shot_type": "Ngược sáng",
+          "composition": "Một khán giả đứng trước vệt sáng",
+          "focal_subject": "Nỗi sợ",
+          "visual_action": "Bóng đổ dài vượt khỏi mép hình",
+          "transition": "Cắt"
+        },
+        {
+          "id": "shelter",
+          "start_frame": 2865,
+          "end_frame": 2999,
+          "narration_cue": "nhưng cũng là nơi trú ẩn",
+          "shot_type": "Ngoại cảnh",
+          "composition": "Hai dáng người dưới chiếc ô lớn",
+          "focal_subject": "Mái che",
+          "visual_action": "Ô bung che mưa, nền ấm dần",
+          "transition": "Nối cung tròn"
+        }
+      ],
+      "start_frame": 2208,
+      "end_frame": 2999,
+      "narration_excerpt": "Tương tự, Darth Vader không phải là người con trai độc hại giết cha mình để trở nên mạnh mẽ. Anh ấy từng là Anakin Skywalker, một người chồng và cha vô tội vạ bị ép buộc bởi những người đang thao túng thế giới cho mục đích chính trị. Nỗi đau mất đi người thân và sự cô đơn trong phòng dưới lòng đất của Vader đã khiến anh ta trở thành một biểu tượng của nỗi sợ hãi nhưng cũng là nơi trú ẩn cho bất kỳ ai từng cảm thấy bị bỏ lại phía sau."
+    },
+    {
+      "id": "scene-5",
+      "title": "Phản chiếu",
+      "visual_goal": "Khán giả thấy mình trong quyết định của người khác",
+      "shots": [
+        {
+          "id": "mirror",
+          "start_frame": 2999,
+          "end_frame": 3212,
+          "narration_cue": "Sức hút thực sự của các nhân vật phản diện này",
+          "shot_type": "Qua vai",
+          "composition": "Gương bầu dục và gương mặt nghiêng",
+          "focal_subject": "Vết nứt",
+          "visual_action": "Đường nứt chạy giữa gương",
+          "transition": "Cắt"
+        },
+        {
+          "id": "tide",
+          "start_frame": 3212,
+          "end_frame": 3321,
+          "narration_cue": "Khi người xem chứng kiến quá trình chuyển đổi",
+          "shot_type": "Đồ họa bóng",
+          "composition": "Dải trắng đen giao nhau trên chân dung",
+          "focal_subject": "Đổi màu",
+          "visual_action": "Bóng tràn qua mặt để lộ con mắt màu sáng",
+          "transition": "Cắt"
+        },
+        {
+          "id": "pulse",
+          "start_frame": 3321,
+          "end_frame": 3434,
+          "narration_cue": "họ không chỉ quan sát",
+          "shot_type": "Đồ họa",
+          "composition": "Hai nhịp tim xa nhau",
+          "focal_subject": "Đồng cảm",
+          "visual_action": "Nét vẽ chạy về chung một nhịp",
+          "transition": "Nối đường"
+        },
+        {
+          "id": "scale",
+          "start_frame": 3434,
+          "end_frame": 3572,
+          "narration_cue": "Điều này tạo ra một mâu thuẫn đạo đức sâu sắc:",
+          "shot_type": "Đồ vật",
+          "composition": "Đòn cân, trái tim và khối lập phương",
+          "focal_subject": "Mâu thuẫn",
+          "visual_action": "Đòn nghiêng, đĩa vẫn thăng bằng",
+          "transition": "Cắt"
+        },
+        {
+          "id": "fork",
+          "start_frame": 3572,
+          "end_frame": 3688,
+          "narration_cue": "nhưng lại muốn hiểu tại sao ai đó",
+          "shot_type": "Nhìn cao",
+          "composition": "Hai con đường chia giữa địa hình khắc",
+          "focal_subject": "Ngã rẽ",
+          "visual_action": "Vệt đỏ chạy lên nhánh bất ngờ",
+          "transition": "Cắt"
+        }
+      ],
+      "start_frame": 2999,
+      "end_frame": 3688,
+      "narration_excerpt": "Sức hút thực sự của các nhân vật phản diện này đến từ việc chúng ta nhìn thấy chính mình trong những vết thương họ đang mang. Khi người xem chứng kiến quá trình chuyển đổi từ thiện lành sang tà ác, họ không chỉ quan sát mà còn đồng cảm với hành trình đó. Điều này tạo ra một mâu thuẫn đạo đức sâu sắc: Chúng ta biết điều gì là đúng nhưng lại muốn hiểu tại sao ai đó phải chọn con đường sai trái."
+    },
+    {
+      "id": "scene-6",
+      "title": "Kỹ thuật kể chuyện",
+      "visual_goal": "Tách cách kể khỏi việc xác nhận lời thoại",
+      "shots": [
+        {
+          "id": "desk",
+          "start_frame": 3688,
+          "end_frame": 3895,
+          "narration_cue": "Các nhà làm phim giỏi xây dựng nhân vật phản diện",
+          "shot_type": "Bàn viết",
+          "composition": "Giấy chồng, nét bút bên lề",
+          "focal_subject": "Kịch bản",
+          "visual_action": "Bút chì gạch dưới động cơ rồi khoanh nỗi đau",
+          "transition": "Cắt"
+        },
+        {
+          "id": "flower",
+          "start_frame": 3895,
+          "end_frame": 3987,
+          "narration_cue": "và những khoảnh khắc nhân văn",
+          "shot_type": "Cận cảnh",
+          "composition": "Cành hoa trong cốc cạnh cửa sổ",
+          "focal_subject": "Khoảnh khắc dịu dàng",
+          "visual_action": "Cánh hoa rời cành đi theo gió",
+          "transition": "Cắt"
+        },
+        {
+          "id": "beam",
+          "start_frame": 3987,
+          "end_frame": 4228,
+          "narration_cue": "Ví dụ như trong The Dark Knight,",
+          "shot_type": "Toàn cảnh đêm",
+          "composition": "Đèn hải đăng trên mỏm đá",
+          "focal_subject": "Bảo vệ ánh sáng",
+          "visual_action": "Chùm sáng quét qua sóng đêm",
+          "transition": "Quét sáng"
+        },
+        {
+          "id": "river",
+          "start_frame": 4228,
+          "end_frame": 4459,
+          "narration_cue": "Câu nói này không chỉ mô tả kẻ thù",
+          "shot_type": "Phản chiếu",
+          "composition": "Đường chân trời soi xuống sông",
+          "focal_subject": "Thành phố trong ta",
+          "visual_action": "Những lát phản chiếu xô lệch và bị sóng cắt vụn",
+          "transition": "Cắt"
+        },
+        {
+          "id": "watch",
+          "start_frame": 4459,
+          "end_frame": 4643,
+          "narration_cue": "Nó khiến khán giả đặt câu hỏi",
+          "shot_type": "Đặc tả bên",
+          "composition": "Trắc diện giữa nhiều hàng người",
+          "focal_subject": "Ánh mắt khán giả",
+          "visual_action": "Tia chiếu chuyển từ đỏ sang vàng, mắt hướng về nguồn sáng",
+          "transition": "Cắt"
+        }
+      ],
+      "start_frame": 3688,
+      "end_frame": 4643,
+      "narration_excerpt": "Các nhà làm phim giỏi xây dựng nhân vật phản diện bằng cách cho phép họ có những động cơ hợp lý, những tổn thương thực sự và những khoảnh khắc nhân văn trước khi họ đi chệch hướng. Ví dụ như trong The Dark Knight, Batman từng nói rằng Joker là điều tối tăm nhất Gotham cần phải chiến đấu để bảo vệ ánh sáng. Câu nói này không chỉ mô tả kẻ thù mà còn thừa nhận rằng cái ác tồn tại vì nó phản ánh một phần của bản chất con người và xã hội. Nó khiến khán giả đặt câu hỏi liệu chính chúng ta có thể bị thay đổi nếu gặp những tình huống tương tự."
+    },
+    {
+      "id": "scene-7",
+      "title": "Ranh giới",
+      "visual_goal": "Hiểu con người và giữ trách nhiệm",
+      "shots": [
+        {
+          "id": "labels",
+          "start_frame": 4643,
+          "end_frame": 4797,
+          "narration_cue": "Những nhân vật phản diện có chiều sâu",
+          "shot_type": "In lụa",
+          "composition": "Hai nhãn chữ dán lên một chân dung",
+          "focal_subject": "Nhãn phán xét",
+          "visual_action": "Hai dải bóc ra để lộ gương mặt",
+          "transition": "Cắt chữ"
+        },
+        {
+          "id": "equal",
+          "start_frame": 4797,
+          "end_frame": 4899,
+          "narration_cue": "mà không cố gắng biện minh",
+          "shot_type": "Chữ đối chiếu",
+          "composition": "Hai cụm từ ở hai cao độ",
+          "focal_subject": "Hiểu và biện minh",
+          "visual_action": "Nét chéo cắt dấu bằng",
+          "transition": "Cắt"
+        },
+        {
+          "id": "gears",
+          "start_frame": 4899,
+          "end_frame": 5148,
+          "narration_cue": "Họ không phải là anh hùng",
+          "shot_type": "Giải phẫu ẩn dụ",
+          "composition": "Bánh răng chạy trên một nửa khung",
+          "focal_subject": "Lý trí và cảm xúc",
+          "visual_action": "Trái tim đập phá vỡ trật tự cơ khí",
+          "transition": "Cắt"
+        },
+        {
+          "id": "book",
+          "start_frame": 5148,
+          "end_frame": 5392,
+          "narration_cue": "Sự phức tạp này khiến khán giả",
+          "shot_type": "Cận vật",
+          "composition": "Sách mở trên mặt gỗ",
+          "focal_subject": "Chuyện phía sau",
+          "visual_action": "Trang lật mở cảnh núi mọc từ gáy sách",
+          "transition": "Nối cảnh"
+        },
+        {
+          "id": "layers",
+          "start_frame": 5392,
+          "end_frame": 5596,
+          "narration_cue": "Chúng ta thường nghĩ rằng ác liệt là xấu",
+          "shot_type": "Phong cảnh nhiều lớp",
+          "composition": "Các lớp núi và phố xếp như sân khấu",
+          "focal_subject": "Bối cảnh",
+          "visual_action": "Tiền cảnh trượt ra để lộ căn nhà sáng đèn",
+          "transition": "Cắt"
+        },
+        {
+          "id": "crowd",
+          "start_frame": 5596,
+          "end_frame": 5716,
+          "narration_cue": "chúng trở nên đáng kinh ngạc đến mức",
+          "shot_type": "Chính diện",
+          "composition": "Biển gương mặt trong khán phòng",
+          "focal_subject": "Sự chú ý",
+          "visual_action": "Ánh màn ảnh chạy qua từng hàng",
+          "transition": "Cắt"
+        },
+        {
+          "id": "compass",
+          "start_frame": 5716,
+          "end_frame": 5952,
+          "narration_cue": "Sự đồng cảm này không phải",
+          "shot_type": "Đặc tả vật",
+          "composition": "Địa bàn trên bản đồ",
+          "focal_subject": "Mất phương hướng",
+          "visual_action": "Kim lệch khỏi hướng bắc rồi chậm lại",
+          "transition": "Cắt"
+        }
+      ],
+      "start_frame": 4643,
+      "end_frame": 5952,
+      "narration_excerpt": "Những nhân vật phản diện có chiều sâu thường được thiết kế để thách thức định kiến về thiện và ác mà không cố gắng biện minh cho hành động tội lỗi của họ. Họ không phải là anh hùng hoặc kẻ xấu một cách máy móc mà là những con người đầy mâu thuẫn, nơi lý trí và cảm xúc đang chiến đấu bên trong. Sự phức tạp này khiến khán giả khó có thể đơn giản hóa họ thành một đối tượng để chỉ trích mà thay vào đó muốn khám phá câu chuyện phía sau. Chúng ta thường nghĩ rằng ác liệt là xấu nhưng khi được kể lại với sự thấu hiểu về bối cảnh lịch sử và tâm lý, chúng trở nên đáng kinh ngạc đến mức thu hút sự chú ý của công chúng. Sự đồng cảm này không phải do người xem chấp nhận cái ác mà do họ thừa nhận rằng con người có thể bị tổn thương đến mức mất phương hướng."
+    },
+    {
+      "id": "scene-8",
+      "title": "Đường về",
+      "visual_goal": "Biến phần kết thành một lựa chọn cá nhân",
+      "shots": [
+        {
+          "id": "end",
+          "start_frame": 5952,
+          "end_frame": 6089,
+          "narration_cue": "Kết thúc của một câu chuyện về nhân vật phản diện",
+          "shot_type": "Chữ trong khung",
+          "composition": "Chữ kết trên màn bạc",
+          "focal_subject": "Kết phim",
+          "visual_action": "Khung kéo sang bên để lộ dấu hỏi",
+          "transition": "Cắt"
+        },
+        {
+          "id": "doors",
+          "start_frame": 6089,
+          "end_frame": 6270,
+          "narration_cue": "mà là một lời mời gọi để suy ngẫm",
+          "shot_type": "Điểm tụ",
+          "composition": "Dãy cửa trên nền gạch",
+          "focal_subject": "Lựa chọn",
+          "visual_action": "Hai cánh mở lệch nhịp, vệt sáng vươn tới người xem",
+          "transition": "Cắt"
+        },
+        {
+          "id": "border",
+          "start_frame": 6270,
+          "end_frame": 6449,
+          "narration_cue": "Những câu chuyện này nhắc nhở chúng ta rằng",
+          "shot_type": "Chia màn hình",
+          "composition": "Hai vùng đen trắng trên tường",
+          "focal_subject": "Đường biên",
+          "visual_action": "Ranh giới chao nghiêng rồi thu thành chỉ đỏ",
+          "transition": "Nối chỉ"
+        },
+        {
+          "id": "knot",
+          "start_frame": 6449,
+          "end_frame": 6566,
+          "narration_cue": "và phụ thuộc rất nhiều vào hoàn cảnh",
+          "shot_type": "Đường vẽ",
+          "composition": "Các sợi dây cắt qua một nút thắt",
+          "focal_subject": "Hoàn cảnh",
+          "visual_action": "Sợi nổi bật lần theo lối ra",
+          "transition": "Cắt"
+        },
+        {
+          "id": "spool",
+          "start_frame": 6566,
+          "end_frame": 6754,
+          "narration_cue": "Việc phân tích sự hấp dẫn của",
+          "shot_type": "Góc rộng",
+          "composition": "Cuộn phim như mặt trời trên thành phố",
+          "focal_subject": "Kể chuyện",
+          "visual_action": "Phim tuôn ra uốn thành dòng thời gian",
+          "transition": "Cắt"
+        },
+        {
+          "id": "reflection",
+          "start_frame": 6754,
+          "end_frame": 6899,
+          "narration_cue": "nó không chỉ giải trí",
+          "shot_type": "Cận chính diện",
+          "composition": "Đôi mắt trong gương xe",
+          "focal_subject": "Tự vấn",
+          "visual_action": "Vệt đèn lướt ngang rồi mắt nhìn thẳng",
+          "transition": "Cắt"
+        },
+        {
+          "id": "empty",
+          "start_frame": 6899,
+          "end_frame": 7050,
+          "narration_cue": "Hãy tưởng tượng nếu bạn từng trải qua một mất mát lớn",
+          "shot_type": "Nội cảnh",
+          "composition": "Hai tách trà ở hai bên bàn",
+          "focal_subject": "Mất mát",
+          "visual_action": "Hơi nước một bên tan dần trong nắng chiều",
+          "transition": "Cắt"
+        },
+        {
+          "id": "bridge",
+          "start_frame": 7050,
+          "end_frame": 7202,
+          "narration_cue": "liệu bạn có nghĩ lại",
+          "shot_type": "Đại cảnh",
+          "composition": "Cầu cong qua khe núi",
+          "focal_subject": "Đổi hướng",
+          "visual_action": "Nhịp cầu bằng ánh sáng nối hai bờ",
+          "transition": "Cắt"
+        },
+        {
+          "id": "ask",
+          "start_frame": 7202,
+          "end_frame": 7393,
+          "narration_cue": "Câu trả lời của bạn sẽ giúp chúng ta hiểu rõ hơn",
+          "shot_type": "Kết chữ",
+          "composition": "Hai trắc diện mở khoảng trống ở giữa",
+          "focal_subject": "Lựa chọn của bạn",
+          "visual_action": "Câu hỏi và lời mời bình luận hiện trong vùng sáng",
+          "transition": "Giữ đến hết"
+        }
+      ],
+      "start_frame": 5952,
+      "end_frame": 7393,
+      "narration_excerpt": "Kết thúc của một câu chuyện về nhân vật phản diện thường không phải là một kết luận rõ ràng mà là một lời mời gọi để suy ngẫm về những lựa chọn mà chúng ta sẽ đưa ra trong các tình huống tương tự. Những câu chuyện này nhắc nhở chúng ta rằng ranh giới giữa thiện và ác đôi khi mỏng manh hơn chúng ta nghĩ và phụ thuộc rất nhiều vào hoàn cảnh cũng như động cơ bên trong. Việc phân tích sự hấp dẫn của Joker hay Darth Vader giúp chúng ta nhìn thấy giá trị thực sự của nghệ thuật kể chuyện: nó không chỉ giải trí mà còn mời gọi ta tự vấn về bản thân và xã hội. Hãy tưởng tượng nếu bạn từng trải qua một mất mát lớn khiến cảm xúc của mình tê liệt, liệu bạn có nghĩ lại về việc xây dựng nhân vật phản diện dựa trên những tổn thương tương tự? Câu trả lời của bạn sẽ giúp chúng ta hiểu rõ hơn tại sao những câu chuyện này trở nên bất khả kháng trong lòng mỗi người."
+    }
+  ]
+}

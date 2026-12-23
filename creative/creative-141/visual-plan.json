@@ -1,0 +1,449 @@
+{
+  "timing_method": "estimated",
+  "timing_basis": "Vietnamese phrase lengths and measured silences in narration.wav. No word-level timestamps.",
+  "duration_frames": 3729,
+  "fps": 30,
+  "art_direction": {
+    "concept": "Find the horizon at a child's height, first on a roof, then on the ground.",
+    "palette": [
+      "deep petrol ink",
+      "lichen and jade",
+      "tangerine red",
+      "sun-bleached rice paper",
+      "cerulean sky"
+    ],
+    "graphic_language": "Ink contours, gouache shadows and layered translucent washes on fibrous paper. Architectural views sit beside miniature domestic scenes.",
+    "recurring_motifs": [
+      "Red canvas shoes",
+      "Narrow strips of sunlight",
+      "White washing echoing white clouds"
+    ],
+    "rhythm": "Quick ascent, deliberate diagrams, busy alley details, suspended routes, open sky."
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "start_frame": 0,
+      "end_frame": 463,
+      "narration_excerpt": "Muốn ra ngoài chơi, bạn đi lên hay đi xuống? Ở Cửu Long Thành Trại, Hồng Kông, có những đứa trẻ đi lên. Leo hết mấy lượt cầu thang tối om, đẩy cửa ra là cả một khoảng trời. Giữa những dây phơi và ăng ten ti vi, tụi nhỏ chạy chơi trên mái nhà.",
+      "visual_goal": "Choose the stairs to the sky",
+      "shots": [
+        {
+          "id": "fork",
+          "start_frame": 0,
+          "end_frame": 90,
+          "narration_cue": "Muốn ra ngoài chơi, bạn đi lên hay đi xuống?",
+          "shot_type": "Overhead choice",
+          "focal_subject": "Scarlet canvas shoes on a landing between two stairs",
+          "background": "Split flights of moss concrete",
+          "motion": "Two chalk arrows trace opposite paths. A toe turns toward the light.",
+          "transition": "Cut on the turn"
+        },
+        {
+          "id": "climb",
+          "start_frame": 90,
+          "end_frame": 257,
+          "narration_cue": "Ở Cửu Long Thành Trại, Hồng Kông, có những đứa trẻ đi lên. Leo hết mấy lượt cầu thang tối om,",
+          "shot_type": "Side elevation",
+          "focal_subject": "Child in profile climbing a zigzag staircase",
+          "background": "Wired stairwell, amber windows and pipes",
+          "motion": "Follow planted steps upward as the rail sweeps past.",
+          "transition": "Follow the diagonal"
+        },
+        {
+          "id": "door",
+          "start_frame": 257,
+          "end_frame": 326,
+          "narration_cue": "đẩy cửa ra là cả một khoảng trời.",
+          "shot_type": "Subjective close-up",
+          "focal_subject": "Roof door against a slice of blue",
+          "background": "Backlit door frame and dark hallway",
+          "motion": "Door swings wide. A wedge of sun sweeps the floor and fills the lens.",
+          "transition": "White wash"
+        },
+        {
+          "id": "roof",
+          "start_frame": 326,
+          "end_frame": 463,
+          "narration_cue": "Giữa những dây phơi và ăng ten ti vi, tụi nhỏ chạy chơi trên mái nhà.",
+          "shot_type": "Wide rooftop",
+          "focal_subject": "Small runner and a ball beneath sheets",
+          "background": "Skyline, aerials and terracotta parapets",
+          "motion": "Laundry bellies open, revealing a child chasing a bouncing ball.",
+          "transition": "Cut down to street"
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "start_frame": 463,
+      "end_frame": 780,
+      "narration_excerpt": "Nhìn từ phố, cứ ngỡ đây là một chung cư khổng lồ. Thử nhấc lớp mái lên mà xem. Hàng trăm tòa nhà chen sát nhau, khó mà biết căn này kết thúc ở đâu, căn kia bắt đầu từ đâu.",
+      "visual_goal": "Separate the apparently continuous building",
+      "shots": [
+        {
+          "id": "street",
+          "start_frame": 463,
+          "end_frame": 549,
+          "narration_cue": "Nhìn từ phố, cứ ngỡ đây là một chung cư khổng lồ.",
+          "shot_type": "Low-angle street view",
+          "focal_subject": "Window-packed wall",
+          "background": "Haze, utility wires and street awnings",
+          "motion": "Travel up past staggered balconies to find the roofline.",
+          "transition": "Match building edge"
+        },
+        {
+          "id": "section",
+          "start_frame": 549,
+          "end_frame": 662,
+          "narration_cue": "Thử nhấc lớp mái lên mà xem. Hàng trăm tòa nhà chen sát nhau,",
+          "shot_type": "Exploded architectural section",
+          "focal_subject": "Rooftop slab lifted off rooms",
+          "background": "Cut floors and stair cores on paper",
+          "motion": "Float off the slab. Separate cross sections, exposing tiny domestic interiors.",
+          "transition": "Pivot to overhead"
+        },
+        {
+          "id": "weave",
+          "start_frame": 662,
+          "end_frame": 780,
+          "narration_cue": "khó mà biết căn này kết thúc ở đâu, căn kia bắt đầu từ đâu.",
+          "shot_type": "Oblique aerial",
+          "focal_subject": "Interlocking roofs",
+          "background": "Dense city blocks with tanks and vents",
+          "motion": "Trace a winding seam through a field of buildings and pull back.",
+          "transition": "Graphic cut"
+        }
+      ]
+    },
+    {
+      "id": "scene-03",
+      "start_frame": 780,
+      "end_frame": 1231,
+      "narration_excerpt": "Có thời điểm, khoảng ba mươi ba nghìn người sống ở đây, trên diện tích chỉ hai phẩy sáu héc ta. Cứ hình dung một khu đất rộng một trăm mét, dài hai trăm sáu mươi mét. Giờ đặt cả một thị trấn vào đó. Vì sao người ta lại xây nhà san sát đến vậy?",
+      "visual_goal": "Measure the crowded plot",
+      "shots": [
+        {
+          "id": "people",
+          "start_frame": 780,
+          "end_frame": 943,
+          "narration_cue": "Có thời điểm, khoảng ba mươi ba nghìn người sống ở đây, trên diện tích chỉ hai phẩy sáu héc ta.",
+          "shot_type": "Population graphic",
+          "focal_subject": "33.000 against rows of people",
+          "background": "Dark green ink field",
+          "motion": "Rows accumulate behind the count. A vermilion measure introduces the area.",
+          "transition": "Match the measure"
+        },
+        {
+          "id": "plot",
+          "start_frame": 943,
+          "end_frame": 1138,
+          "narration_cue": "Cứ hình dung một khu đất rộng một trăm mét, dài hai trăm sáu mươi mét. Giờ đặt cả một thị trấn vào đó.",
+          "shot_type": "Measured plan",
+          "focal_subject": "Equivalent 100 by 260 metre rectangle beside a pedestrian",
+          "background": "Gridded drafting paper",
+          "motion": "Draw the dimensions and pack the marked plot with miniature blocks.",
+          "transition": "Push between buildings"
+        },
+        {
+          "id": "gap",
+          "start_frame": 1138,
+          "end_frame": 1231,
+          "narration_cue": "Vì sao người ta lại xây nhà san sát đến vậy?",
+          "shot_type": "Worm’s-eye view",
+          "focal_subject": "Sliver of sky separating parallel walls",
+          "background": "Overhanging balconies, wires",
+          "motion": "Walls press into frame, trapping the sky in a slim channel.",
+          "transition": "Match negative space"
+        }
+      ]
+    },
+    {
+      "id": "scene-04",
+      "start_frame": 1231,
+      "end_frame": 1835,
+      "narration_excerpt": "Thành Trại vốn là một đồn quân sự của nhà Thanh. Cuối thế kỷ mười chín, Anh thuê vùng Tân Giới bao quanh đồn. Theo thỏa thuận, quan lại nhà Thanh vẫn được cai quản bên trong thành, miễn là không cản trở việc phòng thủ Hồng Kông của Anh. Nhưng ngay năm sau, quân Anh tiến vào đồn. Từ đó, chuyện ai quản lý Thành Trại gây tranh cãi suốt nhiều năm.",
+      "visual_goal": "Trace the disputed enclosure",
+      "shots": [
+        {
+          "id": "fort",
+          "start_frame": 1231,
+          "end_frame": 1316,
+          "narration_cue": "Thành Trại vốn là một đồn quân sự của nhà Thanh.",
+          "shot_type": "Ink elevation",
+          "focal_subject": "Fort gate with tiled eaves",
+          "background": "Faded hills and crenellated wall",
+          "motion": "Build up masonry and roof strokes from the ground.",
+          "transition": "Pull out to diagram"
+        },
+        {
+          "id": "coast",
+          "start_frame": 1316,
+          "end_frame": 1429,
+          "narration_cue": "Cuối thế kỷ mười chín, Anh thuê vùng Tân Giới bao quanh đồn.",
+          "shot_type": "Schematic coast",
+          "focal_subject": "Fort mark within surrounding territory",
+          "background": "Water-lined shore, hills and survey marks",
+          "motion": "Spread a translucent wash around the reserved fort.",
+          "transition": "Match outline"
+        },
+        {
+          "id": "terms",
+          "start_frame": 1429,
+          "end_frame": 1639,
+          "narration_cue": "Theo thỏa thuận, quan lại nhà Thanh vẫn được cai quản bên trong thành, miễn là không cản trở việc phòng thủ Hồng Kông của Anh.",
+          "shot_type": "Overhead plan",
+          "focal_subject": "Inside and outside the walls",
+          "background": "Unrolled paper with the enclosure and sea",
+          "motion": "Draw double walls and highlight the interior. Reveal the harbour and a junk outside.",
+          "transition": "Cut to gate"
+        },
+        {
+          "id": "entry",
+          "start_frame": 1639,
+          "end_frame": 1718,
+          "narration_cue": "Nhưng ngay năm sau, quân Anh tiến vào đồn.",
+          "shot_type": "Gate detail",
+          "focal_subject": "Riveted doors before a courtyard",
+          "background": "Timber lintel and stonework",
+          "motion": "Open both leaves as a dotted route enters the threshold.",
+          "transition": "Graphic match"
+        },
+        {
+          "id": "dispute",
+          "start_frame": 1718,
+          "end_frame": 1835,
+          "narration_cue": "Từ đó, chuyện ai quản lý Thành Trại gây tranh cãi suốt nhiều năm.",
+          "shot_type": "Ink palimpsest",
+          "focal_subject": "Competing outlines around one fort",
+          "background": "Crosshatched paper",
+          "motion": "Offset two boundary drawings and draw a question mark between them.",
+          "transition": "Cut to luggage"
+        }
+      ]
+    },
+    {
+      "id": "scene-05",
+      "start_frame": 1835,
+      "end_frame": 2329,
+      "narration_excerpt": "Sau Thế chiến thứ hai, nhiều người từ Trung Quốc đại lục đến Hồng Kông tìm chỗ ở. Trong Thành Trại, giá thuê nhà khá rẻ, việc xây cất lại ít bị kiểm soát. Hết đất để xây thêm nhà, người ta xây thêm tầng. Các tầng trên cứ lấn dần ra phía hẻm, che khuất cả ánh mặt trời.",
+      "visual_goal": "Follow new arrivals and the loss of sunlight",
+      "shots": [
+        {
+          "id": "arrival",
+          "start_frame": 1835,
+          "end_frame": 1975,
+          "narration_cue": "Sau Thế chiến thứ hai, nhiều người từ Trung Quốc đại lục đến Hồng Kông tìm chỗ ở.",
+          "shot_type": "Harbour still life",
+          "focal_subject": "Bound suitcase and rolled bedding on the quay",
+          "background": "Ferry, moving water and far towers",
+          "motion": "A ferry crosses behind the luggage as foreground parcels come into view.",
+          "transition": "Match luggage strap"
+        },
+        {
+          "id": "rent",
+          "start_frame": 1975,
+          "end_frame": 2103,
+          "narration_cue": "Trong Thành Trại, giá thuê nhà khá rẻ, việc xây cất lại ít bị kiểm soát.",
+          "shot_type": "Interior detail",
+          "focal_subject": "Brass key on a cord",
+          "background": "Open door onto a small furnished room with a window",
+          "motion": "The key settles. Daylight exposes the cramped room beyond.",
+          "transition": "Window match"
+        },
+        {
+          "id": "build",
+          "start_frame": 2103,
+          "end_frame": 2197,
+          "narration_cue": "Hết đất để xây thêm nhà, người ta xây thêm tầng.",
+          "shot_type": "Construction elevation",
+          "focal_subject": "Beams sitting on the last available storey",
+          "background": "Brick and bamboo scaffolds",
+          "motion": "Raise beams and settle successive floors into place.",
+          "transition": "Cut down the alley"
+        },
+        {
+          "id": "shade",
+          "start_frame": 2197,
+          "end_frame": 2329,
+          "narration_cue": "Các tầng trên cứ lấn dần ra phía hẻm, che khuất cả ánh mặt trời.",
+          "shot_type": "Street section",
+          "focal_subject": "Disappearing shaft of daylight",
+          "background": "Inward projecting floors over a lane",
+          "motion": "Cantilevers advance and squeeze a sunlit patch down to a line.",
+          "transition": "Match fluorescent strip"
+        }
+      ]
+    },
+    {
+      "id": "scene-06",
+      "start_frame": 2329,
+      "end_frame": 2777,
+      "narration_excerpt": "Giờ thử xuống một con hẻm như thế. Giữa trưa mà đèn tuýp vẫn sáng. Nước từ những đường ống chằng chịt trên đầu nhỏ giọt xuống vai áo. Đi ngang một tiệm mì, rẽ qua góc hẻm, bạn có thể bắt gặp một phòng khám nha khoa. Trong này còn có cả trường mẫu giáo.",
+      "visual_goal": "Discover ordinary life below the roofs",
+      "shots": [
+        {
+          "id": "lane",
+          "start_frame": 2329,
+          "end_frame": 2452,
+          "narration_cue": "Giờ thử xuống một con hẻm như thế. Giữa trưa mà đèn tuýp vẫn sáng.",
+          "shot_type": "One-point perspective",
+          "focal_subject": "Lit passage and strip lamps",
+          "background": "Tiled shops, grilles, bundles of cables and wet reflections",
+          "motion": "Move into a passage under successive pools of green light.",
+          "transition": "Look up"
+        },
+        {
+          "id": "drip",
+          "start_frame": 2452,
+          "end_frame": 2558,
+          "narration_cue": "Nước từ những đường ống chằng chịt trên đầu nhỏ giọt xuống vai áo.",
+          "shot_type": "Macro",
+          "focal_subject": "Water on a pipe elbow",
+          "background": "Oxidised fittings over a shirt shoulder",
+          "motion": "A bead gathers and falls onto fabric, leaving a dark spot.",
+          "transition": "Match falling drop"
+        },
+        {
+          "id": "soup",
+          "start_frame": 2558,
+          "end_frame": 2633,
+          "narration_cue": "Đi ngang một tiệm mì, rẽ qua góc hẻm,",
+          "shot_type": "Food close-up",
+          "focal_subject": "Steam, noodles and a ceramic bowl",
+          "background": "Warm stall with stacked bowls",
+          "motion": "Lift noodles and pass behind the stall jamb.",
+          "transition": "Wipe around corner"
+        },
+        {
+          "id": "mirror",
+          "start_frame": 2633,
+          "end_frame": 2707,
+          "narration_cue": "bạn có thể bắt gặp một phòng khám nha khoa.",
+          "shot_type": "Reflective insert",
+          "focal_subject": "Dental mirror",
+          "background": "Enamel chair and exam lamp",
+          "motion": "A reflection crosses the glass as the mirror tips.",
+          "transition": "Cut on highlight"
+        },
+        {
+          "id": "class",
+          "start_frame": 2707,
+          "end_frame": 2777,
+          "narration_cue": "Trong này còn có cả trường mẫu giáo.",
+          "shot_type": "Floor-level detail",
+          "focal_subject": "Paired small shoes",
+          "background": "Low cubbies below children's drawings",
+          "motion": "Track across the pairs to the opening shoes.",
+          "transition": "Abrupt cut"
+        }
+      ]
+    },
+    {
+      "id": "scene-07",
+      "start_frame": 2777,
+      "end_frame": 3015,
+      "narration_excerpt": "Nhưng giả sử có cháy thì sao? Người bên trong tìm đường chạy ra, lính cứu hỏa từ ngoài đi vào, cùng qua những lối hẹp ngoằn ngoèo ấy.",
+      "visual_goal": "Imagine the difficulty of passing",
+      "shots": [
+        {
+          "id": "maze",
+          "start_frame": 2777,
+          "end_frame": 2836,
+          "narration_cue": "Nhưng giả sử có cháy thì sao?",
+          "shot_type": "Hypothetical diagram",
+          "focal_subject": "Highlighted escape passage",
+          "background": "Dark floor plan",
+          "motion": "Light up a winding corridor in an explicitly hypothetical plan.",
+          "transition": "Continue in plan"
+        },
+        {
+          "id": "flow",
+          "start_frame": 2836,
+          "end_frame": 3015,
+          "narration_cue": "Người bên trong tìm đường chạy ra, lính cứu hỏa từ ngoài đi vào, cùng qua những lối hẹp ngoằn ngoèo ấy.",
+          "shot_type": "Route tracing",
+          "focal_subject": "Two opposing streams",
+          "background": "Angular narrow corridor",
+          "motion": "Trace residents outward and rescuers inward. Close in on their shared bend.",
+          "transition": "Cut to silence of empty windows"
+        }
+      ]
+    },
+    {
+      "id": "scene-08",
+      "start_frame": 3015,
+      "end_frame": 3729,
+      "narration_excerpt": "Sau khi cư dân chuyển đi, khu nhà bị phá dỡ vào đầu thập niên chín mươi. Trên nền Thành Trại cũ giờ là một công viên. Tòa nha môn, nơi làm việc của quan lại nhà Thanh, vẫn còn đó. Ngày trước, tụi nhỏ leo lên tận mái nhà để tìm một khoảng trời rộng mà chơi. Giờ đây, ngay trên mảnh đất ấy, bạn chỉ cần ngẩng đầu lên là thấy trời xanh. Hồi nhỏ, đám trẻ trong xóm bạn từng biến chỗ nào thành sân chơi?",
+      "visual_goal": "Find the same sky from the park",
+      "shots": [
+        {
+          "id": "erase",
+          "start_frame": 3015,
+          "end_frame": 3144,
+          "narration_cue": "Sau khi cư dân chuyển đi, khu nhà bị phá dỡ vào đầu thập niên chín mươi.",
+          "shot_type": "Time compression",
+          "focal_subject": "Vanishing occupied skyline",
+          "background": "Vacant lots and distant hills",
+          "motion": "Windows go dark and blocks disappear in tiers. Dust clears.",
+          "transition": "Match ground level"
+        },
+        {
+          "id": "garden",
+          "start_frame": 3144,
+          "end_frame": 3218,
+          "narration_cue": "Trên nền Thành Trại cũ giờ là một công viên.",
+          "shot_type": "Park panorama",
+          "focal_subject": "Winding path below spreading branches",
+          "background": "Trees and a distant roof",
+          "motion": "Move past leaves to open a sight line to the courtyard.",
+          "transition": "Cut closer"
+        },
+        {
+          "id": "yamen",
+          "start_frame": 3218,
+          "end_frame": 3334,
+          "narration_cue": "Tòa nha môn, nơi làm việc của quan lại nhà Thanh, vẫn còn đó.",
+          "shot_type": "Courtyard elevation",
+          "focal_subject": "Tiled roof, columns and recessed entry",
+          "background": "Stone steps framed by trees",
+          "motion": "Drift from the foreground shade into the sunlit courtyard.",
+          "transition": "Roofline match"
+        },
+        {
+          "id": "memory",
+          "start_frame": 3334,
+          "end_frame": 3467,
+          "narration_cue": "Ngày trước, tụi nhỏ leo lên tận mái nhà để tìm một khoảng trời rộng mà chơi.",
+          "shot_type": "Rooftop recollection",
+          "focal_subject": "Child looking out from parapet",
+          "background": "Same blue and billowing sheets",
+          "motion": "Rise from behind the parapet as a white sheet skims the view.",
+          "transition": "White wipe"
+        },
+        {
+          "id": "canopy",
+          "start_frame": 3467,
+          "end_frame": 3611,
+          "narration_cue": "Giờ đây, ngay trên mảnh đất ấy, bạn chỉ cần ngẩng đầu lên là thấy trời xanh.",
+          "shot_type": "Child’s-eye tilt",
+          "focal_subject": "Park paving to treetops",
+          "background": "Sunlit courtyard, leaves and sky",
+          "motion": "Tilt from the ground past the eaves. Branches part to reveal open blue.",
+          "transition": "Continue looking up"
+        },
+        {
+          "id": "air",
+          "start_frame": 3611,
+          "end_frame": 3729,
+          "narration_cue": "Hồi nhỏ, đám trẻ trong xóm bạn từng biến chỗ nào thành sân chơi?",
+          "shot_type": "Held sky",
+          "focal_subject": "A small drifting paper plane",
+          "background": "White clouds and a fringe of leaves",
+          "motion": "Let the plane coast across the open space and recede.",
+          "transition": "Hold on blue"
+        }
+      ]
+    }
+  ]
+}

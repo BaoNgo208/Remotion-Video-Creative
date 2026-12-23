@@ -1,0 +1,275 @@
+[
+  {
+    "startMs": 0,
+    "endMs": 2200,
+    "text": "Ủa, sao mình cũng\nngước lên vậy?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 2200,
+    "endMs": 4800,
+    "text": "Thử tưởng tượng bạn đang\nmua bánh mì đầu hẻm.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 4800,
+    "endMs": 7166.666666666667,
+    "text": "Một anh giao hàng đi ngang,\nbỗng dừng lại,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 7166.666666666667,
+    "endMs": 8233.333333333334,
+    "text": "ngửa mặt lên trời.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 8233.333333333334,
+    "endMs": 10633.333333333334,
+    "text": "Tay bạn vẫn chìa ra\nchờ lấy tiền thừa,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 10633.333333333334,
+    "endMs": 13633.333333333334,
+    "text": "còn mắt thì đã dò khắp\nmấy nóc nhà bên kia đường.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 13633.333333333334,
+    "endMs": 15433.333333333334,
+    "text": "Anh ấy có chỉ tay đâu.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 15433.333333333334,
+    "endMs": 17866.666666666668,
+    "text": "Sao bạn biết phải\nnhìn về phía nào?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 17866.666666666668,
+    "endMs": 20266.666666666668,
+    "text": "Lấy chuyện hẹn nhau\nở quán cà phê nhé.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 20266.666666666668,
+    "endMs": 22400,
+    "text": "Hai đứa đến trước,\nngồi chờ đứa thứ ba.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 22400,
+    "endMs": 23833.333333333332,
+    "text": "Quán có hai lối vào.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 23833.333333333332,
+    "endMs": 25833.333333333332,
+    "text": "Đang kể chuyện,\nđứa ngồi đối diện",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 25833.333333333332,
+    "endMs": 27900,
+    "text": "chợt liếc sang cửa bên trái.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 27900,
+    "endMs": 29633.333333333332,
+    "text": "Có khi bạn còn\nchưa quay đầu",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 29633.333333333332,
+    "endMs": 31866.666666666668,
+    "text": "mà đã để ý đến\nphía cửa ấy rồi.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 31866.666666666668,
+    "endMs": 34966.666666666664,
+    "text": "Vừa hay, đứa bạn\nđến muộn ló đầu vào.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 34966.666666666664,
+    "endMs": 37966.666666666664,
+    "text": "Người khác có thể vừa thấy\nđiều mình cũng quan tâm.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 37966.666666666664,
+    "endMs": 39466.666666666664,
+    "text": "Thế nên ánh mắt của họ",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 39466.666666666664,
+    "endMs": 42133.333333333336,
+    "text": "dễ kéo sự chú ý của mình\nvề cùng một hướng.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 42133.333333333336,
+    "endMs": 45200,
+    "text": "Nhờ vậy, mình đỡ\nphải ngó quanh cả quán.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 45200,
+    "endMs": 46800,
+    "text": "Thế còn ngoài đường,\nđứng xa quá,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 46800,
+    "endMs": 48533.333333333336,
+    "text": "đâu thấy rõ mắt nhau?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 48533.333333333336,
+    "endMs": 49966.666666666664,
+    "text": "Mình vẫn đoán được\nhướng nhìn",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 49966.666666666664,
+    "endMs": 52533.333333333336,
+    "text": "qua cách người ta\nquay đầu, ngẩng mặt.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 52533.333333333336,
+    "endMs": 54300,
+    "text": "Giờ quay lại xe bánh mì.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 54300,
+    "endMs": 56966.666666666664,
+    "text": "Thấy bạn ngước lên,\ncô bán bánh cũng ngó theo.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 56966.666666666664,
+    "endMs": 58533.333333333336,
+    "text": "Một bác đang dắt\nxe đi ngang",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 58533.333333333336,
+    "endMs": 60666.666666666664,
+    "text": "chợt thấy ba người\ncùng nhìn lên trời.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 60666.666666666664,
+    "endMs": 62500,
+    "text": "Chắc phải có gì lạ lắm!",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 62500,
+    "endMs": 64400,
+    "text": "Thế là bác cũng ngẩng đầu.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 64400,
+    "endMs": 66200,
+    "text": "Nhưng thử lần ngược lại xem.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 66200,
+    "endMs": 68533.33333333333,
+    "text": "Bác nhìn theo cô bán bánh.\nCô nhìn theo bạn.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 68533.33333333333,
+    "endMs": 70166.66666666667,
+    "text": "Bạn nhìn theo anh giao hàng.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 70166.66666666667,
+    "endMs": 71500,
+    "text": "Còn anh ấy?",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 71500,
+    "endMs": 73100,
+    "text": "Anh xoay vai, xoa gáy.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 73100,
+    "endMs": 75600,
+    "text": "Hóa ra anh chỉ\nngửa cổ cho đỡ mỏi.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 75600,
+    "endMs": 78366.66666666667,
+    "text": "Một cái cổ mỏi mà\nkhiến cả góc phố ngước nhìn.",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 78366.66666666667,
+    "endMs": 80766.66666666667,
+    "text": "Lần gần nhất bạn tò mò\nnhìn theo một người lạ,",
+    "timestampMs": null,
+    "confidence": null
+  },
+  {
+    "startMs": 80766.66666666667,
+    "endMs": 81900,
+    "text": "bạn đã thấy gì?",
+    "timestampMs": null,
+    "confidence": null
+  }
+]

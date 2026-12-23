@@ -1,0 +1,337 @@
+{
+  "slug": "precise-mechanism",
+  "timing_method": "estimated",
+  "timing_basis": "Measured pauses in the supplied mono WAV and phrase lengths. Exclusive frame ends.",
+  "fps": 30,
+  "duration_frames": 2509,
+  "render": {
+    "concurrency": 2,
+    "scale": 1
+  },
+  "art_direction": {
+    "concept": "A station experiment in two speeds, opened like a mechanical atlas.",
+    "palette": [
+      "ivory ground",
+      "gold spring",
+      "sage transmission",
+      "violet regulator",
+      "vermilion contact"
+    ],
+    "graphic_language": "Layered SVG sections, coloured edges and two-tone relief, ink leaders, lower-left Vietnamese captions.",
+    "rhythm": "Windows flow, contacts accelerate, percussion stops, the balance answers. A sustained note leaves space for counting."
+  },
+  "count_frames": [
+    2349,
+    2376,
+    2403,
+    2430,
+    2457,
+    2484
+  ],
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "Mắt và kim",
+      "start_frame": 0,
+      "end_frame": 367,
+      "narration_excerpt": "Kim giây đang trôi hay đang bước? Trên chiếc đồng hồ cơ này, đầu kim lướt qua từng vạch, êm ru. Giờ mình thử quay chậm lại nhé. Nhích một chút, khựng lại, rồi nhích tiếp. Cái gì chia một giây thành từng bước nhỏ như thế?",
+      "visual_goal": "Notice a pause against continuous window motion",
+      "shots": [
+        {
+          "id": "tip",
+          "start_frame": 0,
+          "end_frame": 56,
+          "narration_cue": "Kim giây đang trôi hay đang bước?",
+          "shot_type": "Extreme macro",
+          "subject_action": "The point crosses ivory divisions below a strip of windows",
+          "style_treatment": "Vermilion hand, ink marks"
+        },
+        {
+          "id": "wrist",
+          "start_frame": 56,
+          "end_frame": 158,
+          "narration_cue": "Trên chiếc đồng hồ cơ này, đầu kim lướt qua từng vạch, êm ru.",
+          "shot_type": "Platform POV",
+          "subject_action": "Pull back to the strapped watch and moving carriage, then raise the wrist",
+          "style_treatment": "Matte steel lips and stitched leather"
+        },
+        {
+          "id": "replay",
+          "start_frame": 158,
+          "end_frame": 284,
+          "narration_cue": "Giờ mình thử quay chậm lại nhé. Nhích một chút, khựng lại, rồi nhích tiếp.",
+          "shot_type": "Matched macro",
+          "subject_action": "Replay the arc slowly against flowing windows",
+          "style_treatment": "Quay chậm above the train, long holds"
+        },
+        {
+          "id": "question",
+          "start_frame": 284,
+          "end_frame": 367,
+          "narration_cue": "Cái gì chia một giây thành từng bước nhỏ như thế?",
+          "shot_type": "Section through dial",
+          "subject_action": "Open the dial below the hand to suggest hidden gearing",
+          "style_treatment": "Hatched rim over neutral spokes"
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "title": "Lên cót",
+      "start_frame": 367,
+      "end_frame": 687,
+      "narration_excerpt": "Thử vặn núm bên hông đồng hồ. Mỗi lần vặn, bạn cuộn chặt thêm một dải kim loại mỏng nằm trong chiếc hộp tròn. Đó là dây cót. Khi bung dần ra, dây cót làm hộp cót quay,",
+      "visual_goal": "Follow the hand to the energy store",
+      "shots": [
+        {
+          "id": "wind",
+          "start_frame": 367,
+          "end_frame": 431,
+          "narration_cue": "Thử vặn núm bên hông đồng hồ.",
+          "shot_type": "Bench close-up",
+          "subject_action": "Finger and thumb roll the ridged crown",
+          "style_treatment": "Neutral bench tools frame the gesture"
+        },
+        {
+          "id": "stem",
+          "start_frame": 431,
+          "end_frame": 490,
+          "narration_cue": "Mỗi lần vặn, bạn cuộn chặt thêm",
+          "shot_type": "Overhead cutaway",
+          "subject_action": "Trace the stem to the winding wheel and arbor",
+          "style_treatment": "Yellow travels along the winding path"
+        },
+        {
+          "id": "barrel",
+          "start_frame": 490,
+          "end_frame": 608,
+          "narration_cue": "một dải kim loại mỏng nằm trong chiếc hộp tròn. Đó là dây cót.",
+          "shot_type": "Oblique section",
+          "subject_action": "Raise the cap and open the barrel as the strip coils inward",
+          "style_treatment": "Hatched housing, gold strip with shaded edge"
+        },
+        {
+          "id": "unwind",
+          "start_frame": 608,
+          "end_frame": 687,
+          "narration_cue": "Khi bung dần ra, dây cót làm hộp cót quay,",
+          "shot_type": "Overhead detail",
+          "subject_action": "Outer attachment carries the drum as the coil relaxes",
+          "style_treatment": "Gold attachment travels with shell"
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "title": "Dọc dãy bánh răng",
+      "start_frame": 687,
+      "end_frame": 1092,
+      "narration_excerpt": "kéo theo cả một dãy bánh răng. Nếu cứ để chúng quay tự do, cót sẽ xả rất nhanh. Nhìn bánh răng cuối dãy nhé. Một cái cần nhỏ mà thợ đồng hồ gọi là ngựa đang giữ chặt một chiếc răng. Cả dãy bánh răng phải chờ.",
+      "visual_goal": "Follow transmission to the locked tooth",
+      "shots": [
+        {
+          "id": "train",
+          "start_frame": 687,
+          "end_frame": 746,
+          "narration_cue": "kéo theo cả một dãy bánh răng.",
+          "shot_type": "Tracking close-up",
+          "subject_action": "Travel down the train to successive wheels",
+          "style_treatment": "Pale-edged sage dye from each mesh"
+        },
+        {
+          "id": "run",
+          "start_frame": 746,
+          "end_frame": 852,
+          "narration_cue": "Nếu cứ để chúng quay tự do, cót sẽ xả rất nhanh.",
+          "shot_type": "Exploded demonstration",
+          "subject_action": "Withdraw the pallets and let the train accelerate freely",
+          "style_treatment": "Separate violet controls from green wheels"
+        },
+        {
+          "id": "escape",
+          "start_frame": 852,
+          "end_frame": 910,
+          "narration_cue": "Nhìn bánh răng cuối dãy nhé.",
+          "shot_type": "Detail",
+          "subject_action": "Return to controlled machine and isolate club teeth",
+          "style_treatment": "Grey the upstream train"
+        },
+        {
+          "id": "fork",
+          "start_frame": 910,
+          "end_frame": 980,
+          "narration_cue": "Một cái cần nhỏ mà thợ đồng hồ gọi là ngựa",
+          "shot_type": "Plan view",
+          "subject_action": "Frame pivot between the two stones and identify engaged end",
+          "style_treatment": "Violet lever, one orange stone"
+        },
+        {
+          "id": "lock",
+          "start_frame": 980,
+          "end_frame": 1092,
+          "narration_cue": "đang giữ chặt một chiếc răng. Cả dãy bánh răng phải chờ.",
+          "shot_type": "Extreme insert",
+          "subject_action": "Hold the tooth against the locking face then pull back to the stalled train",
+          "style_treatment": "Dry contact and stopped percussion"
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "title": "Dao động",
+      "start_frame": 1092,
+      "end_frame": 1478,
+      "narration_excerpt": "Chờ gì cơ? Ngay bên cạnh có một bánh xe cứ xoay qua rồi xoay lại. Đó là bánh lắc. Gắn với nó là một sợi dây tóc cuộn thành hình xoắn ốc. Mỗi khi bánh lắc xoay lệch đi, dây tóc lại kéo nó trở về.",
+      "visual_goal": "Find what still moves behind the lock",
+      "shots": [
+        {
+          "id": "gap",
+          "start_frame": 1092,
+          "end_frame": 1173,
+          "narration_cue": "Chờ gì cơ? Ngay bên cạnh có một bánh xe",
+          "shot_type": "Low angle",
+          "subject_action": "Look through two jaws at the oscillating balance",
+          "style_treatment": "Deep fork walls frame violet wheel"
+        },
+        {
+          "id": "balance",
+          "start_frame": 1173,
+          "end_frame": 1264,
+          "narration_cue": "cứ xoay qua rồi xoay lại. Đó là bánh lắc.",
+          "shot_type": "Raised three-quarter",
+          "subject_action": "Clear foreground to reveal alternating rotation",
+          "style_treatment": "Rim screws and witness mark"
+        },
+        {
+          "id": "hair",
+          "start_frame": 1264,
+          "end_frame": 1360,
+          "narration_cue": "Gắn với nó là một sợi dây tóc cuộn thành hình xoắn ốc.",
+          "shot_type": "Exploded profile",
+          "subject_action": "Lift hairspring and collet along staff",
+          "style_treatment": "Fine violet spiral over heavy rim"
+        },
+        {
+          "id": "return",
+          "start_frame": 1360,
+          "end_frame": 1478,
+          "narration_cue": "Mỗi khi bánh lắc xoay lệch đi, dây tóc lại kéo nó trở về.",
+          "shot_type": "Overhead demonstration",
+          "subject_action": "Trace displacement from centre to extreme and back, keeping outer stud fixed",
+          "style_treatment": "Thin angular guide and moving marker"
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "title": "Nhả và đẩy",
+      "start_frame": 1478,
+      "end_frame": 1838,
+      "narration_excerpt": "Khi bánh lắc đi qua vị trí giữa, một chốt nhỏ gạt ngựa sang bên. Bánh răng vừa được thả ra liền tiến một đoạn ngắn rồi lại bị chặn. Trong lúc tiến lên, bánh răng còn truyền qua ngựa một cú đẩy nhẹ cho bánh lắc.",
+      "visual_goal": "See one release then follow the impulse back",
+      "shots": [
+        {
+          "id": "jewel",
+          "start_frame": 1478,
+          "end_frame": 1537,
+          "narration_cue": "Khi bánh lắc đi qua vị trí giữa,",
+          "shot_type": "Pin close-up",
+          "subject_action": "Follow pin through centre line into slot",
+          "style_treatment": "Accent transfers to pin"
+        },
+        {
+          "id": "tilt",
+          "start_frame": 1537,
+          "end_frame": 1592,
+          "narration_cue": "một chốt nhỏ gạt ngựa sang bên.",
+          "shot_type": "Lever overhead",
+          "subject_action": "Pin tips fork around pivot and releases one stone",
+          "style_treatment": "Violet fork against neutral balance"
+        },
+        {
+          "id": "drop",
+          "start_frame": 1592,
+          "end_frame": 1703,
+          "narration_cue": "Bánh răng vừa được thả ra liền tiến một đoạn ngắn rồi lại bị chặn.",
+          "shot_type": "Tooth insert",
+          "subject_action": "Follow wheel forward until other pallet stops it",
+          "style_treatment": "Accent moves to receiving face"
+        },
+        {
+          "id": "impulse",
+          "start_frame": 1703,
+          "end_frame": 1838,
+          "narration_cue": "Trong lúc tiến lên, bánh răng còn truyền qua ngựa một cú đẩy nhẹ cho bánh lắc.",
+          "shot_type": "Reverse tracking",
+          "subject_action": "On the next step follow push from tooth along fork to impulse pin",
+          "style_treatment": "Travelling vermilion pulse reaches violet hub"
+        }
+      ]
+    },
+    {
+      "id": "scene-6",
+      "title": "Cùng nhịp",
+      "start_frame": 1838,
+      "end_frame": 2241,
+      "narration_excerpt": "Cứ thế, bánh lắc giữ nhịp cho dãy bánh răng, còn dãy bánh răng lại tiếp sức cho bánh lắc. Tiếng tích tắc quen thuộc phát ra khi những chi tiết ấy chạm nhau. Mỗi lần dãy bánh răng được nhả, kim giây lại nhích một bước.",
+      "visual_goal": "Relate alternating contacts to hand movement",
+      "shots": [
+        {
+          "id": "assembly",
+          "start_frame": 1838,
+          "end_frame": 2001,
+          "narration_cue": "Cứ thế, bánh lắc giữ nhịp cho dãy bánh răng, còn dãy bánh răng lại tiếp sức cho bánh lắc.",
+          "shot_type": "Wide cutaway",
+          "subject_action": "Reveal train and oscillator working inside case",
+          "style_treatment": "All systems in colour"
+        },
+        {
+          "id": "sound",
+          "start_frame": 2001,
+          "end_frame": 2125,
+          "narration_cue": "Tiếng tích tắc quen thuộc phát ra khi những chi tiết ấy chạm nhau.",
+          "shot_type": "Alternating detail",
+          "subject_action": "See two catches in succession",
+          "style_treatment": "Brief acoustic rings from active stone"
+        },
+        {
+          "id": "link",
+          "start_frame": 2125,
+          "end_frame": 2241,
+          "narration_cue": "Mỗi lần dãy bánh răng được nhả, kim giây lại nhích một bước.",
+          "shot_type": "Synchronized sections",
+          "subject_action": "Pair release above with matching seconds jump below",
+          "style_treatment": "Shared clock across two scales"
+        }
+      ]
+    },
+    {
+      "id": "scene-7",
+      "title": "Trở lại sân ga",
+      "start_frame": 2241,
+      "end_frame": 2509,
+      "narration_excerpt": "Các bước sát nhau đến mức ta cứ ngỡ kim đang trôi. Lần này mình quay chậm lại, bạn thử đếm xem từ vạch giây này sang vạch kế bên, đầu kim nhích mấy lần?",
+      "visual_goal": "Give the viewer an interval to count",
+      "shots": [
+        {
+          "id": "doors",
+          "start_frame": 2241,
+          "end_frame": 2327,
+          "narration_cue": "Các bước sát nhau đến mức ta cứ ngỡ kim đang trôi.",
+          "shot_type": "Wide POV",
+          "subject_action": "Train doors part while wrist returns and hand appears to glide",
+          "style_treatment": "Warm carriage interior and ivory dial"
+        },
+        {
+          "id": "count",
+          "start_frame": 2327,
+          "end_frame": 2509,
+          "narration_cue": "Lần này mình quay chậm lại, bạn thử đếm xem từ vạch giây này sang vạch kế bên, đầu kim nhích mấy lần?",
+          "shot_type": "Fixed macro",
+          "subject_action": "Start on first mark, advance by six timed impulses and hold at adjacent mark",
+          "style_treatment": "Quay chậm and two ink marks, no answer"
+        }
+      ]
+    }
+  ]
+}

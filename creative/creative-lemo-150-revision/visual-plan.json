@@ -1,0 +1,468 @@
+{
+  "style_slug": "flat-space-explainer",
+  "timing_method": "estimated",
+  "timing_basis": "Khoảng nghỉ trong WAV 24 kHz và độ dài từng cụm lời. Không có mốc từng từ.",
+  "fps": 30,
+  "duration_frames": 2578,
+  "render_concurrency": 2,
+  "art_direction": {
+    "concept": "Một mắt kính vàng lần theo ánh sáng, hai cái bóng đổi vai.",
+    "palette": [
+      "Chàm đêm",
+      "Lam biển",
+      "Bạc hà",
+      "Đỏ san hô",
+      "Vàng nắng",
+      "Kem",
+      "Tím sương"
+    ],
+    "graphic_language": "SVG mảng đặc hai sắc độ, quầng hai lớp, đường chấm ngắm và thước ghi độ phóng của máy. Chữ Segoe UI đậm, phụ đề dưới trái.",
+    "recurring_motifs": [
+      "Vệt sáng trên gạch và cát",
+      "Mép đĩa và đường xích đạo",
+      "Vòng ngắm của mắt kính"
+    ],
+    "rhythm": "Tách công tắc, đàn dây luyến, phách gỗ trên sông, khoảng lặng ở cực, dây trầm qua đồng lúa và sóng rút."
+  },
+  "scenes": [
+    {
+      "id": "scene-01",
+      "title": "Vệt sáng",
+      "start_frame": 0,
+      "end_frame": 371,
+      "narration_excerpt": "Đêm không trăng, sao sân thượng vẫn sáng thế? Thử tưởng tượng Trái Đất cũng có vành đai như sao Thổ. Vô số mảnh đá nhỏ bay quanh Trái Đất, tạo thành một vòng rộng và dẹt ngay phía trên đường xích đạo.",
+      "visual_goal": "Lần theo ánh sáng còn lại khi đèn tắt.",
+      "motion": "Từ ngón tay ra toàn bộ mặt phẳng vành đai.",
+      "shots": [
+        {
+          "id": "switch",
+          "start_frame": 0,
+          "end_frame": 41,
+          "peak_frame": 11,
+          "motion_risk": "body",
+          "narration_cue": "Đêm không trăng,",
+          "composition": "Cận tay và công tắc bên trái",
+          "background": "Cửa buồng thang, bóng đèn tròn",
+          "visual_action": "Đầu ngón trỏ tì một điểm trên lẫy, đi xuống cùng vạch sáng. Đèn tắt ở khung 11. Bàn tay giữ một nhịp rồi rút theo cổ tay.",
+          "transition": "Lùi nhẹ theo tay rồi cắt theo hướng ánh sáng.",
+          "style_treatment": "Mảng màu kép, chốt cơ khí"
+        },
+        {
+          "id": "tiles",
+          "start_frame": 41,
+          "end_frame": 90,
+          "peak_frame": 69,
+          "motion_risk": "normal",
+          "narration_cue": "sao sân thượng vẫn sáng thế?",
+          "composition": "Nhìn chéo xuống sàn",
+          "background": "Gạch sân, chậu cây, bóng lan can",
+          "visual_action": "Mắt kính dò đốm phản quang giữa bóng lan can. Đốm và vòng ngắm cùng bám một điểm trên viên gạch khi máy lùi.",
+          "transition": "Chấm vàng khóa một đốm phản quang, mở tròn.",
+          "style_treatment": "Chấm ngắm vàng"
+        },
+        {
+          "id": "world",
+          "start_frame": 90,
+          "end_frame": 181,
+          "peak_frame": 148,
+          "motion_risk": "high",
+          "narration_cue": "Thử tưởng tượng Trái Đất cũng có vành đai như sao Thổ.",
+          "composition": "Toàn cảnh Trái Đất nghiêng",
+          "background": "Không gian xanh đêm",
+          "visual_action": "Trái Đất hiện trong đốm sáng. Máy lùi cho lộ các lớp vành.",
+          "transition": "Nhắm vào một dải gần máy, xuyên vào hạt.",
+          "style_treatment": "Hai vòng sáng sắc"
+        },
+        {
+          "id": "grains",
+          "start_frame": 181,
+          "end_frame": 255,
+          "peak_frame": 221,
+          "motion_risk": "normal",
+          "narration_cue": "Vô số mảnh đá nhỏ bay quanh Trái Đất,",
+          "composition": "Cận cảnh từ trong dòng đá",
+          "background": "Chân trời cong ngoài khí quyển",
+          "visual_action": "Các mảnh góc cạnh cùng lướt qua, gần nhanh xa chậm.",
+          "transition": "Lùi dọc theo dòng hạt.",
+          "style_treatment": "Phiến cắt hai màu"
+        },
+        {
+          "id": "plane",
+          "start_frame": 255,
+          "end_frame": 371,
+          "peak_frame": 322,
+          "motion_risk": "high",
+          "narration_cue": "tạo thành một vòng rộng và dẹt ngay phía trên đường xích đạo.",
+          "composition": "Góc cao xuống gần ngang",
+          "background": "Hành tinh và mặt phẳng quỹ đạo",
+          "visual_action": "Hạ góc máy, vành mỏng dần và trùng đường xích đạo.",
+          "transition": "Vòng định vị dẫn về sân thượng.",
+          "style_treatment": "Dải đồng tâm"
+        }
+      ]
+    },
+    {
+      "id": "scene-02",
+      "title": "Hà Nội",
+      "start_frame": 371,
+      "end_frame": 662,
+      "narration_excerpt": "Một đêm hè ở Hà Nội, bạn tắt đèn, nhìn về phía nam. Một dải sáng uốn cong trên những mái nhà. Ánh nắng hắt xuống từ vành đai có thể soi sáng cả sân thượng.",
+      "visual_goal": "Vòm sáng ở phương nam có thể soi cả nền sân.",
+      "motion": "Từ mái ngói lên bầu trời rồi trở xuống vệt sáng.",
+      "shots": [
+        {
+          "id": "roof",
+          "start_frame": 371,
+          "end_frame": 469,
+          "peak_frame": 417,
+          "motion_risk": "normal",
+          "narration_cue": "Một đêm hè ở Hà Nội, bạn tắt đèn, nhìn về phía nam.",
+          "composition": "Trung cảnh sân thượng",
+          "background": "Mái ngói, bồn nước, cầu thang",
+          "visual_action": "Đèn cầu thang vụt tắt. Mắt kính ngẩng lên theo khoảng trời mở rộng.",
+          "transition": "Ngẩng qua bồn nước.",
+          "style_treatment": "Chồng lớp thị sai"
+        },
+        {
+          "id": "arch",
+          "start_frame": 469,
+          "end_frame": 545,
+          "peak_frame": 507,
+          "motion_risk": "normal",
+          "narration_cue": "Một dải sáng uốn cong trên những mái nhà.",
+          "composition": "Toàn cảnh từ lan can",
+          "background": "Thành phố nhiều lớp, trời sao",
+          "visual_action": "Vòm sáng vắt qua mái nhà. Giữa vòm có dải đá tối.",
+          "transition": "Khép chuyển động ở đỉnh vòm.",
+          "style_treatment": "Sọc kem và lam"
+        },
+        {
+          "id": "bounce",
+          "start_frame": 545,
+          "end_frame": 662,
+          "peak_frame": 608,
+          "motion_risk": "normal",
+          "narration_cue": "Ánh nắng hắt xuống từ vành đai có thể soi sáng cả sân thượng.",
+          "composition": "Góc thấp nhìn ngang lan can, thấy cả nguồn sáng và nền sân",
+          "background": "Chậu cây lớn bên trái, lan can, mái ngói và vòm sáng ở xa",
+          "visual_action": "Một chấm sáng đi từ phần vành được chiếu nắng xuống gạch. Mắt kính dõi theo, vệt phản chiếu trải dài qua bóng song sắt.",
+          "transition": "Theo mắt kính nhìn ngược lên.",
+          "style_treatment": "Vệt sáng cắt phẳng"
+        }
+      ]
+    },
+    {
+      "id": "scene-03",
+      "title": "Bóng thứ nhất",
+      "start_frame": 662,
+      "end_frame": 910,
+      "narration_excerpt": "Nhưng sao giữa vòng cung lại khuyết một khúc? Chính Trái Đất đang che nắng ở đấy. Bạn đang thấy bóng của cả hành tinh mình in lên vành đai!",
+      "visual_goal": "Khoảng khuyết vẫn có hạt đá nằm trong bóng Trái Đất.",
+      "motion": "Khóa nét rồi lùi theo trục bóng.",
+      "shots": [
+        {
+          "id": "notch",
+          "start_frame": 662,
+          "end_frame": 736,
+          "peak_frame": 704,
+          "motion_risk": "normal",
+          "narration_cue": "Nhưng sao giữa vòng cung lại khuyết một khúc?",
+          "composition": "Đặc tả phần đỉnh cung",
+          "background": "Trời Hà Nội",
+          "visual_action": "Đường chấm dừng trên các hạt đang qua vùng thiếu sáng.",
+          "transition": "Nối cung tối vào phía xa quỹ đạo.",
+          "style_treatment": "Đích ngắm nét đứt"
+        },
+        {
+          "id": "eclipse",
+          "start_frame": 736,
+          "end_frame": 910,
+          "peak_frame": 807,
+          "motion_risk": "high",
+          "narration_cue": "Chính Trái Đất đang che nắng ở đấy.",
+          "composition": "Lùi từ vành tối ra toàn cảnh theo trục Mặt Trời và Trái Đất",
+          "background": "Sơ đồ quỹ đạo nhìn từ trên",
+          "visual_action": "Máy lùi, để lộ Mặt Trời phía trên phụ đề. Các tia song song ở giữa dừng trên mặt cầu, bóng Trái Đất phủ phần vành phía xa.",
+          "transition": "Giữ một nhịp cho thấy cả hệ rồi mở vòng đến Sài Gòn.",
+          "style_treatment": "Lùi logarit"
+        }
+      ]
+    },
+    {
+      "id": "scene-04",
+      "title": "Xuôi về nam",
+      "start_frame": 910,
+      "end_frame": 1293,
+      "narration_excerpt": "Vào đến Sài Gòn, dải sáng trông cao hơn nhưng hẹp hơn. Càng gần xích đạo, nó càng mảnh. Bạn thử nâng một chiếc đĩa từ mặt bàn lên tầm mắt, giữ cho đĩa luôn nằm ngang. Chỉ còn thấy cái mép thôi, đúng không?",
+      "visual_goal": "Vĩ độ thấp hơn làm vành cao và hẹp đi.",
+      "motion": "Đổi góc qua lan can rồi nhìn dọc mặt đĩa.",
+      "shots": [
+        {
+          "id": "ferry",
+          "start_frame": 910,
+          "end_frame": 1011,
+          "peak_frame": 965,
+          "motion_risk": "normal",
+          "narration_cue": "Vào đến Sài Gòn, dải sáng trông cao hơn nhưng hẹp hơn.",
+          "composition": "Trên boong phà Cát Lái",
+          "background": "Bờ sông, cao ốc, phao cứu sinh",
+          "visual_action": "Phà trượt qua thành phố. Mắt kính xoay lên cao, máy ngẩng theo.",
+          "transition": "Theo hướng nhìn đến vòm mỏng.",
+          "style_treatment": "Thị sai trên sông"
+        },
+        {
+          "id": "latitude",
+          "start_frame": 1011,
+          "end_frame": 1080,
+          "peak_frame": 1055,
+          "motion_risk": "high",
+          "narration_cue": "Càng gần xích đạo, nó càng mảnh.",
+          "composition": "Cửa sổ tròn ở trên, toàn bộ quả địa cầu ở dưới và cách dòng phụ đề",
+          "background": "Bầu trời với viền Trái Đất",
+          "visual_action": "Mốc vàng bám mặt cầu khi trượt về xích đạo. Trong cửa sổ, vòm thu hẹp thành một nét.",
+          "transition": "Nối hình tròn sang đĩa.",
+          "style_treatment": "Khung tròn trong hình"
+        },
+        {
+          "id": "lift",
+          "start_frame": 1080,
+          "end_frame": 1214,
+          "peak_frame": 1151,
+          "motion_risk": "body",
+          "narration_cue": "Bạn thử nâng một chiếc đĩa từ mặt bàn lên tầm mắt, giữ cho đĩa luôn nằm ngang.",
+          "composition": "Đối diện mặt bàn",
+          "background": "Gỗ san hô, tường chàm và khung cửa",
+          "visual_action": "Ngón cái giữ vành, ba ngón đỡ theo đường cong đáy. Cả bàn tay nâng đĩa nằm ngang, hình elip thu dần khi tới tầm mắt.",
+          "transition": "Giữ cao độ mép đĩa.",
+          "style_treatment": "Đĩa hai tông"
+        },
+        {
+          "id": "rim",
+          "start_frame": 1214,
+          "end_frame": 1293,
+          "peak_frame": 1260,
+          "motion_risk": "high",
+          "narration_cue": "Chỉ còn thấy cái mép thôi, đúng không?",
+          "composition": "Cận ngang tầm mắt",
+          "background": "Mặt bàn khuất dần",
+          "visual_action": "Máy tiến gần mép đĩa. Mọi điểm tì giữ nguyên khi còn trong hình. Từ khung 1277, tay đã khuất, mép sứ thu thành nét sáng.",
+          "transition": "Nét ngang và các sao giữ cùng vị trí khi mở sang cảnh xích đạo.",
+          "style_treatment": "Nối mép ngang"
+        }
+      ]
+    },
+    {
+      "id": "scene-05",
+      "title": "Từ xích đạo đến hai cực",
+      "start_frame": 1293,
+      "end_frame": 1710,
+      "narration_excerpt": "Đứng trên đường xích đạo cũng vậy. Cả vành đai trông như một đường kẻ mảnh chạy từ đông sang tây, vắt qua đỉnh đầu. Ở Bắc Cực hay Nam Cực, nhìn hướng nào cũng chẳng thấy vành đai. Nó nằm hoàn toàn dưới đường chân trời.",
+      "visual_goal": "So sánh nét sáng qua thiên đỉnh với bầu trời trống ở cực.",
+      "motion": "Mở rộng thị trường qua tán lá, quét băng, rồi nhìn ngang.",
+      "shots": [
+        {
+          "id": "zenith",
+          "start_frame": 1293,
+          "end_frame": 1508,
+          "peak_frame": 1371,
+          "motion_risk": "high",
+          "narration_cue": "Đứng trên đường xích đạo cũng vậy.",
+          "composition": "Góc nhìn nằm ngửa",
+          "background": "Tán dừa ở rìa trời sao",
+          "visual_action": "Từ nét mép đĩa, lùi ra cho thấy đường thẳng xuyên qua đỉnh đầu.",
+          "transition": "Chấm vàng chạy đông sang tây.",
+          "style_treatment": "Đường chấm dẫn mắt"
+        },
+        {
+          "id": "north",
+          "start_frame": 1508,
+          "end_frame": 1558,
+          "peak_frame": 1540,
+          "motion_risk": "normal",
+          "narration_cue": "Ở Bắc Cực hay Nam Cực,",
+          "composition": "Toàn rộng ngang mặt nước",
+          "background": "Băng trôi và khe nước",
+          "visual_action": "Quét dọc băng biển không có vành, đỉnh băng lướt qua máy.",
+          "transition": "Nối khe băng với sườn tuyết.",
+          "style_treatment": "Mặt băng chia mảng"
+        },
+        {
+          "id": "south",
+          "start_frame": 1558,
+          "end_frame": 1628,
+          "peak_frame": 1604,
+          "motion_risk": "normal",
+          "narration_cue": "nhìn hướng nào cũng chẳng thấy vành đai.",
+          "composition": "Toàn cảnh trên cao nguyên",
+          "background": "Gờ tuyết, cọc chỉ gió, trời trống",
+          "visual_action": "Mắt kính quét bầu trời trống. Gió cuốn tuyết qua chân cọc, các sọc trắng chuyển động cùng vải ống gió.",
+          "transition": "Thu về mặt cắt qua trục.",
+          "style_treatment": "Sao ba sắc"
+        },
+        {
+          "id": "horizon",
+          "start_frame": 1628,
+          "end_frame": 1710,
+          "peak_frame": 1686,
+          "motion_risk": "normal",
+          "narration_cue": "Nó nằm hoàn toàn dưới đường chân trời.",
+          "composition": "Nhìn ngang hai cực",
+          "background": "Mặt phẳng xích đạo",
+          "visual_action": "Kéo hai tiếp tuyến ở hai cực, chỉ phần vành nằm về phía tâm cầu.",
+          "transition": "Xoay hệ theo hướng nắng.",
+          "style_treatment": "Tiếp tuyến vàng"
+        }
+      ]
+    },
+    {
+      "id": "scene-06",
+      "title": "Đổi vai",
+      "start_frame": 1710,
+      "end_frame": 2081,
+      "narration_excerpt": "Nhớ cái bóng lúc nãy không? Ban ngày, đến lượt vành đai đổ bóng xuống Trái Đất. Vùng bóng ấy dịch chuyển theo mùa. Vành đai càng dày đặc, nắng lọt qua càng ít. Những vùng bị che lâu có thể lạnh đi.",
+      "visual_goal": "Bóng vành có thể dịch chuyển và làm dịu nắng.",
+      "motion": "Theo tia nắng, từ hình cắt xuống lúa.",
+      "shots": [
+        {
+          "id": "reverse",
+          "start_frame": 1710,
+          "end_frame": 1760,
+          "peak_frame": 1744,
+          "motion_risk": "normal",
+          "narration_cue": "Nhớ cái bóng lúc nãy không?",
+          "composition": "Sơ đồ ngược sáng",
+          "background": "Vành thẳng qua tâm cầu",
+          "visual_action": "Nhắc lại bóng hành tinh rồi chuyển hướng tia nắng xiên.",
+          "transition": "Tia sáng trở thành đường chiếu.",
+          "style_treatment": "Bóng phẳng"
+        },
+        {
+          "id": "shade",
+          "start_frame": 1760,
+          "end_frame": 1853,
+          "peak_frame": 1822,
+          "motion_risk": "high",
+          "narration_cue": "Ban ngày, đến lượt vành đai đổ bóng xuống Trái Đất.",
+          "composition": "Cận phần ban ngày",
+          "background": "Mặt cầu nhìn nghiêng",
+          "visual_action": "Tia xiên gặp vành đai, bóng đổ lên phần Trái Đất nhận nắng. Vòng ngắm lần theo một tia trong dải bóng.",
+          "transition": "Theo vùng bóng xuống ruộng.",
+          "style_treatment": "Tia nắng song song"
+        },
+        {
+          "id": "seasons",
+          "start_frame": 1853,
+          "end_frame": 1914,
+          "peak_frame": 1888,
+          "motion_risk": "normal",
+          "narration_cue": "Vùng bóng ấy dịch chuyển theo mùa.",
+          "composition": "Toàn đồng ruộng bậc thang",
+          "background": "Mặt trời và đồi",
+          "visual_action": "Bóng đi chéo qua các thửa ruộng đổi sắc theo mùa.",
+          "transition": "Cắt gần theo một tia.",
+          "style_treatment": "Bóng quét cắt lớp"
+        },
+        {
+          "id": "filter",
+          "start_frame": 1914,
+          "end_frame": 1998,
+          "peak_frame": 1954,
+          "motion_risk": "normal",
+          "narration_cue": "Vành đai càng dày đặc, nắng lọt qua càng ít.",
+          "composition": "Mặt cắt phóng lớn",
+          "background": "Những hàng đá đang bay",
+          "visual_action": "Đá lấp dần các khe. Từng tia phía dưới chỗ bị chắn mảnh đi rồi mất, chỉ các khe còn hở cho nắng xuyên qua.",
+          "transition": "Nối tia lọt qua với ngọn lúa.",
+          "style_treatment": "Hạt hai sắc độ"
+        },
+        {
+          "id": "cool",
+          "start_frame": 1998,
+          "end_frame": 2081,
+          "peak_frame": 2043,
+          "motion_risk": "normal",
+          "narration_cue": "Những vùng bị che lâu có thể lạnh đi.",
+          "composition": "Cận bông lúa ngang tầm nhiệt kế",
+          "background": "Bờ ruộng và đồi xa, nhiệt kế cắm bên phải",
+          "visual_action": "Bóng quét lên bông lúa, rồi cột nhiệt kế hạ dần. Thân lúa lay quanh gốc, hạt đung đưa theo nhánh.",
+          "transition": "Đồi tối nối với bờ biển.",
+          "style_treatment": "Màu mát thay nắng"
+        }
+      ]
+    },
+    {
+      "id": "scene-07",
+      "title": "Cái giá của ánh sáng",
+      "start_frame": 2081,
+      "end_frame": 2399,
+      "narration_excerpt": "Đêm xuống, bạn mang kính thiên văn ra bờ biển, thật xa đèn phố. Ánh sáng từng soi sân thượng nhà bạn giờ lại làm sáng cả nền trời, khiến những vì sao mờ càng khó thấy.",
+      "visual_goal": "Ánh sáng nền có thể lấn át sao mờ.",
+      "motion": "Lùi từ kính thiên văn ra biển, nhìn qua thị kính.",
+      "shots": [
+        {
+          "id": "scope",
+          "start_frame": 2081,
+          "end_frame": 2203,
+          "peak_frame": 2149,
+          "motion_risk": "normal",
+          "narration_cue": "Đêm xuống, bạn mang kính thiên văn ra bờ biển, thật xa đèn phố.",
+          "composition": "Cận vật kính ra toàn bãi",
+          "background": "Vịnh nhỏ phía xa thành phố",
+          "visual_action": "Từ vật kính lùi ra để lộ chân máy trên cát, mắt kính bay vào khung và đèn phố ở bờ xa.",
+          "transition": "Theo ánh sáng trên cát.",
+          "style_treatment": "Ống kính đồng tâm"
+        },
+        {
+          "id": "surf",
+          "start_frame": 2203,
+          "end_frame": 2323,
+          "peak_frame": 2287,
+          "motion_risk": "normal",
+          "narration_cue": "Ánh sáng từng soi sân thượng nhà bạn giờ lại làm sáng cả nền trời,",
+          "composition": "Sát mặt sóng, nhìn chéo lên một bên vòm sáng",
+          "background": "Đá ven bờ ở tiền cảnh, sóng bạc và trời sao",
+          "visual_action": "Từ ánh phản chiếu trên cát, máy ngẩng qua mỏm đá lên vòm lệch trái. Vùng sáng lan ra che các sao mờ.",
+          "transition": "Mở vòng thị kính.",
+          "style_treatment": "Sóng chia mảng"
+        },
+        {
+          "id": "ocular",
+          "start_frame": 2323,
+          "end_frame": 2399,
+          "peak_frame": 2367,
+          "motion_risk": "normal",
+          "narration_cue": "khiến những vì sao mờ càng khó thấy.",
+          "composition": "Chủ quan qua kính",
+          "background": "Thị trường hình tròn",
+          "visual_action": "Nền sáng quét qua các chấm mờ, chỉ còn những sao sáng nhất.",
+          "transition": "Lùi ra cùng góc bãi biển.",
+          "style_treatment": "Khẩu độ tròn"
+        }
+      ]
+    },
+    {
+      "id": "scene-08",
+      "title": "Hai bầu trời",
+      "start_frame": 2399,
+      "end_frame": 2578,
+      "narration_excerpt": "Nếu được chọn, bạn muốn nằm nghe sóng dưới vòm sáng ấy hay dưới bầu trời thật tối để ngắm dải Ngân Hà?",
+      "visual_goal": "Cho người xem chọn giữa hai đêm tưởng tượng.",
+      "motion": "Giữ nguyên máy, sóng rút làm thay đổi cả bầu trời.",
+      "shots": [
+        {
+          "id": "choice",
+          "start_frame": 2399,
+          "end_frame": 2578,
+          "peak_frame": 2521,
+          "motion_risk": "high",
+          "narration_cue": "Nếu được chọn, bạn muốn nằm nghe sóng dưới vòm sáng ấy hay dưới bầu trời thật tối để ngắm dải Ngân Hà?",
+          "composition": "Toàn cảnh tĩnh",
+          "background": "Cùng bãi biển, cùng kính thiên văn",
+          "visual_action": "Giữ nguyên bãi biển và kính thiên văn để so sánh. Sóng rút, vệt phản chiếu trên nước và cát cùng hẹp ở mép sóng. Dải Ngân Hà hiện dần sau vòm sáng.",
+          "transition": "Giữ đến hết âm cuối.",
+          "style_treatment": "Cụm sao hạt cố định"
+        }
+      ]
+    }
+  ]
+}

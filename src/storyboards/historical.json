@@ -1,0 +1,176 @@
+{
+  "storyboard": {
+    "version": 1,
+    "theme": "historical-illustration",
+    "locale": "vi-VN",
+    "assets": {
+      "oil-lamp": {
+        "kind": "image",
+        "path": "illustrations/oil-lamp.svg"
+      }
+    },
+    "scenes": [
+      {
+        "id": "village-dawn",
+        "type": "environment",
+        "durationInFrames": 104,
+        "eyebrow": "Truyện hư cấu · Làng ven đê",
+        "title": "Một ngày chợ phiên",
+        "setting": "dawn",
+        "camera": {
+          "from": {
+            "x": -30,
+            "y": 69,
+            "zoom": 1
+          },
+          "to": {
+            "x": 19,
+            "y": 48,
+            "zoom": 1.06
+          },
+          "parallax": 0.65
+        },
+        "narration": {
+          "script": "Trời vừa hửng, sương còn phủ cánh đồng. Hôm nay là ngày chợ phiên."
+        },
+        "subtitles": [
+          {
+            "from": 24,
+            "to": 89,
+            "text": "Sương còn phủ đồng khi làng thức giấc."
+          }
+        ]
+      },
+      {
+        "id": "village-walk",
+        "type": "character",
+        "durationInFrames": 110,
+        "eyebrow": "Đường ra chợ",
+        "title": "Đi qua bờ ruộng",
+        "setting": "day",
+        "character": {
+          "motion": "walk",
+          "fromX": 0.28,
+          "toX": 0.71,
+          "outfit": "#AB543D"
+        },
+        "camera": {
+          "from": {
+            "x": 30,
+            "y": 78,
+            "zoom": 1
+          },
+          "to": {
+            "x": -29,
+            "y": 66,
+            "zoom": 1.02
+          },
+          "parallax": 0.65
+        },
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        },
+        "narration": {
+          "script": "An men theo bờ ruộng, ghé chợ để đổi gạo lấy dầu thắp đèn."
+        },
+        "subtitles": [
+          {
+            "from": 27,
+            "to": 96,
+            "text": "An ghé chợ để đổi gạo lấy dầu thắp đèn."
+          }
+        ]
+      },
+      {
+        "id": "village-idle",
+        "type": "character",
+        "durationInFrames": 97,
+        "eyebrow": "Lúc trở về",
+        "title": "Đợi bên đầu ngõ",
+        "setting": "dusk",
+        "character": {
+          "motion": "idle",
+          "fromX": 0.57,
+          "outfit": "#AB543D"
+        },
+        "camera": {
+          "from": {
+            "x": 0,
+            "y": 64,
+            "zoom": 1
+          },
+          "to": {
+            "x": -16,
+            "y": 46,
+            "zoom": 1.06
+          },
+          "parallax": 0.65
+        },
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        },
+        "narration": {
+          "script": "Về đến đầu ngõ, An dừng lại chờ người nhà."
+        },
+        "subtitles": [
+          {
+            "from": 25,
+            "to": 82,
+            "text": "An dừng lại chờ người nhà."
+          }
+        ]
+      },
+      {
+        "id": "village-lantern",
+        "type": "image-cinematic",
+        "durationInFrames": 92,
+        "eyebrow": "Khi trời tối",
+        "title": "Ngọn đèn lên lửa",
+        "assetId": "oil-lamp",
+        "alt": "Minh họa ngọn đèn dầu đặt trên mặt bàn gỗ",
+        "camera": {
+          "from": {
+            "x": 14,
+            "y": 70,
+            "zoom": 1
+          },
+          "to": {
+            "x": -12,
+            "y": 42,
+            "zoom": 1.08
+          },
+          "parallax": 0.65
+        },
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        },
+        "narration": {
+          "script": "Khi trời tối, cả nhà quây quần quanh ngọn đèn mới thắp."
+        }
+      },
+      {
+        "id": "village-close",
+        "type": "conclusion",
+        "durationInFrames": 87,
+        "eyebrow": "Một ngày chợ phiên",
+        "title": "Phiên chợ đã tan",
+        "takeaway": "Căn nhà vẫn sáng đèn.",
+        "layout": "center",
+        "colors": {
+          "background": "#332824",
+          "surface": "#44342B"
+        },
+        "transition": {
+          "kind": "dip",
+          "frames": 9
+        },
+        "narration": {
+          "script": "Ngoài ngõ đã yên, trong nhà vẫn còn ánh đèn."
+        }
+      }
+    ]
+  }
+}
