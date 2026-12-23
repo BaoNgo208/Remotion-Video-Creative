@@ -4,6 +4,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkJob, openJob, stills } from "./job-render.mjs";
+import { styleOf } from "./styles.mjs";
 
 const sources = (dir) =>
   readdirSync(dir, { withFileTypes: true, recursive: true })
@@ -21,17 +22,24 @@ export const checkVideo = async (job) => {
   const code = sources(dir)
     .map((f) => readFileSync(f, "utf8"))
     .join("\n");
-  if (!/MuseumShot/.test(code))
+  const settings = `${dir}/job.json`;
+  const style = styleOf(
+    existsSync(settings)
+      ? JSON.parse(readFileSync(settings, "utf8").replace(/^\uFEFF/, "")).style
+      : undefined,
+  );
+  if (!code.includes(style.shot))
     errors.push(
-      "No shot uses MuseumShot from src/style/museum, so the video leaves the required style",
+      `No shot uses ${style.shot} from ${style.folder}, so the video leaves the required style`,
     );
-  if (!/MuseumCaptions/.test(code)) errors.push("MuseumCaptions is not used");
+  if (!code.includes(style.captions))
+    errors.push(`${style.captions} is not used`);
   if (!/narration\.wav/.test(code)) errors.push("narration.wav is not played");
   if (/Math\.random|Date\.now|transition:|@keyframes/.test(code))
     errors.push(
       "Motion must come from the frame: remove Math.random, Date.now and CSS animation",
     );
-  if (!/bakePerformance|createPerformance/.test(code))
+  if (style.people && !/bakePerformance|createPerformance|stand\(/.test(code))
     warnings.push("No animated person in the whole video");
 
   writeFileSync(
