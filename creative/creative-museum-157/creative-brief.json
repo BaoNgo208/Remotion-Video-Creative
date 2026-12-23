@@ -1,0 +1,91 @@
+{
+  "video_title": "Vì sao Mona Lisa càng nổi tiếng hơn sau khi bị đánh cắp?",
+  "hook": "Vì sao người ta xếp hàng dài trong bảo tàng, chỉ để nhìn một bức tường trống?",
+  "narration": "Vì sao người ta xếp hàng dài trong bảo tàng, chỉ để nhìn một bức tường trống? Chuyện bắt đầu ở bảo tàng Louvre, Paris, tháng Tám năm một nghìn chín trăm mười một. Sáng thứ Hai, bảo tàng đóng cửa. Một người thợ tên Peruggia, từng làm việc ở đây, gỡ nàng Mona Lisa khỏi tường, rồi lặng lẽ mang ra ngoài. Hôm sau, một họa sĩ tới, ngước lên, và chỉ thấy mấy cái móc treo. Ông hỏi bảo vệ. Bảo vệ bình thản đáp: chắc người ta mang đi chụp ảnh thôi. Phải mất mấy tiếng, cả bảo tàng mới tá hỏa: tranh mất thật rồi. Lạ ở chỗ, trước đó Mona Lisa đã được giới yêu nghệ thuật ngưỡng mộ, nhưng với nhiều người bình thường, đó chưa phải cái tên ai cũng biết. Vụ trộm thay đổi điều ấy. Gương mặt nàng xuất hiện trên báo chí khắp nơi. Người chưa từng bước vào bảo tàng cũng biết nụ cười ấy. Khi Louvre mở cửa lại, đám đông kéo đến, đứng lặng trước khoảng tường trống. Thử nghĩ về quán nước đầu ngõ. Ngày nào bạn cũng đi ngang, chẳng mấy khi để ý. Bỗng một hôm quán đóng cửa, cả xóm đứng lại hỏi nhau: chủ quán đi đâu rồi? Sự vắng mặt khiến ta chú ý. Câu chuyện chưa có hồi kết khiến ta tò mò. Và càng nhiều người nhắc, ta càng tin thứ đó quan trọng. Hơn hai năm sau, Peruggia tìm cách bán bức tranh ở Florence, nước Ý, và bị bắt. Nàng Mona Lisa trở về Paris như một ngôi sao. Lần này, người ta không chỉ đến xem một bức tranh. Họ đến gặp nhân vật chính của một vụ án. Tất nhiên, vụ trộm không phải lý do duy nhất. Tài năng của Leonardo da Vinci vẫn là nền móng. Nhưng tài năng khiến bức tranh đáng xem, còn câu chuyện khiến cả thế giới muốn xem. Đôi khi, một khoảng trống lại làm ta nhìn rõ hơn cả một bức tranh. Còn bạn, có điều gì chỉ đến khi mất đi, bạn mới thật sự nhìn thấy?",
+  "core_message": "Tài năng khiến Mona Lisa đáng xem, còn vụ trộm tạo ra khoảng trống, sự tò mò và câu chuyện khiến cả thế giới muốn xem.",
+  "creative_concept": "Khoảng tường trống là nhân vật trung tâm. Cùng một góc phòng tranh trở lại nhiều lần: lúc có tranh, lúc chỉ còn móc treo, lúc đám đông vây quanh và lúc nàng Mona Lisa trở về. Quán nước đầu ngõ đóng cửa là phiên bản đời thường của khoảng trống ấy.",
+  "visual_direction": "Hoạt hình vẽ mực ấm áp, nhân vật tỉ lệ thật, bối cảnh kiến trúc nhìn chính diện, nắng xiên và ánh đèn vàng. Ba địa điểm: phòng tranh Louvre, sạp báo trên phố Paris và quán nước đầu ngõ Việt Nam. Bốn nhân vật chính: Peruggia mặc áo khoác thợ màu trắng; họa sĩ mặc áo choàng nâu, đội mũ nồi; bảo vệ mặc đồng phục xanh đậm, đội mũ lưỡi trai; quý bà mặc váy dài đỏ rượu, đội mũ rộng vành. Ở quán nước, bốn dáng người ấy mặc đồ đời thường cùng tông màu để dễ nhận ra. Khoảng tường trống luôn có vệt sáng hình chữ nhật và bốn móc treo.",
+  "emotional_arc": "Tò mò trước bức tường trống, hồi hộp khi tranh biến mất, buồn cười vì sự bình thản của bảo vệ, ngạc nhiên trước đám đông, vỡ lẽ qua quán nước quen, rồi lắng lại để tự hỏi mình.",
+  "sound_direction": "Giọng kể gần gũi, hơi tinh nghịch, nghỉ ngắn sau câu hook. Nhạc dây gảy và piano nhẹ, bí ẩn ở đoạn mất tranh, ấm hơn ở quán nước. Hiệu ứng tiết chế: bước chân trên sàn gỗ, tiếng móc kim loại, tiếng giấy báo, tiếng xì xào. Giảm nhạc gần như im lặng trước câu hỏi cuối.",
+  "ending": "Phòng tranh vắng dần, quý bà đứng một mình trước Mona Lisa. Nắng xiên vẽ một khung sáng trống trên khoảng tường bên cạnh. Bà quay sang nhìn khoảng trống ấy, hình giữ yên khi câu hỏi cuối vang lên.",
+  "beats": [
+    {
+      "spoken_cue": "Vì sao người ta xếp hàng dài",
+      "place": "Phòng tranh Louvre, bức tường trống chính giữa với bốn móc treo",
+      "people": "Họa sĩ, bảo vệ, quý bà và một người khách mặc vest xám",
+      "action": "Quý bà đứng giữa ngước lên; họa sĩ bên trái chỉ vào móc treo; người khách bên phải cúi xuống nhìn tờ báo; bảo vệ chắp tay đứng sát mép tường."
+    },
+    {
+      "spoken_cue": "Chuyện bắt đầu ở bảo tàng Louvre",
+      "place": "Phòng tranh Louvre vắng lặng, nắng sớm xiên qua cửa",
+      "people": "Peruggia mặc áo khoác thợ màu trắng",
+      "action": "Peruggia đi tới trước Mona Lisa, dừng, quay sang nhìn hai phía rồi đưa tay về khung tranh. Ở nhịp sau, tường chỉ còn móc treo và Peruggia đi ra khỏi khung hình."
+    },
+    {
+      "spoken_cue": "Hôm sau, một họa sĩ tới",
+      "place": "Phòng tranh Louvre, khoảng tường trống",
+      "people": "Họa sĩ và bảo vệ",
+      "action": "Họa sĩ đi tới, ngước lên rồi khựng lại, chỉ vào móc treo và quay sang bảo vệ. Bảo vệ thản nhiên đưa tay ra hiệu không có gì đáng lo."
+    },
+    {
+      "spoken_cue": "Phải mất mấy tiếng",
+      "place": "Phòng tranh Louvre, ánh đèn vàng",
+      "people": "Bảo vệ, họa sĩ, quý bà và một nhân viên bảo tàng mặc vest đen",
+      "action": "Bảo vệ ngước nhìn móc treo, sững người; họa sĩ chống hông; nhân viên vest đen chỉ về phía cửa; quý bà quay sang nhìn từng người."
+    },
+    {
+      "spoken_cue": "Lạ ở chỗ, trước đó",
+      "place": "Phòng tranh Louvre trong hồi tưởng, Mona Lisa còn trên tường",
+      "people": "Họa sĩ và quý bà",
+      "action": "Họa sĩ đứng ngắm tranh, chắp tay thán phục. Quý bà đi ngang, chỉ liếc nhìn rồi tiếp tục bước."
+    },
+    {
+      "spoken_cue": "Vụ trộm thay đổi điều ấy",
+      "place": "Sạp báo trên phố Paris, nắng chiều xiên",
+      "people": "Quý bà, người bán báo đeo tạp dề, người khách vest xám và một người thợ đội mũ vải",
+      "action": "Người bán báo đưa tay chìa tờ báo in chân dung Mona Lisa; quý bà cúi xuống nhìn; người khách chỉ vào gương mặt trên báo; người thợ dừng lại, quay sang nghe."
+    },
+    {
+      "spoken_cue": "Khi Louvre mở cửa lại",
+      "place": "Phòng tranh Louvre, khoảng tường trống có vệt sáng",
+      "people": "Họa sĩ, quý bà, người khách vest xám và bảo vệ",
+      "action": "Ba người lần lượt đi tới rồi dừng: họa sĩ cúi đầu, quý bà ngước lên, người khách chống hông. Bảo vệ đứng bên, nhìn đám đông đầy bối rối."
+    },
+    {
+      "spoken_cue": "Thử nghĩ về quán nước đầu ngõ",
+      "place": "Quán nước đầu ngõ, bàn nhỏ và ấm trà, sau đó cửa cuốn đóng kín",
+      "people": "Cô hàng xóm áo đỏ rượu, bác áo nâu, anh áo sơ mi xanh và chị mặc áo xám",
+      "action": "Cô hàng xóm đi ngang quán đang mở mà không nhìn. Khi cửa đóng, cô dừng lại chỉ vào cửa; bác áo nâu chống hông; anh áo xanh quay sang hỏi; chị áo xám ngước nhìn biển hiệu."
+    },
+    {
+      "spoken_cue": "Sự vắng mặt khiến ta chú ý",
+      "place": "Trước cửa cuốn đóng kín của quán nước, đèn ngõ vừa bật",
+      "people": "Cô hàng xóm, bác áo nâu và anh áo xanh",
+      "action": "Cô hàng xóm nhìn chiếc ghế trống; bác áo nâu cúi xuống nhìn ấm trà để lại; anh áo xanh chỉ vào cửa. Cả ba cùng quay về một hướng, sự chú ý lan từ người này sang người kia."
+    },
+    {
+      "spoken_cue": "Hơn hai năm sau, Peruggia",
+      "place": "Sạp báo trên phố Paris, ánh đèn buổi tối",
+      "people": "Người bán báo và quý bà",
+      "action": "Người bán báo chỉ vào trang báo có hình Peruggia bên bức tranh. Quý bà cúi xuống nhìn, rồi ngước lên nhẹ nhõm."
+    },
+    {
+      "spoken_cue": "Nàng Mona Lisa trở về Paris",
+      "place": "Phòng tranh Louvre, Mona Lisa trở lại đúng vị trí cũ",
+      "people": "Bảo vệ, họa sĩ, quý bà và người khách vest xám",
+      "action": "Bảo vệ đứng thẳng, đưa tay mời; họa sĩ chắp tay xúc động; quý bà đưa tay chào bức tranh như gặp người quen; người khách chỉ vào tranh và quay sang kể chuyện."
+    },
+    {
+      "spoken_cue": "Tất nhiên, vụ trộm không phải",
+      "place": "Phòng tranh Louvre, nắng xiên chiếu lên bức tranh",
+      "people": "Họa sĩ và quý bà",
+      "action": "Họa sĩ chỉ vào nét vẽ trên gương mặt Mona Lisa. Quý bà cúi nhìn tờ báo cũ trên tay, rồi ngước lên bức tranh, nối tài năng với câu chuyện."
+    },
+    {
+      "spoken_cue": "Đôi khi, một khoảng trống",
+      "place": "Phòng tranh Louvre lúc cuối ngày, khung nắng trống cạnh bức tranh",
+      "people": "Quý bà",
+      "action": "Quý bà đứng yên trước tranh, rồi chậm rãi quay sang nhìn khung nắng trống trên tường và dừng lại suy nghĩ."
+    }
+  ]
+}

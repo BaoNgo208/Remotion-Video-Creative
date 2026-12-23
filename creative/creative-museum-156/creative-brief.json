@@ -1,0 +1,67 @@
+{
+  "video_title": "Vì sao bánh mì cất tủ lạnh lại nhanh cứng hơn?",
+  "hook": "Tối qua, Hạnh mua hai ổ bánh mì giống hệt nhau. Một ổ để trên bàn, một ổ cất tủ lạnh. Sáng nay, ổ nào cứng hơn?",
+  "narration": "Tối qua, Hạnh mua hai ổ bánh mì giống hệt nhau. Một ổ để trên bàn, một ổ cất tủ lạnh. Sáng nay, ổ nào cứng hơn?\n\nHạnh tin chắc là ổ để ngoài. Tủ lạnh giữ rau tươi, giữ thịt tươi, thì chắc cũng giữ được bánh mì. Nhưng khi bóp thử, ruột ổ trong tủ lạnh lại cứng hơn hẳn.\n\nThấy lạ, Hạnh mang cả hai ổ ra tiệm bánh đầu ngõ, hỏi bác Tư. Bác nhìn qua rồi cười: \"Bánh không hỏng đâu. Tinh bột của nó đang xếp hàng lại đấy.\"\n\nBác chỉ vào khay bánh mới ra lò. Trong bột mì có rất nhiều tinh bột. Khi nướng, tinh bột gặp nước và hơi nóng thì nở ra, rối tung, mềm mại, giống như một chồng khăn vừa được giũ tung.\n\nBánh nguội đi, những chiếc khăn ấy dần tự gấp lại, xếp chồng ngay ngắn, và đẩy bớt nước ra. Ruột bánh vì thế mà cứng. Nên bánh cứng không chỉ vì khô, mà còn vì tinh bột đã đổi cách sắp xếp.\n\nVậy tủ lạnh làm gì? Cái lạnh vài độ ở ngăn mát lại đúng là điều kiện khiến tinh bột xếp hàng nhanh hơn so với để ngoài. Ta tưởng đang giữ bánh, hóa ra đang giục nó già đi.\n\nHạnh hỏi: \"Thế muốn để lâu thì sao ạ?\" Bác Tư chỉ sang tủ đông. Ở đó lạnh đến mức nước đóng băng, tinh bột gần như đứng yên. Ăn trong ngày thì cứ bọc lại để ngoài. Để lâu hơn thì cắt lát, bọc kín, cấp đông.\n\nCòn ổ bánh lỡ cứng rồi? Bác vẩy chút nước, đưa vào lò nóng vài phút. Hơi nóng làm tinh bột rối tung trở lại, và ruột bánh lại mềm. Nhưng nhớ ăn ngay, vì nguội là nó lại cứng.\n\nHóa ra, lạnh hơn chưa chắc đã tươi hơn. Trong tủ lạnh nhà bạn, còn món nào đang được cất nhầm chỗ không?",
+  "core_message": "Bánh mì cứng không chỉ vì mất nước mà còn vì tinh bột sắp xếp lại khi nguội. Nhiệt độ ngăn mát làm quá trình này nhanh hơn, còn cấp đông gần như chặn nó lại và hâm nóng giúp bánh mềm trở lại trong chốc lát.",
+  "creative_concept": "Một vụ \"điều tra\" nhỏ với hai ổ bánh giống hệt nhau. Hạnh mang chúng từ bếp nhà ra tiệm bánh đầu ngõ, nơi bác Tư giải thích tinh bột bằng chồng khăn vải trên quầy: giũ tung là bánh mềm, gấp ngay ngắn là bánh cứng.",
+  "visual_direction": "Hai địa điểm nhìn chính diện: căn bếp nhỏ có bàn gỗ, tủ lạnh, nắng sớm xiên qua cửa sổ; và tiệm bánh đầu ngõ có quầy gỗ, lò nướng, kệ bánh, tủ đông, ánh đèn vàng. Ba nhân vật: Hạnh, người lớn trẻ tuổi mặc áo len vàng mù tạt, quần xanh đậm; bác Tư, thợ bánh lớn tuổi mặc áo sơ mi nâu, tạp dề trắng, mũ vải; một khách quen mặc áo khoác xanh lá, đeo túi vải. Hai ổ bánh luôn đi cùng nhau để dễ so sánh: ổ để ngoài đặt trên giấy nâu, ổ tủ lạnh đặt trên đĩa xanh. Chồng khăn trên quầy là hình ảnh ẩn dụ xuyên suốt.",
+  "emotional_arc": "Tò mò và tự tin đoán, ngạc nhiên vì đoán sai, thích thú khi hiểu ra cơ chế, yên tâm vì có cách xử lý, rồi mỉm cười nhìn lại thói quen của mình.",
+  "sound_direction": "Giọng kể ấm, gần gũi, hơi hóm hỉnh, nghỉ một nhịp sau câu hỏi mở đầu. Nhạc nền guitar mộc và gõ nhẹ, âm lượng thấp. Điểm tiếng cửa tủ lạnh, tiếng vỏ bánh giòn, tiếng giũ khăn, tiếng lò nướng; nhạc lắng xuống ở câu hỏi cuối.",
+  "ending": "Trở lại bếp nhà, Hạnh đứng trước tủ lạnh, nhìn ổ bánh trên bàn rồi quay sang ngước nhìn các ngăn tủ, như đang tự hỏi còn món nào cất nhầm chỗ. Hình dừng ở cánh tủ mở và ánh nắng xiên.",
+  "beats": [
+    {
+      "spoken_cue": "Tối qua, Hạnh mua hai ổ",
+      "place": "Bếp nhà Hạnh, nắng sớm xiên qua cửa sổ",
+      "people": "Hạnh, áo len vàng mù tạt",
+      "action": "Hạnh đứng giữa bàn gỗ và tủ lạnh, nhìn ổ bánh trên giấy nâu rồi quay sang ổ bánh trên đĩa xanh trong ngăn mát."
+    },
+    {
+      "spoken_cue": "Hạnh tin chắc là ổ để ngoài.",
+      "place": "Bếp nhà Hạnh, bên bàn gỗ",
+      "people": "Hạnh",
+      "action": "Hạnh chống hông tự tin, chỉ vào ổ để ngoài, rồi đưa tay chạm ổ trong tủ lạnh và khựng lại, cúi xuống nhìn kỹ."
+    },
+    {
+      "spoken_cue": "Thấy lạ, Hạnh mang cả hai",
+      "place": "Tiệm bánh đầu ngõ, quầy gỗ dưới ánh đèn vàng",
+      "people": "Hạnh; bác Tư, tạp dề trắng và mũ vải; khách quen áo khoác xanh lá",
+      "action": "Hạnh đi tới quầy có hai ổ bánh đặt cạnh nhau và chào bác Tư. Bác cúi xuống nhìn rồi cười, khách quen quay sang tò mò."
+    },
+    {
+      "spoken_cue": "Bác chỉ vào khay bánh mới",
+      "place": "Tiệm bánh, cạnh lò nướng",
+      "people": "Bác Tư và Hạnh",
+      "action": "Bác Tư chỉ khay bánh bốc hơi, rồi đưa tay về đống khăn vải bung rối, mềm phồng trên quầy. Hạnh nhìn theo."
+    },
+    {
+      "spoken_cue": "Bánh nguội đi, những chiếc khăn",
+      "place": "Tiệm bánh, quầy gỗ",
+      "people": "Bác Tư và Hạnh",
+      "action": "Những chiếc khăn trên quầy dần gấp lại thành chồng vuông vắn, vài giọt nước đọng bên cạnh. Bác Tư chỉ từ chồng khăn sang ổ bánh cứng."
+    },
+    {
+      "spoken_cue": "Vậy tủ lạnh làm gì?",
+      "place": "Bếp nhà Hạnh, trước tủ lạnh mở cửa",
+      "people": "Hạnh",
+      "action": "Hạnh đứng nhìn vào ngăn mát, nơi chồng khăn cạnh ổ bánh gấp lại rất nhanh, còn chồng khăn trên bàn gấp chậm hơn. Hạnh ngạc nhiên quay sang so sánh."
+    },
+    {
+      "spoken_cue": "Hạnh hỏi: \"Thế muốn để lâu",
+      "place": "Tiệm bánh, cạnh tủ đông",
+      "people": "Hạnh và bác Tư",
+      "action": "Hạnh đưa tay hỏi, bác Tư quay sang chỉ tủ đông có những lát bánh bọc kín phủ sương, rồi chỉ ổ bánh bọc giấy trên quầy."
+    },
+    {
+      "spoken_cue": "Còn ổ bánh lỡ cứng rồi?",
+      "place": "Tiệm bánh, trước lò nướng rực ấm",
+      "people": "Bác Tư, Hạnh và khách quen áo xanh lá",
+      "action": "Bác Tư đưa tay vẩy nước lên ổ bánh rồi đưa về phía lò. Bánh bốc hơi nóng trên quầy, Hạnh cúi xuống nhìn, khách quen gật gù đứng cạnh."
+    },
+    {
+      "spoken_cue": "Hóa ra, lạnh hơn chưa chắc",
+      "place": "Bếp nhà Hạnh, nắng xiên trên bàn gỗ",
+      "people": "Hạnh",
+      "action": "Hạnh đi tới tủ lạnh, dừng lại nhìn ổ bánh trên bàn, rồi ngước lên các ngăn tủ và chỉ dò từng món."
+    }
+  ]
+}
