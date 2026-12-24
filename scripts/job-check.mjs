@@ -4,7 +4,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkJob, openJob, stills } from "./job-render.mjs";
-import { styleOf } from "./styles.mjs";
+import { STYLES, styleOf } from "./styles.mjs";
 
 const sources = (dir) =>
   readdirSync(dir, { withFileTypes: true, recursive: true })
@@ -23,23 +23,32 @@ export const checkVideo = async (job) => {
     .map((f) => readFileSync(f, "utf8"))
     .join("\n");
   const settings = `${dir}/job.json`;
-  const style = styleOf(
-    existsSync(settings)
-      ? JSON.parse(readFileSync(settings, "utf8").replace(/^\uFEFF/, "")).style
-      : undefined,
-  );
+  const { style: name, pillar } = existsSync(settings)
+    ? JSON.parse(readFileSync(settings, "utf8").replace(/^\uFEFF/, ""))
+    : {};
+  const style = styleOf(name, pillar);
+  for (const other of Object.keys(STYLES[name]?.pillars ?? {}))
+    if (other !== pillar && new RegExp(`\\b${other}\\b`).test(code))
+      errors.push(
+        `This video belongs to pillar ${pillar}; do not use ${other}`,
+      );
   if (!code.includes(style.shot))
     errors.push(
       `No shot uses ${style.shot} from ${style.folder}, so the video leaves the required style`,
     );
   if (!code.includes(style.captions))
     errors.push(`${style.captions} is not used`);
+  if (style.art && !/from "\.\/art"/.test(code))
+    errors.push("No picture from ./art is used");
   if (!/narration\.wav/.test(code)) errors.push("narration.wav is not played");
   if (/Math\.random|Date\.now|transition:|@keyframes/.test(code))
     errors.push(
       "Motion must come from the frame: remove Math.random, Date.now and CSS animation",
     );
-  if (style.people && !/bakePerformance|createPerformance|stand\(/.test(code))
+  if (
+    style.people &&
+    !/bakePerformance|createPerformance|stand\(|\bact\(/.test(code)
+  )
     warnings.push("No animated person in the whole video");
 
   writeFileSync(
@@ -60,7 +69,24 @@ export const checkVideo = async (job) => {
   if (types.status !== 0)
     errors.push(`TypeScript:\n${types.stdout.slice(0, 3500)}`);
 
-  if (existsSync(`${dir}/performance.ts`)) {
+  if (style.captions === "WashCaptions") {
+    if (!existsSync(`${dir}/cast.ts`))
+      errors.push(
+        `Export every Actor from ${dir}/cast.ts so movement can be checked`,
+      );
+    else {
+      const motion = node(["scripts/check-wash.mjs", `${dir}/cast.ts`]);
+      if (motion.status !== 0)
+        errors.push(
+          `Movement:\n${
+            motion.stdout
+              .split(/\r?\n/)
+              .filter((l) => /^\S|FAIL/.test(l))
+              .join("\n") || motion.stderr.slice(-1200)
+          }`,
+        );
+    }
+  } else if (existsSync(`${dir}/performance.ts`)) {
     const motion = node(["scripts/check-motion.mjs", `${dir}/performance.ts`]);
     let who = "";
     const bad = [];

@@ -1,6 +1,6 @@
 # Angway styles
 
-Angway can have several styles. Each one is third person and covers the same three content pillars; styles differ in how people and places look. The first style is **paper-cut**.
+Angway can have several styles. Each one is third person and covers the same three content pillars; styles differ in how people and places look. There are two: **paper-cut** and **pen-and-wash**.
 
 ## Folders
 
@@ -8,8 +8,10 @@ Angway can have several styles. Each one is third person and covers the same thr
 src/style/angway/
   core/          shared by every style: pillars, the Shot (backdrop, characters, foreground)
   paper-cut/     one style: PaperShot, paper kit, caption, variants/<pillar>
+  pen-wash/      one style: WashShot, wash kit, own people (rig, hands, body), captions, variants
 src/creative/angway/
   paper-cut/     example videos, one folder per pillar
+  pen-wash/      example videos, one folder per pillar
 src/crowd/       crowd generator, not tied to a style
 ```
 
@@ -36,7 +38,7 @@ Clothes, faces, hair and headwear can differ per style through `Look`, `worn` an
 - Vertical 720 x 1280, 30 FPS.
 - People use the museum drawing and `dress()`. Only the setting and props are cut paper.
 - Setting in `Paper` layers with `cut()` outlines, placed on depth planes with `p.plane(z)`.
-- One caption line at a time on a paper tag (`lines` of `PaperShot`). Keep people's faces and hands above it.
+- Captions sit on a paper tag: `lines` of `PaperShot` for a single shot, or `PaperCaptions` once above all shots for a narrated video. Keep people's faces and hands above it.
 - Motion comes from the character engine (`docs/CHARACTER_ANIMATION.md`).
 - Use `lens()` from `src/style/museum` with `variant.eye`. Objects in `held` and `worn` must be created once (`useMemo`). For several shots, put each in its own `<Sequence>`.
 
@@ -46,7 +48,31 @@ Clothes, faces, hair and headwear can differ per style through `Look`, `worn` an
 | Signature | `Recall`: a ring calls the key object back | `ChoiceCard`: two options side by side | `EmptySpot`: a gap that someone fills |
 | Example | `AngwayFishMarket` | `AngwayOrientation` | `AngwayCrowd` |
 
+## Pen-and-wash style
+
+Clean brown ink on cream paper. Watercolour spreads from one small action and leaves the edges as plain line drawing.
+
+- Vertical 720 x 1280, 30 FPS, drawn in page pixels with `WashShot`.
+- Draws its own people instead of using the character engine: pale even skin, thin lines, large low eyes, small nose and mouth, slim bodies, slender hands. Lines never wobble; only the washes have rough edges.
+- People stand behind a table, waist up. `act()` solves the whole body from the hands: fixed bone lengths, elbows and wrists within human limits, shoulders, back and head answering a moment later. Arm, wrist and palm are one outline, and sleeves grow out of the chest without a seam. Shoulders are one even slope, the same on both sides, and a thing in the hand stays in sight through the whole movement.
+- Captions are written on the bare paper: `lines` of `WashShot`, or `WashCaptions` for a narrated video.
+- Bright and hopeful in all pillars. No pity, no promises of success.
+
+| | `doiSong` | `dinhHuong` | `thienNguyen` |
+|---|---|---|---|
+| Colour spreads from | What joins the people | The step being tried | The newcomer's hands |
+| Stays ink | Edges of the room | The other option | The newcomer, until they help |
+| Example | `AngwayVideoCall` | `AngwayWeekendStall` | `AngwaySharedKitchen` |
+
+`docs/PEN_WASH_KIT.md` has every part and the rules for acting. Check movement with `node scripts/check-wash.mjs <cast.ts>`.
+
 ## Not built yet
 
 - The `AngwayFishMarket` example does not use `Recall` yet.
-- No logo, sound or voice.
+- No logo yet.
+
+## In the video workflow
+
+Paper-cut is the style `paper-cut` in `scripts/styles.mjs`, with a `pillar` of `doiSong`, `dinhHuong` or `thienNguyen`. `workflows/Remotion_V7_PC_D_Drive.json` offers it. Claude receives `docs/PAPER_CUT_KIT.md` and the example of that pillar, so keep both in step with the code.
+
+Pen-and-wash is registered as `pen-wash` with the same three pillars, its own kit and references, and a movement check in `scripts/job-check.mjs`. The n8n workflows do not offer it yet: `Normalize Input` and `Prepare Claude Job` still need its name and prompts.

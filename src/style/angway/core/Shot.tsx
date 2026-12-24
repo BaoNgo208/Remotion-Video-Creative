@@ -14,8 +14,8 @@ export type Layer = (p: Projector, frame: number) => React.ReactNode;
 /** What a shot needs whatever its style looks like. */
 export type ShotProps = {
   camera: StageCamera | ((frame: number) => StageCamera);
-  /** Fixed while the shot is mounted. */
-  cast: readonly Actor[];
+  /** Fixed while the shot is mounted. Leave out for a shot of objects. */
+  cast?: readonly Actor[];
   /** SVG behind the characters. */
   backdrop: Layer;
   /** SVG in front of the characters, under the captions. */
@@ -32,7 +32,7 @@ export const Shot: React.FC<
     /** CSS for the character layer, e.g. a drop shadow. */
     stageStyle?: React.CSSProperties;
   }
-> = ({ camera, cast, backdrop, foreground, base, stageStyle }) => {
+> = ({ camera, cast = [], backdrop, foreground, base, stageStyle }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
   const baked = useMemo(
@@ -53,20 +53,22 @@ export const Shot: React.FC<
       <svg {...box} style={{ position: "absolute" }}>
         {backdrop(p, frame)}
       </svg>
-      <AbsoluteFill style={stageStyle}>
-        <CharacterStage
-          camera={view}
-          characters={cast.map((actor, i) => ({
-            look: actor.look,
-            held: actor.held,
-            worn: actor.worn,
-            proportions: actor.performance.proportions,
-            pose: baked[i][Math.max(0, Math.min(frame, baked[i].length - 1))],
-          }))}
-          reflectionOpacity={0}
-          shadowOpacity={0.3}
-        />
-      </AbsoluteFill>
+      {cast.length > 0 && (
+        <AbsoluteFill style={stageStyle}>
+          <CharacterStage
+            camera={view}
+            characters={cast.map((actor, i) => ({
+              look: actor.look,
+              held: actor.held,
+              worn: actor.worn,
+              proportions: actor.performance.proportions,
+              pose: baked[i][Math.max(0, Math.min(frame, baked[i].length - 1))],
+            }))}
+            reflectionOpacity={0}
+            shadowOpacity={0.3}
+          />
+        </AbsoluteFill>
+      )}
       <svg {...box} style={{ position: "absolute" }}>
         {foreground?.(p, frame)}
       </svg>
