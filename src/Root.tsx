@@ -1,3 +1,7 @@
+import {
+  DURATION as UKIYO_FRAMES,
+  ScreenExample,
+} from "./style/ukiyo/ScreenExample";
 import { Composition, Folder } from "remotion";
 import {
   StoryboardVideo,
@@ -53,6 +57,14 @@ export const RemotionRoot: React.FC = () => {
         id="MuseumVisit"
         component={MuseumVisit}
         durationInFrames={450}
+        fps={30}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="UkiyoScreen"
+        component={ScreenExample}
+        durationInFrames={UKIYO_FRAMES}
         fps={30}
         width={720}
         height={1280}

@@ -15,6 +15,7 @@ Choose the style with `style` in the Normalize Input node of `workflows/Remotion
 | --------------------------- | --------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | Museum (`museum`)           | In use                            | Everyday stories, art and psychology                          | `docs/MUSEUM_STYLE.md`                                                                |
 | Science cutaway (`cutaway`) | Kit ready, first full job pending | Food, the body, machines and other "why does it" topics       | `docs/CUTAWAY_STYLE.md`                                                               |
+| Ukiyo (`ukiyo`)             | Kit started, not in the workflow  | Legends, ghost stories and fables                             | `docs/UKIYO_STYLE.md`                                                                 |
 | Shadow puppets              | Planned next                      | Legends, history, battles and crowds, where museum is limited | Dark silhouettes on lit paper, several layers of depth                                |
 | Maps and old records        | Planned                           | Geography, journeys, cases and historical events              | Paper maps with routes that draw themselves, stamps, pins and illustrated photographs |
 
