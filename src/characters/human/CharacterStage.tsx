@@ -15,6 +15,7 @@ import {
 import { AbsoluteFill, useVideoConfig } from "remotion";
 import { projector, type StageCamera } from "./camera";
 import { createFigure, type Figure } from "./figure";
+import { gripMatrix, wornMatrix, type HeldProp, type WornProp } from "./grip";
 import type { Look } from "./look";
 import { INK_LAYER } from "./materials";
 import type { Pose, Proportions } from "./types";
@@ -23,6 +24,10 @@ export type StageCharacter = {
   look: Look;
   proportions: Proportions;
   pose: Pose;
+  /** Props in this character's hands. The list is fixed like the cast. */
+  held?: readonly HeldProp[];
+  /** Hats and other things fixed to the head or chest. */
+  worn?: readonly WornProp[];
 };
 
 type Stage = {
@@ -39,6 +44,7 @@ const LIGHT = new Vector3(0.1, 1.1, 1.25).normalize();
 const createStage = (
   looks: readonly Look[],
   sizes: readonly Proportions[],
+  props: readonly (HeldProp | WornProp)[],
 ): Stage => {
   const renderer = new WebGLRenderer({
     alpha: true,
@@ -54,6 +60,10 @@ const createStage = (
   scene.add(cast);
   const figures = looks.map((look, i) => createFigure(look, sizes[i]));
   figures.forEach((f) => cast.add(f.root));
+  props.forEach(({ object }) => {
+    object.matrixAutoUpdate = false;
+    cast.add(object);
+  });
 
   scene.add(new AmbientLight("#9d8fb8", 1.15));
   scene.add(new HemisphereLight("#ffe7c4", "#7a5a5c", 0.75));
@@ -124,6 +134,7 @@ export const CharacterStage: React.FC<{
       stageRef.current = createStage(
         characters.map((c) => c.look),
         characters.map((c) => c.proportions),
+        characters.flatMap((c) => [...(c.held ?? []), ...(c.worn ?? [])]),
       );
     }
     const {
@@ -153,7 +164,19 @@ export const CharacterStage: React.FC<{
     );
     lens.projectionMatrixInverse.copy(lens.projectionMatrix).invert();
 
-    characters.forEach((c, i) => figures[i].update(c.pose));
+    characters.forEach((c, i) => {
+      figures[i].update(c.pose);
+      c.held?.forEach(({ side, grip, object }) => {
+        object.matrix.copy(
+          gripMatrix(c.pose.arms[side], side, grip, c.look.handScale),
+        );
+        object.matrixWorldNeedsUpdate = true;
+      });
+      c.worn?.forEach(({ anchor, object }) => {
+        object.matrix.copy(wornMatrix(c.pose, anchor));
+        object.matrixWorldNeedsUpdate = true;
+      });
+    });
     const key = scene.userData.key as DirectionalLight;
     key.target.position.set(camera.x, 0.9, 0);
     key.position.copy(key.target.position).addScaledVector(LIGHT, 4.5);

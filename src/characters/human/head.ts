@@ -30,6 +30,25 @@ type Ctx = CanvasRenderingContext2D;
 
 const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
   const h = look.head;
+  const {
+    eyeSize = 1,
+    eyeOpen = 1,
+    eyeGap = 0,
+    eyeTilt = 0,
+    eyeCrease = false,
+    browArch = 1,
+    browHeight = 0,
+    browThickness = 1,
+    browTilt = 0,
+    noseWidth = 1,
+    mouthWidth = 1,
+    lipFullness = 1,
+    mouthHeight = 0,
+    blush = 1,
+    freckles = false,
+    mole,
+    moustache,
+  } = h.face ?? {};
   const px = (x: number) => TEXTURE / 2 + x * K;
   const py = (y: number) => TEXTURE / 2 - y * K;
   const line = (
@@ -65,7 +84,8 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
     ctx.fillRect(px(x) - r * K, py(y) - r * K, 2 * r * K, 2 * r * K);
     ctx.globalAlpha = 1;
   };
-  for (const s of [1, -1]) glow(s * 0.044, -0.036, 0.027, "#d8604a", 0.34);
+  for (const s of [1, -1])
+    glow(s * 0.044, -0.036, 0.027, "#d8604a", 0.34 * blush);
   glow(0, -0.04, 0.017, "#c9604a", 0.3);
 
   if (h.beard) {
@@ -112,20 +132,44 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
     );
   }
 
+  if (freckles) {
+    ctx.fillStyle = look.skinShade;
+    for (let i = 0; i < 9; i++) {
+      for (const s of [1, -1]) {
+        ctx.beginPath();
+        ctx.arc(
+          px(s * (0.02 + ((i * 7) % 9) * 0.0035)),
+          py(-0.026 - ((i * 4) % 9) * 0.0019),
+          0.0013 * K,
+          0,
+          7,
+        );
+        ctx.fill();
+      }
+    }
+  }
+  if (mole) {
+    ctx.fillStyle = "#5a2f28";
+    ctx.beginPath();
+    ctx.arc(px(mole[0]), py(mole[1]), 0.0024 * K, 0, 7);
+    ctx.fill();
+  }
+
   // Nose: underside shadow only, the bridge is modelled in the mesh
   ctx.fillStyle = look.skinShade;
   ctx.beginPath();
-  ctx.moveTo(px(-0.014), py(-0.036));
-  ctx.quadraticCurveTo(px(0), py(-0.0465), px(0.014), py(-0.036));
-  ctx.quadraticCurveTo(px(0.008), py(-0.05), px(0), py(-0.0495));
-  ctx.quadraticCurveTo(px(-0.008), py(-0.05), px(-0.014), py(-0.036));
+  const nw = noseWidth;
+  ctx.moveTo(px(-0.014 * nw), py(-0.036));
+  ctx.quadraticCurveTo(px(0), py(-0.0465), px(0.014 * nw), py(-0.036));
+  ctx.quadraticCurveTo(px(0.008 * nw), py(-0.05), px(0), py(-0.0495));
+  ctx.quadraticCurveTo(px(-0.008 * nw), py(-0.05), px(-0.014 * nw), py(-0.036));
   ctx.fill();
   for (const s of [1, -1]) {
     line(
       [
-        [s * 0.0135, -0.032],
-        [s * 0.0165, -0.038],
-        [s * 0.012, -0.0425],
+        [s * 0.0135 * nw, -0.032],
+        [s * 0.0165 * nw, -0.038],
+        [s * 0.012 * nw, -0.0425],
       ],
       look.skinShade,
       0.0018,
@@ -133,7 +177,7 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
     ctx.fillStyle = "#7d4236";
     ctx.beginPath();
     ctx.ellipse(
-      px(s * 0.0062),
+      px(s * 0.0062 * nw),
       py(-0.0445),
       0.003 * K,
       0.0014 * K,
@@ -147,8 +191,8 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
   // Mouth
   const smile = pose.smile;
   const open = pose.mouth;
-  const my = -0.0705;
-  const mw = 0.0185 + 0.005 * smile;
+  const my = -0.0705 + mouthHeight;
+  const mw = (0.0185 + 0.005 * smile) * mouthWidth;
   const corner = my + 0.0085 * smile;
   const drop = 0.0105 * open;
   ctx.fillStyle = "#6e2a2c";
@@ -179,8 +223,10 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
   if (!h.beard) {
     ctx.beginPath();
     ctx.moveTo(px(-mw), py(corner));
-    ctx.quadraticCurveTo(px(-0.008), py(my + 0.0085), px(0), py(my + 0.0048));
-    ctx.quadraticCurveTo(px(0.008), py(my + 0.0085), px(mw), py(corner));
+    const bow = my + 0.0085 * lipFullness;
+    const dip = my + 0.0048 * lipFullness;
+    ctx.quadraticCurveTo(px(-0.008), py(bow), px(0), py(dip));
+    ctx.quadraticCurveTo(px(0.008), py(bow), px(mw), py(corner));
     ctx.quadraticCurveTo(px(0), py(my - 0.0005), px(-mw), py(corner));
     ctx.fill();
   }
@@ -194,7 +240,7 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
   );
   ctx.quadraticCurveTo(
     px(0),
-    py(my - 0.012 - drop * 2.1),
+    py(my - 0.012 * lipFullness - drop * 2.1),
     px(-mw * 0.9),
     py(corner - 0.0012),
   );
@@ -209,33 +255,45 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
     0.0014,
   );
 
+  if (moustache) {
+    for (const s of [1, -1]) {
+      line(
+        [
+          [s * 0.001, my + 0.0125],
+          [s * 0.013, my + 0.0128],
+          [s * 0.025, my + 0.006],
+        ],
+        moustache,
+        0.0052,
+      );
+    }
+  }
+
   // Eyes
   const lid = 1 - pose.blink;
   for (const s of [1, -1]) {
-    const ex = s * 0.0325;
+    const ex = s * (0.0325 + eyeGap);
     const ey = -0.002;
-    const w = 0.0148;
-    const top = (0.0092 - 0.0014 * smile - 0.001 * h.age) * lid;
-    const bottom = 0.0056 - 0.0016 * smile;
+    const w = 0.0148 * eyeSize;
+    const top =
+      (0.0092 - 0.0014 * smile - 0.001 * h.age) * lid * eyeSize * eyeOpen;
+    const bottom = (0.0056 - 0.0016 * smile) * eyeSize;
     const closedY = ey - bottom * 0.7;
     const inner = ex - s * w;
     const outer = ex + s * w;
     glow(ex, ey + 0.004, 0.021, look.skinShade, 0.5);
     ctx.save();
     ctx.beginPath();
-    ctx.moveTo(px(inner), py(ey - 0.0022));
+    const inY = ey - 0.0022 - eyeTilt / 2;
+    const outY = eyeTilt / 2;
+    ctx.moveTo(px(inner), py(inY));
     ctx.quadraticCurveTo(
       px(ex),
       py(lerp(closedY, ey, lid) + top * 1.9),
       px(outer),
-      py(ey + 0.0008),
+      py(ey + 0.0008 + outY),
     );
-    ctx.quadraticCurveTo(
-      px(ex),
-      py(ey - bottom * 1.9),
-      px(inner),
-      py(ey - 0.0022),
-    );
+    ctx.quadraticCurveTo(px(ex), py(ey - bottom * 1.9), px(inner), py(inY));
     ctx.closePath();
     ctx.clip();
     ctx.fillStyle = "#fbf3e6";
@@ -244,7 +302,7 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
     const iy = ey + 0.0008 + pose.gaze[1] * 0.0036;
     ctx.fillStyle = h.iris;
     ctx.beginPath();
-    ctx.arc(px(ix), py(iy), 0.0072 * K, 0, 7);
+    ctx.arc(px(ix), py(iy), 0.0072 * eyeSize * K, 0, 7);
     ctx.fill();
     ctx.fillStyle = "#1b1016";
     ctx.beginPath();
@@ -265,9 +323,9 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
     const lidMid = lerp(closedY, ey, lid) + top * 1.9;
     line(
       [
-        [inner, ey - 0.0022],
+        [inner, inY],
         [ex, lidMid],
-        [outer + s * 0.0018 * h.lashes, ey + 0.0012],
+        [outer + s * 0.0018 * h.lashes, ey + 0.0012 + outY],
       ],
       look.ink,
       0.0021 + 0.0011 * h.lashes,
@@ -276,11 +334,22 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
       [
         [ex + s * 0.004, ey - bottom * 0.95],
         [ex + s * 0.009, ey - bottom * 0.75],
-        [outer, ey],
+        [outer, ey + outY],
       ],
       look.skinShade,
       0.0013,
     );
+    if (eyeCrease) {
+      line(
+        [
+          [inner + s * 0.003, lidMid - 0.001],
+          [ex, lidMid + 0.0042],
+          [outer, ey + 0.0052 + outY],
+        ],
+        look.skinShade,
+        0.0014,
+      );
+    }
     if (h.age > 0) {
       line(
         [
@@ -301,15 +370,15 @@ const paintFace = (ctx: Ctx, look: Look, pose: Pose) => {
         0.0013,
       );
     }
-    const by = 0.0205 + 0.0055 * pose.brow;
+    const by = 0.0205 + 0.0055 * pose.brow + browHeight;
     line(
       [
         [s * 0.0145, by - 0.002 + 0.002 * pose.brow],
-        [s * 0.031, by + 0.0068],
-        [s * 0.05, by - 0.001],
+        [s * 0.031, by + 0.0068 * browArch],
+        [s * 0.05, by - 0.001 + browTilt],
       ],
       h.brow,
-      h.age > 0 ? 0.0056 : 0.0038,
+      (h.age > 0 ? 0.0056 : 0.0038) * browThickness,
     );
   }
   if (h.age > 0) {

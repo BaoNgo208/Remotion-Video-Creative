@@ -8,6 +8,7 @@ import {
   type Projector,
   projector,
   type StageCamera,
+  type StageCharacter,
 } from "../../characters/human";
 import { Air } from "./Atmosphere";
 
@@ -19,7 +20,10 @@ export const lens = (
   y = 1.34,
 ): StageCamera => ({ x, y, field, floor, distance: field / 0.375 });
 
-export type Actor = { performance: Performance; look: Look };
+export type Actor = {
+  performance: Performance;
+  look: Look;
+} & Pick<StageCharacter, "held" | "worn">;
 type Layer = (p: Projector, frame: number) => React.ReactNode;
 
 /**
@@ -74,6 +78,8 @@ export const MuseumShot: React.FC<{
           reflectionOpacity={reflectionOpacity}
           characters={cast.map((actor, i) => ({
             look: actor.look,
+            held: actor.held,
+            worn: actor.worn,
             proportions: actor.performance.proportions,
             pose: baked[i][Math.max(0, Math.min(frame, baked[i].length - 1))],
           }))}
