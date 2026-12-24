@@ -246,6 +246,7 @@ export const bakePerformance = (perf: Performance): Pose[] => {
     const palm = keyed(track.palm);
     const fingers = keyed(track.fingers);
     const swing = keyed(track.swing);
+    const aim = track.aim ? keyed(track.aim) : null;
     const at = (channel: number[], i: number) => channel[Math.max(0, i)];
 
     const raw = frames.map((f, i) => {
@@ -311,6 +312,7 @@ export const bakePerformance = (perf: Performance): Pose[] => {
         hinge: ik.hinge,
         fore: ik.end.clone().sub(ik.joint).normalize(),
         palm: chestSpace(palm(f)),
+        aim: aim ? new Vector3().fromArray(aim(f)) : null,
         curls: fingers(f),
         w,
       };
@@ -332,9 +334,21 @@ export const bakePerformance = (perf: Performance): Pose[] => {
       fingersDir
         .addScaledVector(arm.palm, 0.1 * (1 - arm.curls[2]))
         .normalize();
-      const palmDir = arm.palm
+      let wanted = arm.palm;
+      if (arm.aim) {
+        // Roll the forearm so the thumb side of the fist points along `aim`.
+        const across = arm.aim
+          .clone()
+          .addScaledVector(fingersDir, -arm.aim.dot(fingersDir))
+          .normalize();
+        wanted =
+          side === "L"
+            ? fingersDir.clone().cross(across)
+            : across.cross(fingersDir);
+      }
+      const palmDir = wanted
         .clone()
-        .addScaledVector(fingersDir, -arm.palm.dot(fingersDir))
+        .addScaledVector(fingersDir, -wanted.dot(fingersDir))
         .normalize();
       return {
         shoulder: arm.shoulder,

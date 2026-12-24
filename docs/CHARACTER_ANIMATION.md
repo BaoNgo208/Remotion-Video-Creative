@@ -54,6 +54,28 @@ Units and axes: metres, Y up, 30 FPS. Yaw 0 faces the camera, 90 screen right, 1
 
 `node scripts/check-motion.mjs creative/<job>/performance.ts` checks every exported performance.
 
+## Holding things
+
+A held prop is a 3D object in the character's own scene, so fingers cover its handle and it turns with the wrist. Do not draw held objects as flat SVG on top of the hand.
+
+- Build the object with `addInked` and `toon`. Prop space is in metres: origin in the palm, +X along the handle out of the thumb side, +Y out of the palm.
+- Pass it to the stage as `held: [{ side: "R", grip: "handle", object }]`. Create the object once with `useMemo`.
+- Set the fingers with `fingers: [gripFingers("handle")]`. Grips: `handle`, `cup`, `pinch`, `support`.
+- Steer a tool with the arm track's `aim`: `[frame, x, y, z]`, the world direction the handle should point. It replaces `palm`. Keep it away from parallel to the forearm, where the roll is undefined.
+- `gripMatrix(pose.arms.R, "R", "handle", look.handScale)` gives the prop's world transform, for effects that leave the tool.
+
+`src/creative/angway/paper-cut/doi-song` is a working example. There is no two-handed grip and no finger collision yet.
+
+## Crowds
+
+Build a crowd in three depth layers:
+
+1. Two to four authored main characters in front.
+2. Generated extras in the middle with `createCrowd` from `src/crowd`. It returns `{ performance, look }` items that `MuseumShot` takes as `cast`. Give a seed, duration, count and floor area; people vary in clothes, skin, hair, age and height, and loop `stand`, `talk`, `look` or `work`. `avoid` keeps spots free, `walkers` adds one passer-by per lane.
+3. `FarCrowd` cut-paper shapes in a scenery plane for the distance.
+
+Only neighbours inside one `createCrowd` call are spaced apart, so give each call its own area. Walkers do not avoid anyone: keep their lanes outside standing areas. Height, width, head shape, hair and headwear differ per person, including children; pass `first` when a scene makes several calls. Faces vary through the optional `look.head.face` (eye size, lid, spacing and tilt, crease, brows, nose width, mouth and lips, blush, freckles, mole, moustache) and through the jaw and chin of `head.contour`. Hats and packs are `worn` props (`anchor: "head" | "chest"`) on a stage character. `src/creative/angway/paper-cut/thien-nguyen` is a working example.
+
 ## Limitations
 
 - Choreography is authored in TypeScript; computed poses are not editable in Studio.

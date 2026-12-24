@@ -57,6 +57,11 @@ export type ArmTrack = {
   swing: readonly Key[];
   /** Swing amplitude multiplier; use to break left/right symmetry. */
   swingGain: number;
+  /**
+   * [frame, x, y, z] world direction a held handle should point. When given,
+   * the palm is turned to follow it and `palm` is ignored.
+   */
+  aim?: readonly Key[];
 };
 
 export type Performance = {

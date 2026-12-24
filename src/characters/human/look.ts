@@ -8,6 +8,32 @@ export type TorsoTexture = (
   size: number,
 ) => void;
 
+/** Face variation. Scales default to 1 and offsets (metres) to 0. */
+export type FaceShape = {
+  eyeSize?: number;
+  /** How far the upper lid lifts: low values give narrow eyes. */
+  eyeOpen?: number;
+  /** Added to the distance of each eye from the centre. */
+  eyeGap?: number;
+  /** Raises the outer corners. */
+  eyeTilt?: number;
+  /** Fold line above the eye. */
+  eyeCrease?: boolean;
+  browArch?: number;
+  browHeight?: number;
+  browThickness?: number;
+  /** Raises the outer ends. */
+  browTilt?: number;
+  noseWidth?: number;
+  mouthWidth?: number;
+  lipFullness?: number;
+  mouthHeight?: number;
+  blush?: number;
+  freckles?: boolean;
+  mole?: readonly [number, number];
+  moustache?: string;
+};
+
 /** Appearance of one character, independent of its movement. */
 export type Look = {
   skin: string;
@@ -51,6 +77,7 @@ export type Look = {
     lashes: number;
     brow: string;
     age: number;
+    face?: FaceShape;
   };
   catalogue: boolean;
 };
