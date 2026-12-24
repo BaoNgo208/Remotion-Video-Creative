@@ -8,3 +8,6 @@ out
 
 /creative/*/preview/
 /public/creative-*/
+
+# Sources of finished jobs stay on the machine that made them.
+/creative/creative-*/
