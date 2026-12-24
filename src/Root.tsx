@@ -2,7 +2,13 @@ import {
   DURATION as UKIYO_FRAMES,
   ScreenExample,
 } from "./style/ukiyo/ScreenExample";
-import { Composition, Folder } from "remotion";
+import { BacklitHandover } from "./style/backlit/example/HandoverExample";
+import { DURATION as HANDOVER_FRAMES } from "./style/backlit/example/handover";
+import { PosterScoop } from "./style/poster/example/ScoopExample";
+import { DURATION as SCOOP_FRAMES } from "./style/poster/example/scooping";
+import { DURATION as TENDING_FRAMES } from "./style/silk/example/tending";
+import { SilkTending } from "./style/silk/example/TendingExample";
+import { Composition, Folder, Still } from "remotion";
 import {
   StoryboardVideo,
   storyboardMetadata,
@@ -16,6 +22,8 @@ import {
 } from "./creative/angway/paper-cut/dinh-huong/AngwayOrientation";
 import { AngwayCrowd } from "./creative/angway/paper-cut/thien-nguyen/AngwayCrowd";
 import { DURATION as CROWD_FRAMES } from "./creative/angway/paper-cut/thien-nguyen/cast";
+import { LacquerTrial } from "./creative/angway/trials/LacquerTrial";
+import { RisoTrial } from "./creative/angway/trials/RisoTrial";
 import { MuseumVisit } from "./creative/museum-visit/MuseumVisit";
 import { MusicAndMemory } from "./creative/music-and-memory/MusicAndMemory";
 
@@ -69,6 +77,30 @@ export const RemotionRoot: React.FC = () => {
         width={720}
         height={1280}
       />
+      <Composition
+        id="PosterScoop"
+        component={PosterScoop}
+        durationInFrames={SCOOP_FRAMES}
+        fps={30}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="SilkTending"
+        component={SilkTending}
+        durationInFrames={TENDING_FRAMES}
+        fps={30}
+        width={720}
+        height={1280}
+      />
+      <Composition
+        id="BacklitHandover"
+        component={BacklitHandover}
+        durationInFrames={HANDOVER_FRAMES}
+        fps={30}
+        width={720}
+        height={1280}
+      />
       <Folder name="Angway">
         <Folder name="Paper-Cut">
           <Composition
@@ -92,6 +124,20 @@ export const RemotionRoot: React.FC = () => {
             component={AngwayCrowd}
             durationInFrames={CROWD_FRAMES}
             fps={30}
+            width={720}
+            height={1280}
+          />
+        </Folder>
+        <Folder name="Trials">
+          <Still
+            id="AngwayTrialLacquer"
+            component={LacquerTrial}
+            width={720}
+            height={1280}
+          />
+          <Still
+            id="AngwayTrialRiso"
+            component={RisoTrial}
             width={720}
             height={1280}
           />

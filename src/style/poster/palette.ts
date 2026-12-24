@@ -1,0 +1,23 @@
+/** Every plane has a light colour and a darker partner on its shaded side. */
+export const C = {
+  coral: "#ee6a45",
+  amber: "#dc8f35",
+  wood: "#a85a34",
+  bark: "#7a3d2b",
+  night: "#12344a",
+  deep: "#0c2535",
+  dusk: "#1f5166",
+  beam: "#f0b64a",
+  glow: "#f8d27c",
+  cream: "#fbecc8",
+  red: "#d9482f",
+  wine: "#a42f2a",
+  green: "#1f6b5c",
+  pine: "#144c47",
+  skin: "#eda878",
+  tan: "#cf7f55",
+  clay: "#ab6040",
+  hair: "#1b1a2b",
+  ice: "#e6f3ee",
+  sea: "#7fb6b8",
+};
