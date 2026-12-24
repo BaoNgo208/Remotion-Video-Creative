@@ -8,6 +8,10 @@ import { PosterScoop } from "./style/poster/example/ScoopExample";
 import { DURATION as SCOOP_FRAMES } from "./style/poster/example/scooping";
 import { DURATION as TENDING_FRAMES } from "./style/silk/example/tending";
 import { SilkTending } from "./style/silk/example/TendingExample";
+import {
+  DURATION as FLOWER_FRAMES,
+  WoolFlowers,
+} from "./style/wool/example/FlowerExample";
 import { Composition, Folder, Still } from "remotion";
 import {
   StoryboardVideo,
@@ -22,6 +26,18 @@ import {
 } from "./creative/angway/paper-cut/dinh-huong/AngwayOrientation";
 import { AngwayCrowd } from "./creative/angway/paper-cut/thien-nguyen/AngwayCrowd";
 import { DURATION as CROWD_FRAMES } from "./creative/angway/paper-cut/thien-nguyen/cast";
+import {
+  AngwayVideoCall,
+  DURATION as CALL_FRAMES,
+} from "./creative/angway/pen-wash/doi-song/AngwayVideoCall";
+import {
+  AngwayWeekendStall,
+  DURATION as STALL_FRAMES,
+} from "./creative/angway/pen-wash/dinh-huong/AngwayWeekendStall";
+import {
+  AngwaySharedKitchen,
+  DURATION as KITCHEN_FRAMES,
+} from "./creative/angway/pen-wash/thien-nguyen/AngwaySharedKitchen";
 import { LacquerTrial } from "./creative/angway/trials/LacquerTrial";
 import { RisoTrial } from "./creative/angway/trials/RisoTrial";
 import { MuseumVisit } from "./creative/museum-visit/MuseumVisit";
@@ -94,6 +110,14 @@ export const RemotionRoot: React.FC = () => {
         height={1280}
       />
       <Composition
+        id="WoolFlowers"
+        component={WoolFlowers}
+        durationInFrames={FLOWER_FRAMES}
+        fps={30}
+        width={720}
+        height={1280}
+      />
+      <Composition
         id="BacklitHandover"
         component={BacklitHandover}
         durationInFrames={HANDOVER_FRAMES}
@@ -123,6 +147,32 @@ export const RemotionRoot: React.FC = () => {
             id="AngwayCrowd"
             component={AngwayCrowd}
             durationInFrames={CROWD_FRAMES}
+            fps={30}
+            width={720}
+            height={1280}
+          />
+        </Folder>
+        <Folder name="Pen-Wash">
+          <Composition
+            id="AngwayVideoCall"
+            component={AngwayVideoCall}
+            durationInFrames={CALL_FRAMES}
+            fps={30}
+            width={720}
+            height={1280}
+          />
+          <Composition
+            id="AngwayWeekendStall"
+            component={AngwayWeekendStall}
+            durationInFrames={STALL_FRAMES}
+            fps={30}
+            width={720}
+            height={1280}
+          />
+          <Composition
+            id="AngwaySharedKitchen"
+            component={AngwaySharedKitchen}
+            durationInFrames={KITCHEN_FRAMES}
             fps={30}
             width={720}
             height={1280}

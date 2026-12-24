@@ -72,10 +72,83 @@ export const STYLES = {
     ],
     people: true,
   },
+  wool: {
+    folder: "src/style/wool",
+    shot: "WoolShot",
+    captions: "WoolCaptions",
+    reference: "docs/style/wool-reference.jpg",
+    kit: "docs/WOOL_KIT.md",
+    files: [
+      "docs/WOOL_STYLE.md",
+      "docs/WOOL_KIT.md",
+      "src/style/wool/example/FlowerExample.tsx",
+    ],
+    // People are pictures made by Codex, so there are no joints to check.
+    people: false,
+    art: true,
+  },
 };
 
+/** Angway styles also depend on the content pillar of the video. */
+const angwayOf = (style) => (id, example) => ({
+  reference: `docs/style/${style}-${id}-reference.jpg`,
+  files: example.map((f) => `src/creative/angway/${style}/${id}/${f}`),
+});
+const angway = angwayOf("paper-cut");
+const washed = angwayOf("pen-wash");
+STYLES["paper-cut"] = {
+  folder: "src/style/angway/paper-cut",
+  shot: "PaperShot",
+  captions: "PaperCaptions",
+  kit: "docs/PAPER_CUT_KIT.md",
+  files: ["docs/ANGWAY_STYLE.md", "docs/PAPER_CUT_KIT.md"],
+  people: true,
+  pillars: {
+    doiSong: angway("doi-song", [
+      "AngwayFishMarket.tsx",
+      "performance.ts",
+      "scoop.ts",
+    ]),
+    dinhHuong: angway("dinh-huong", ["AngwayOrientation.tsx"]),
+    thienNguyen: angway("thien-nguyen", ["AngwayCrowd.tsx", "cast.ts"]),
+  },
+};
+
+STYLES["pen-wash"] = {
+  folder: "src/style/angway/pen-wash",
+  shot: "WashShot",
+  captions: "WashCaptions",
+  kit: "docs/PEN_WASH_KIT.md",
+  files: ["docs/ANGWAY_STYLE.md", "docs/PEN_WASH_KIT.md"],
+  people: true,
+  pillars: {
+    doiSong: washed("doi-song", ["AngwayVideoCall.tsx", "cast.ts"]),
+    dinhHuong: washed("dinh-huong", ["AngwayWeekendStall.tsx", "cast.ts"]),
+    thienNguyen: washed("thien-nguyen", [
+      "AngwaySharedKitchen.tsx",
+      "cast.ts",
+      "kitchen.tsx",
+    ]),
+  },
+};
+
+/** Every file the styles need, for the check before a job. */
+export const styleFiles = () =>
+  Object.values(STYLES).flatMap((s) => [
+    ...s.files,
+    s.kit,
+    ...(s.pillars
+      ? Object.values(s.pillars).flatMap((p) => [...p.files, p.reference])
+      : [s.reference]),
+  ]);
+
 /** Jobs made before there was a choice have no style and are museum. */
-export const styleOf = (name = "museum") => {
+export const styleOf = (name = "museum", pillar) => {
   if (!Object.hasOwn(STYLES, name)) throw new Error(`Unknown style ${name}`);
-  return STYLES[name];
+  const style = STYLES[name];
+  if (!style.pillars) return style;
+  if (!Object.hasOwn(style.pillars, pillar ?? ""))
+    throw new Error(`Style ${name} needs a pillar, not ${pillar}`);
+  const { files, reference } = style.pillars[pillar];
+  return { ...style, pillar, reference, files: [...style.files, ...files] };
 };
