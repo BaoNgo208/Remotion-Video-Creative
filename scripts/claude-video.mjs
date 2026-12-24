@@ -22,7 +22,8 @@ import { STYLES, styleOf } from "./styles.mjs";
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
 const [phase, job] = process.argv.slice(2);
-if (!/^creative-(museum|cutaway)-[A-Za-z0-9_-]+$/.test(job ?? ""))
+const names = Object.keys(STYLES).join("|");
+if (!new RegExp(`^creative-(${names})-[A-Za-z0-9_-]+$`).test(job ?? ""))
   throw new Error("Invalid job ID");
 const dir = `creative/${job}`;
 const work = `out/${job}-work`;
