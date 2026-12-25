@@ -20,6 +20,9 @@ import { pathToFileURL } from "node:url";
 import { checkJob } from "./job-render.mjs";
 import { styleOf } from "./styles.mjs";
 
+/** Pictures in a plan, and Codex calls for one video with every second try. Fixed limits. */
+export const PICTURES = 12;
+export const CALLS = 15;
 const PARALLEL = 3;
 const MINUTES = 6;
 const read = (file) =>
@@ -59,21 +62,29 @@ export const checkPlan = (plan, limit) => {
     if (!/^[a-z][a-z0-9_]{0,39}$/.test(i.id ?? ""))
       say("id must be snake_case");
     if (seen.has(i.id)) say("id is used twice");
-    if (!["plate", "doll", "prop", "blink"].includes(i.kind))
-      say("unknown kind");
-    if (!i.prompt?.trim() && i.kind !== "blink") say("prompt is empty");
+    if (!["plate", "doll", "prop"].includes(i.kind)) say("unknown kind");
+    if (!i.prompt?.trim()) say("prompt is empty");
     // Earlier images only, so there is always an order to make them in.
     for (const r of i.refs ?? [])
       if (!seen.has(r)) say(`ref ${r} is not an earlier image`);
     if ((i.refs ?? []).length > 3) say("at most 3 refs");
-    if (
-      i.kind === "blink" &&
-      (i.refs?.length !== 1 || seen.get(i.refs[0])?.kind !== "doll")
-    )
-      say("a blink needs exactly one ref, its doll");
     seen.set(i.id, i);
   }
   return problems;
+};
+
+/** The pictures that are drawn again when these change: they and all that refer to them. */
+export const redrawn = (plan, ids) => {
+  const all = new Set(ids);
+  for (const i of plan.images)
+    if ((i.refs ?? []).some((r) => all.has(r))) all.add(i.id);
+  return all;
+};
+
+/** How many Codex calls the video has left. */
+export const callsLeft = (job) => {
+  const counter = `out/${checkJob(job)}-work/codex-images.json`;
+  return CALLS - (existsSync(counter) ? read(counter).calls : 0);
 };
 
 const CUTOUT =
@@ -81,9 +92,6 @@ const CUTOUT =
 const promptFor = (image, look, refs) => {
   const start =
     "Use the built-in image_gen tool exactly once, then stop. Do not run shell commands. Reply only DONE.\n";
-  if (image.kind === "blink")
-    return `${start}Edit Image 1. Change only the eyes: both gently closed, shown as short curved dark wool stitches.
-Constraints: keep everything else pixel for pixel: same image size, position, pose, face, hair, mouth, hands, props, light and wool fibres. Keep the transparent background.`;
   const roles = [
     ...refs.map((r, i) =>
       image.kind === r.kind || r.kind === "doll"
@@ -181,7 +189,7 @@ const average = (log) => Number(/YAVG=([\d.]+)/.exec(log)?.[1]);
 const STATS = "signalstats,metadata=print";
 
 /** Size and visible area; throws when the picture cannot be used. */
-const measure = (file, image, base) => {
+const measure = (file, image) => {
   const png = readFileSync(file);
   const width = png.readUInt32BE(16);
   const height = png.readUInt32BE(20);
@@ -201,33 +209,16 @@ const measure = (file, image, base) => {
   if (!m || average(log) > 235)
     throw new Error("background is not transparent");
   const [x, y, w, h] = m.slice(1).map(Number);
-  if (base) {
-    if (base.width !== width || base.height !== height)
-      throw new Error("blink has another size than its doll");
-    const flat = (i) => `[${i}]premultiply=inplace=1,format=gray[g${i}]`;
-    const change = average(
-      probe([
-        "-i",
-        base.path,
-        "-i",
-        file,
-        "-filter_complex",
-        `${flat(0)};${flat(1)};[g0][g1]blend=all_mode=difference,${STATS}`,
-      ]),
-    );
-    if (change > 2.5)
-      throw new Error(`blink changed more than the eyes (${change})`);
-    if (change < 0.01) throw new Error("blink did not close the eyes");
-  }
   return { width, height, box: { x, y, w, h } };
 };
 
 export const makeImages = async (job, say = console.log) => {
+  if (process.env.NO_CODEX)
+    throw new Error("Codex is off in this step; use the pictures that exist");
   const dir = `creative/${checkJob(job)}`;
   const plan = read(`${dir}/art-plan.json`);
   const settings = read(`${dir}/job.json`);
-  const limit = settings.max_images ?? 24;
-  const problems = checkPlan(plan, limit + 6);
+  const problems = checkPlan(plan, PICTURES);
   if (problems.length)
     throw new Error(`art-plan.json:\n${problems.join("\n")}`);
   const folder = `public/${job}/art`;
@@ -237,16 +228,18 @@ export const makeImages = async (job, say = console.log) => {
   const old = existsSync(`${dir}/art.json`) ? read(`${dir}/art.json`) : {};
   const counter = `${work}/codex-images.json`;
   const used = existsSync(counter) ? read(counter) : { calls: 0 };
-  const most = Math.ceil(limit * 1.75);
   const style = styleOf(settings.style, settings.pillar).reference;
   const ready = {};
-  const failed = [];
+  const missing = [];
+  const waiting = [...plan.images];
+  const gone = new Set();
+  const running = new Set();
+  let quota = "";
 
   const make = async (image) => {
-    const refs = (image.refs ?? []).map((id) => ({
-      ...plan.images.find((i) => i.id === id),
-      ...ready[id],
-    }));
+    const refs = (image.refs ?? [])
+      .filter((id) => ready[id])
+      .map((id) => ({ ...plan.images.find((i) => i.id === id), ...ready[id] }));
     const prompt = promptFor(image, plan.look, refs);
     const hash = createHash("sha1")
       .update(JSON.stringify([prompt, refs.map((r) => r.file)]))
@@ -254,19 +247,17 @@ export const makeImages = async (job, say = console.log) => {
     const before = old[image.id];
     if (before?.hash === hash && existsSync(`public/${before.file}`))
       return (ready[image.id] = before);
-    const paths = refs.map((r) => `public/${r.file}`);
-    if (image.kind !== "blink") paths.push(style);
+    const paths = [...refs.map((r) => `public/${r.file}`), style];
     for (let attempt = 1; ; attempt++) {
-      if (used.calls >= most)
-        throw new Error(`limit of ${most} Codex images reached`);
+      if (quota) throw new Error(quota);
+      if (used.calls >= CALLS)
+        throw new Error(`all ${CALLS} Codex calls of this video are used`);
       used.calls++;
       save(counter, used);
       const started = Date.now();
       try {
         const made = await codex(prompt, paths);
-        const base =
-          image.kind === "blink" ? { ...refs[0], path: paths[0] } : undefined;
-        const size = measure(made, image, base);
+        const size = measure(made, image);
         let n = 1;
         while (existsSync(`${folder}/${image.id}-${n}.png`)) n++;
         // Never overwritten: an earlier version of the job may still use the old one.
@@ -277,34 +268,47 @@ export const makeImages = async (job, say = console.log) => {
           ...size,
           hash,
         };
+        // Written at once: a job that is stopped has spent these calls for good.
+        save(`${dir}/art.json`, { ...old, ...ready });
         say(`CODEX ${image.id}: ${Math.round((Date.now() - started) / 1000)}s`);
         return;
       } catch (error) {
         say(`WARNING ${image.id}, try ${attempt}: ${error.message}`);
-        if (attempt === 2 || /limit|quota|login|auth/i.test(error.message))
+        if (/limit|quota|login|auth/i.test(error.message)) {
+          // Codex refused, so nothing was drawn.
+          quota = error.message;
+          used.calls--;
+          save(counter, used);
           throw error;
+        }
+        // Pictures that have not been tried yet go before a second try.
+        if (attempt === 2 || CALLS - used.calls <= waiting.length) throw error;
       }
     }
   };
 
-  const waiting = [...plan.images];
-  const gone = new Set();
-  const running = new Set();
+  const isDoll = (id) => plan.images.find((i) => i.id === id).kind === "doll";
   while (waiting.length || running.size) {
     for (const image of [...waiting]) {
       const refs = image.refs ?? [];
-      const lost = refs.find((r) => gone.has(r));
-      if (!lost && (running.size >= PARALLEL || !refs.every((r) => ready[r])))
-        continue;
+      // Without its first picture a person would look like someone else.
+      const lost = refs.find((r) => gone.has(r) && isDoll(r));
+      const settled = refs.every((r) => ready[r] || gone.has(r));
+      if (!lost && (running.size >= PARALLEL || !settled)) continue;
       waiting.splice(waiting.indexOf(image), 1);
       const task = (
         lost ? Promise.reject(new Error(`needs ${lost}`)) : make(image)
       )
         .catch((error) => {
+          const before = old[image.id];
+          if (before && existsSync(`public/${before.file}`)) {
+            ready[image.id] = before;
+            say(`WARNING ${image.id} keeps its earlier picture`);
+            return;
+          }
           gone.add(image.id);
-          // Without its blink a doll simply keeps its eyes open.
-          if (image.kind === "blink") say(`WARNING ${image.id} left out`);
-          else failed.push(`${image.id}: ${error.message}`);
+          missing.push({ ...image, why: error.message });
+          say(`WARNING ${image.id} left out: ${error.message}`);
         })
         .finally(() => running.delete(task));
       running.add(task);
@@ -315,7 +319,17 @@ export const makeImages = async (job, say = console.log) => {
     plan.images.filter((i) => ready[i.id]).map((i) => [i.id, ready[i.id]]),
   );
   save(`${dir}/art.json`, art);
-  if (failed.length) throw new Error(`Images missing:\n${failed.join("\n")}`);
+  // The video can do without a pose or an object, not without its people.
+  const needed = missing.filter(
+    (i) => i.kind === "doll" && !(i.refs ?? []).some(isDoll),
+  );
+  const places = plan.images.filter((i) => i.kind === "plate");
+  if (!places.some((i) => ready[i.id]))
+    needed.push(...missing.filter((i) => i.kind === "plate"));
+  if (quota || needed.length)
+    throw new Error(
+      `Images missing:\n${(quota ? missing : needed).map((i) => `${i.id}: ${i.why}`).join("\n")}`,
+    );
   const shown = ({ file, width, height, box }) => ({
     src: file,
     width,
@@ -323,13 +337,8 @@ export const makeImages = async (job, say = console.log) => {
     box,
   });
   const lines = plan.images
-    .filter((i) => i.kind !== "blink")
-    .map((i) => {
-      const blink = plan.images.find(
-        (b) => b.kind === "blink" && b.refs[0] === i.id && ready[b.id],
-      );
-      return `  ${i.id}: ${JSON.stringify({ ...shown(art[i.id]), ...(blink ? { blink: art[blink.id].file } : {}) })},`;
-    });
+    .filter((i) => art[i.id])
+    .map((i) => `  ${i.id}: ${JSON.stringify(shown(art[i.id]))},`);
   writeFileSync(
     `${dir}/art.ts`,
     `// Written by scripts/codex-images.mjs; do not edit.\nimport type { Art } from "../../src/style/wool";\n\nexport const ART = {\n${lines.join("\n")}\n} satisfies Record<string, Art>;\n`,
