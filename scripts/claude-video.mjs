@@ -22,7 +22,10 @@ import { fileURLToPath } from "node:url";
 import {
   artSheets,
   checkPlan,
+  callsLeft,
   codexProblem,
+  PICTURES,
+  redrawn,
   makeImages,
 } from "./codex-images.mjs";
 import { STYLES, styleFiles, styleOf } from "./styles.mjs";
@@ -140,8 +143,9 @@ const claude = async ({
       env: {
         ...process.env,
         ...(lean ? { FORCE_PROMPT_CACHING_5M: "1" } : {}),
-        // Making pictures again takes longer than the usual two minutes.
         BASH_DEFAULT_TIMEOUT_MS: "600000",
+        // Only the art phase itself may spend Codex calls, never a Claude step.
+        NO_CODEX: "1",
       },
     });
     const timer = setTimeout(() => {
@@ -245,12 +249,7 @@ const builder = (state, c, extra) => ({
   tools: "Read,Glob,Grep,Edit,Write,Bash,PowerShell",
   allowed: [
     `Edit(${dir}/**)`,
-    ...[
-      "job-preview",
-      "job-check",
-      "compose-music",
-      ...(styleOf(c.style, c.pillar).art ? ["codex-images"] : []),
-    ].flatMap((s) => [
+    ...["job-preview", "job-check", "compose-music"].flatMap((s) => [
       `Bash(node scripts/${s}.mjs ${job})`,
       `Bash(node scripts/${s}.mjs ${job} *)`,
       `PowerShell(node scripts/${s}.mjs ${job})`,
@@ -346,8 +345,12 @@ const references = (style) =>
 /** The finished pictures and the shots they were made for. */
 const pictures = () => {
   const plan = read(`${dir}/art-plan.json`);
+  const made = read(`${dir}/art.json`);
+  const absent = plan.images.filter((i) => !made[i.id]).map((i) => i.id);
+  plan.images = plan.images.filter((i) => made[i.id]);
+  for (const s of plan.shots) s.images = s.images.filter((i) => made[i]);
   const ids = plan.images.filter((i) => i.kind !== "blink").map((i) => i.id);
-  return `
+  return `${absent.length ? `\n# NOT MADE\n${absent.join(", ")}: these pictures do not exist and cannot be made. Restage their shots with the others.\n` : ""}
 # PICTURES (import { ART } from "./art"; ART.<id> is an Art)
 ${artSheets(job, ids, "build")
   .map((s) => `${s.output}, 4 per row: ${s.ids.join(", ")}`)
@@ -446,12 +449,16 @@ const phases = {
       const flat = (s) => s.normalize("NFC").replace(/\s+/g, " ").trim();
       const words = flat(brief.narration).split(" ").length;
       const goal = (c.input.duration_seconds / 60) * 215;
+      // The voice reads about 210 words a minute; wool videos last 40 to 50 seconds.
+      const [least, most] = styleOf(c.style, c.pillar).art
+        ? [Math.max(140, goal * 0.92), Math.min(172, goal * 1.08)]
+        : [goal * 0.7, goal * 1.3];
       const issues = [];
       if (!flat(brief.narration).startsWith(flat(brief.hook)))
         issues.push("narration must begin with hook, word for word");
-      if (words < goal * 0.7 || words > goal * 1.3)
+      if (words < least || words > most)
         issues.push(
-          `narration has ${words} words; aim for about ${Math.round(goal)}`,
+          `narration has ${words} words; aim for about ${Math.round((least + most) / 2)}`,
         );
       if (/[*#[\]_]/.test(brief.narration))
         issues.push("narration must be plain spoken text");
@@ -473,7 +480,7 @@ const phases = {
     if (!styleOf(c.style, c.pillar).art) return { skipped: true };
     const brief = read(`${dir}/creative-brief.json`);
     const lines = await timedLines(brief);
-    const limit = c.max_images ?? 24;
+    const limit = Math.min(PICTURES, c.max_images ?? PICTURES);
     const text = { type: "string" };
     const list = (properties) => ({
       type: "array",
@@ -504,7 +511,7 @@ const phases = {
                 id: text,
                 kind: {
                   type: "string",
-                  enum: ["plate", "doll", "prop", "blink"],
+                  enum: ["plate", "doll", "prop"],
                 },
                 refs: names,
                 prompt: text,
@@ -541,9 +548,12 @@ const phases = {
     let { calls } = await makeImages(job, say);
 
     const checked = `${work}/art-review.json`;
-    if (!existsSync(checked)) {
+    const spare = callsLeft(job);
+    if (spare < 1) say("All Codex calls are used, so no picture is sent back");
+    else if (!existsSync(checked)) {
       const plan = read(planFile);
-      const seen = plan.images.filter((i) => i.kind !== "blink");
+      const made = read(`${dir}/art.json`);
+      const seen = plan.images.filter((i) => made[i.id]);
       const sheets = artSheets(
         job,
         seen.map((i) => i.id),
@@ -559,11 +569,15 @@ const phases = {
           required: ["redo"],
           properties: { redo: list({ id: text, problem: text, prompt: text }) },
         },
-        prompt: `${c.prompts.art_review}\n\n# SHEETS (4 per row, left to right, top to bottom; grey is transparent)\n${sheets.map((s) => `${s.output}: ${s.ids.join(", ")}`).join("\n")}\nEach picture is also a full-size file: ${seen.map((i) => `public/${read(`${dir}/art.json`)[i.id].file}`).join(", ")}\n\n# PLAN\n${JSON.stringify({ look: plan.look, images: seen }, null, 1)}`,
+        prompt: `${c.prompts.art_review}\n\n# LEFT\nOnly ${spare} more pictures can be made, counting every picture that refers to a changed one. Put the worst fault first.\n\n# SHEETS (4 per row, left to right, top to bottom; grey is transparent)\n${sheets.map((s) => `${s.output}: ${s.ids.join(", ")}`).join("\n")}\nEach picture is also a full-size file: ${seen.map((i) => `public/${read(`${dir}/art.json`)[i.id].file}`).join(", ")}\n\n# PLAN\n${JSON.stringify({ look: plan.look, images: seen }, null, 1)}`,
       });
-      const redo = review.redo
-        .filter((r) => r.prompt.trim() && seen.some((i) => i.id === r.id))
-        .slice(0, Math.ceil(limit / 4));
+      const redo = [];
+      for (const r of review.redo) {
+        if (!r.prompt.trim() || !seen.some((i) => i.id === r.id)) continue;
+        const ids = [...redo, r].map((x) => x.id);
+        if (redrawn(plan, ids).size <= spare) redo.push(r);
+        else say(`WARNING no call left for ${r.id}: ${r.problem}`);
+      }
       redo.forEach((r) => say(`REDO ${r.id}: ${r.problem}`));
       if (redo.length) {
         cpSync(planFile, `${work}/art-plan-1.json`);
