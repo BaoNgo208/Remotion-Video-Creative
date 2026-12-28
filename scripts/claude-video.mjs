@@ -1,5 +1,7 @@
 // Drives one n8n video job with Claude Code:
-//   node scripts/claude-video.mjs preflight|script|art|build|render|review|polish <job>
+//   node scripts/claude-video.mjs preflight|ideas|script|art|build|render|mail|review|polish <job>
+// The approval pipeline (docs/N8N_PIPELINE.md) runs ideas and script on their own; a job
+// whose job.json holds an `approved` brief uses it word for word.
 // Styles with `art` have Codex make their pictures in the art phase, before build.
 // V5 jobs: build, render, review. V6 jobs have `steps` in job.json, which sets the
 // model and effort of each step, and run build, polish, render.
@@ -10,9 +12,11 @@ import {
   cpSync,
   existsSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   renameSync,
   rmSync,
+  statSync,
   writeFileSync,
 } from "node:fs";
 import { connect } from "node:net";
@@ -28,6 +32,7 @@ import {
   redrawn,
   makeImages,
 } from "./codex-images.mjs";
+import { codexText } from "./codex-text.mjs";
 import { STYLES, styleFiles, styleOf } from "./styles.mjs";
 
 process.chdir(resolve(dirname(fileURLToPath(import.meta.url)), ".."));
@@ -362,6 +367,19 @@ ${readFileSync(`${dir}/art.ts`, "utf8")}
 ${JSON.stringify(plan, null, 1)}`;
 };
 
+/** Titles and messages of the latest jobs, so that new ideas differ from them. */
+const pastStories = () =>
+  readdirSync("creative")
+    .map((name) => `creative/${name}/creative-brief.json`)
+    .filter((file) => existsSync(file))
+    .map((file) => ({ file, time: statSync(file).mtimeMs }))
+    .sort((a, b) => b.time - a.time)
+    .slice(0, 30)
+    .map(({ file }) => {
+      const b = read(file);
+      return `- ${b.video_title}: ${b.core_message}`;
+    });
+
 const phases = {
   async preflight() {
     const problems = [];
@@ -405,6 +423,26 @@ const phases = {
     return { ready: true };
   },
 
+  /** Codex proposes stories: one call, whatever the number of ideas. */
+  async ideas() {
+    const c = read(`${dir}/ideas.json`);
+    if (c.job_id !== job) throw new Error("ideas.json belongs to another job");
+    const told = pastStories();
+    say(`CODEX ideas: ${c.model}, effort ${c.effort}`);
+    const { ideas, candidates } = await codexText({
+      ...c,
+      minutes: 15,
+      prompt: `${c.prompt}\n\n# Chuyện đã kể (dữ liệu; đừng lặp lại tình huống hay đồ vật chính)\n${told.join("\n") || "Chưa có"}`,
+    });
+    const wanted = c.schema.properties.ideas.minItems;
+    if (!Array.isArray(ideas) || ideas.length !== wanted)
+      throw new Error(`Codex gave ${ideas?.length ?? 0} ideas, not ${wanted}`);
+    save(`${dir}/ideas-result.json`, ideas);
+    // The drafts Codex compared, to see why an idea was chosen.
+    if (candidates) save(`${dir}/ideas-candidates.json`, candidates);
+    return { ideas };
+  },
+
   async script() {
     const c = config();
     const text = { type: "string" };
@@ -434,6 +472,17 @@ const phases = {
         beats: { type: "array", items: beat },
       },
     };
+    if (c.approved) {
+      const brief = c.approved;
+      for (const f of fields)
+        if (typeof brief[f] !== "string" || !brief[f].trim())
+          throw new Error(`The approved script has no ${f}`);
+      if (!Array.isArray(brief.beats) || !brief.beats.length)
+        throw new Error("The approved script has no beats");
+      save(`${dir}/creative-brief.json`, brief);
+      say("Using the approved script word for word");
+      return { brief, words: brief.narration.trim().split(/\s+/).length };
+    }
     let { effort } = step(c, "script");
     let complaint = "";
     for (let attempt = 1; ; attempt++) {
@@ -660,6 +709,41 @@ ${c.steps ? references(styleOf(c.style, c.pillar)) : ""}`;
       opened.close();
     }
     return { video: output };
+  },
+
+  /** A smaller copy that fits in an email; the finished video is not touched. */
+  async mail() {
+    const source = `out/${job}.mp4`;
+    if (!existsSync(source)) throw new Error(`There is no ${source}`);
+    const probe = quiet("ffprobe", [
+      ...["-v", "error", "-show_entries", "format=duration"],
+      ...["-of", "default=nw=1:nk=1", source],
+    ]);
+    const seconds = Number(probe.stdout);
+    if (!(seconds > 0)) throw new Error(`Cannot read ${source}`);
+    // Gmail takes 25 MB per message, and an attachment grows by a third on the way.
+    const most = 17e6;
+    const rate = Math.min(2600, Math.floor((most * 8) / seconds / 1000) - 160);
+    if (rate < 400) throw new Error("The video is too long for an email");
+    mkdirSync(work, { recursive: true });
+    const video = `${work}/mail.mp4`;
+    ffmpeg([
+      ...["-i", source, "-c:v", "libx264", "-preset", "veryfast"],
+      ...["-crf", "23", "-maxrate", `${rate}k`, "-bufsize", `${rate * 2}k`],
+      ...["-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "128k"],
+      ...["-movflags", "+faststart", video],
+    ]);
+    const { size } = statSync(video);
+    if (size > 18e6) throw new Error("The email copy is still too large");
+    const brief = read(`${dir}/creative-brief.json`);
+    return {
+      video,
+      size,
+      seconds,
+      title: brief.video_title,
+      narration: brief.narration,
+      message: brief.core_message,
+    };
   },
 
   /** V6: looks at still frames before the only render and fixes what disturbs. */

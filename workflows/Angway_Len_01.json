@@ -1,0 +1,209 @@
+{
+  "id": "AngwayLen01Tail1",
+  "name": "Luồng Len 01 · Nạp tài liệu ANGWAY",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "7d759d0a-4f91-4932-abf2-30f55f0353ce",
+              "name": "task",
+              "value": "generate-ideas",
+              "type": "string"
+            },
+            {
+              "id": "35f23ed7-6899-4034-aa96-0da8c38856c9",
+              "name": "quantity",
+              "value": 5,
+              "type": "number"
+            },
+            {
+              "id": "7c9e68b1-d449-4ca1-9835-ed13ea2842eb",
+              "name": "language",
+              "value": "vi",
+              "type": "string"
+            },
+            {
+              "id": "afaab131-1b8e-402d-bd2d-5bd9c7de7df2",
+              "name": "platform",
+              "value": "TikTok, Facebook Reels",
+              "type": "string"
+            },
+            {
+              "id": "f4686b39-f9f5-4c01-9976-e734312bcd13",
+              "name": "topic",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b7196f76-926f-4cce-ada9-eef4f6312e3a",
+      "name": "Task Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1152,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "7cbf4740-c4a8-433c-b6f2-64ae293ea7dc",
+      "name": "Nhận từ workflow cha",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        1152,
+        688
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": " const input=$input.all();\n if(input.length!==1) throw new Error('Mỗi lần gọi cần đúng 1 item. Với nhiều item, chọn Run once for each item ở workflow cha.');\n const task=String(input[0].json.task??'').trim();\n const common=['ANGWAY.md','rules/content.md','rules/knowledge.md'];\n const script=['rules/storytelling.md','rules/script.md'];\n const tasks={'generate-ideas':[],'generate-script':script};\n if(!Object.prototype.hasOwnProperty.call(tasks,task)) throw new Error('Giá trị task hợp lệ gồm '+Object.keys(tasks).join(', '));\n // Kịch bản: prompt của 03 đã đủ hướng dẫn, nên không gửi prompts/generate-script.md\n // và các mục chỉ dùng để tìm ý tưởng hoặc viết lời đăng. File gốc vẫn giữ nguyên.\n const prompts={'generate-ideas':['prompts/generate-ideas.md'],'generate-script':[]}[task];\n const skip=task==='generate-script'?{'rules/content.md':['Tìm và chọn ý tưởng','Lời đăng theo kênh','Xu hướng','Tránh trùng lặp']}:{};\n return [{json:{request:input[0].json,task,paths:[...common,...tasks[task],...prompts],required:['ANGWAY.md',...prompts],skip}}];"
+      },
+      "id": "7b5af9de-c9c9-4d80-b449-9c1d19ca2470",
+      "name": "Select Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1408,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": " const {task,paths,required,skip}=$('Select Context').first().json;\n const {files,total}=$input.first().json;\n const index=new Map(files.map(f=>[f.path,f.content.trim()]));\n const missing=paths.filter(p=>!index.has(p));\n const empty=paths.filter(p=>index.has(p)&&!index.get(p));\n const invalid=required.filter(p=>!index.get(p));\n if(invalid.length) throw new Error('File bắt buộc bị thiếu hoặc trống — '+invalid.join(', '));\n const selectedFiles=paths.filter(p=>index.get(p));\n // Bỏ các mục \"## ...\" có tên trong skip, giữ mọi phần khác.\n const trim=p=>index.get(p).split(/\\r?\\n(?=## )/).filter(s=>!(skip[p]??[]).includes(s.split(/\\r?\\n/)[0].replace(/^## /,'').trim())).join('\\n').trim();\n const context=selectedFiles.map(p=>'## '+p+'\\n\\n'+trim(p)).join('\\n\\n---\\n\\n');\n const request={...$('Select Context').first().json.request};\n return [{json:{...request,task,selectedFiles,missing,empty,totalRead:total,contextLength:context.length,context}}];"
+      },
+      "id": "71742af8-0692-4e3a-8f61-1486f2c6090e",
+      "name": "Return Context",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2192,
+        544
+      ]
+    },
+    {
+      "parameters": {
+        "fileSelector": "/home/node/.n8n-files/AngwayAI/**/*.md",
+        "options": {}
+      },
+      "id": "63947df9-1a05-41a0-9d4c-128196dfcc97",
+      "name": "Đọc các file Markdown1",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1664,
+        544
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "jsCode": "const items=$input.all();\nconst files=[];\nfor (let i=0;i<items.length;i++){\n const meta=items[i].binary?.data;\n if(!meta?.fileName) throw new Error('Không tìm thấy file .md. Kiểm tra Docker volume và File(s) Selector.');\n const dir=meta.directory ?? items[i].json.directory;\n if(!dir) throw new Error('Thiếu thông tin thư mục cho '+meta.fileName);\n const path=(dir.replace(/\\/$/,'')+'/'+meta.fileName).replace('/home/node/.n8n-files/AngwayAI/','');\n const buffer=await this.helpers.getBinaryDataBuffer(i,'data');\n const content=buffer.toString('utf8').replace(/^\\uFEFF/,'');\n files.push({path,content});\n}\nfiles.sort((a,b)=>a.path.localeCompare(b.path));\nreturn [{json:{total:files.length,emptyFiles:files.filter(f=>!f.content.trim()).map(f=>f.path),files}}];"
+      },
+      "id": "05bcb36e-0521-4459-af88-befda67fd91e",
+      "name": "Gom nội dung UTF-",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1920,
+        544
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        880,
+        400
+      ],
+      "id": "30e9064b-8ef2-4e06-8360-a8592c0a24ee",
+      "name": "When clicking ‘Execute workflow’"
+    }
+  ],
+  "connections": {
+    "Task Configuration": {
+      "main": [
+        [
+          {
+            "node": "Select Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận từ workflow cha": {
+      "main": [
+        [
+          {
+            "node": "Select Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Select Context": {
+      "main": [
+        [
+          {
+            "node": "Đọc các file Markdown1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc các file Markdown1": {
+      "main": [
+        [
+          {
+            "node": "Gom nội dung UTF-",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gom nội dung UTF-": {
+      "main": [
+        [
+          {
+            "node": "Return Context",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Task Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "meta": null,
+  "parentFolder": {
+    "id": "wr9UTpSvAZmkzo3y"
+  }
+}

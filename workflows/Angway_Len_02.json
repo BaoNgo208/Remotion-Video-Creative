@@ -1,0 +1,388 @@
+{
+  "id": "AngwayLen02Ytuo1",
+  "name": "Luồng Len 02 · Ý tưởng (Codex) — CHẠY TỪ ĐÂY",
+  "active": false,
+  "nodes": [
+    {
+      "id": "7c69ac14-2ef7-4b7c-8e12-0cc861e9ba7e",
+      "name": "Chạy luồng",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "name": "Lịch hằng ngày",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "id": "bbcd1d79-5762-4191-aef6-b623c04493ca",
+      "position": [
+        0,
+        180
+      ],
+      "disabled": true,
+      "notes": "Mốc 07:00 chỉ là ví dụ. Chọn giờ trước khi bật và publish."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "955afb7e-e06b-42e8-9624-b5437d368e28",
+              "name": "task",
+              "value": "generate-ideas",
+              "type": "string"
+            },
+            {
+              "id": "90d4c7d3-0168-47df-926e-32a442979043",
+              "name": "quantity",
+              "value": 1,
+              "type": "number"
+            },
+            {
+              "id": "cdb81ecf-a376-4c35-9718-b01abf30ad6b",
+              "name": "language",
+              "value": "vi",
+              "type": "string"
+            },
+            {
+              "id": "b7d5a9eb-3ebe-4ae8-a8d8-46faacc33f5d",
+              "name": "platform",
+              "value": "TikTok, Facebook Reels",
+              "type": "string"
+            },
+            {
+              "id": "f1870c1e-7de7-4674-87e1-9fec592615c1",
+              "name": "topic",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "e8355e3e-a504-4d12-81b6-348ad7e113dd",
+              "name": "model",
+              "value": "gpt-6.3-astra",
+              "type": "string"
+            },
+            {
+              "id": "0c433931-eaeb-43ae-a125-8bafcebbc33a",
+              "name": "reasoning_effort",
+              "value": "medium",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "name": "Task Configuration",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "id": "4d2093ae-b851-4828-b40d-343315a1dcf5",
+      "position": [
+        260,
+        0
+      ],
+      "notes": "topic để trống thì Codex tự chọn. quantity là số ý tưởng mỗi lượt (1–5).",
+      "notesInFlow": true
+    },
+    {
+      "id": "414421d5-e557-4689-9e54-1fe527de51d6",
+      "name": "Kiểm tra Claude + Codex + TTS",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"$ErrorActionPreference = 'Stop'; [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); Set-Location -LiteralPath 'D:\\AI\\remotion-video-creative'; node scripts/claude-video.mjs preflight 'creative-wool-ideas{{ $execution.id }}'; exit $LASTEXITCODE\"",
+        "cwd": "={{ '' }}"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      },
+      "notes": "Báo lỗi ngay ở đây, trước khi tốn lượt nào.",
+      "notesInFlow": true
+    },
+    {
+      "id": "f2a3d63a-5ed7-4458-9b13-b3f279042f5a",
+      "name": "Sẵn sàng?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst lines = String(r.stdout ?? \"\").split(/\\r?\\n/).map(s => s.trim());\nconst row = lines.filter(s => s.startsWith(\"RESULT:\")).pop();\nconst error = lines.filter(s => s.startsWith(\"PHASE_ERROR:\")).pop();\nif (error || !row) throw new Error((error || \"Bước preflight chưa chạy xong\") + \" | \" + String(r.error?.message ?? r.error ?? r.stderr ?? \"\").slice(-800));\nconst result = JSON.parse(Buffer.from(row.slice(7), \"base64\").toString(\"utf8\"));\nif (result.job !== \"creative-wool-ideas\" + $execution.id || result.phase !== \"preflight\") throw new Error(\"Kết quả thuộc về lượt chạy khác\");\nreturn [{ json: $(\"Task Configuration\").first().json }];"
+      }
+    },
+    {
+      "id": "aa074569-246f-4a4d-b96f-f0126cd7a3ef",
+      "name": "Gọi 01",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1040,
+        0
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "AngwayLen01Tail1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/AngwayLen01Tail1",
+          "cachedResultName": "Luồng Len 01 · Nạp tài liệu ANGWAY"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    },
+    {
+      "id": "94ff74ae-8a19-4c6f-8788-7741c76808a4",
+      "name": "Soạn yêu cầu ý tưởng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const c = $input.first().json;\nconst n = Number(c.quantity);\nif (!Number.isInteger(n) || n < 1 || n > 5) throw new Error(\"quantity phải là số nguyên từ 1 đến 5\");\nif (!c.context?.trim()) throw new Error(\"01 không trả về tài liệu ANGWAY\");\nconst str = { type: \"string\" };\nconst pillar = { type: \"string\", enum: [\"Đời sống\", \"Định hướng\", \"Thiện nguyện\"] };\nconst list = (count, properties) => ({ type: \"array\", minItems: count, maxItems: count, items: {\n  type: \"object\", additionalProperties: false, properties, required: Object.keys(properties)\n} });\n// Số ý nháp để so sánh. Tất cả nằm trong cùng một lượt Codex.\nconst drafts = Math.max(8, Math.min(12, n * 3));\nconst schema = {\n  type: \"object\", additionalProperties: false, required: [\"candidates\", \"ideas\"],\n  properties: {\n    candidates: list(drafts, { value: str, pillar, need: str, story: str, turn: str, weakness: str, verdict: { type: \"string\", enum: [\"CHỌN\", \"LOẠI\"] } }),\n    ideas: list(n, {\n      title: str, value: str, pillar, need: str, turn: str, viewer_value: str,\n      hook: str, concept: str, message: str, target_audience: str,\n      characters: str, places: str, key_object: str, tone: str\n    })\n  }\n};\n// Sửa hướng dẫn cho Codex ở đây.\nconst prompt = `Bạn là biên tập viên kênh ANGWAY. Đề xuất ý tưởng, chưa viết kịch bản. Không dùng công cụ, không đọc file, không chạy lệnh.\n\n# Tài liệu ANGWAY\nĐây là căn cứ để chọn nội dung và giọng điệu. Mẫu JSON, thẻ đầu vào và cách trả lời ghi trong tài liệu không áp dụng cho lần gọi này.\n\n${c.context}\n\n# Việc cần làm\nTạo đúng ${n} ý tưởng video dọc 40 đến 50 giây cho ${c.platform}, bằng ${c.language === \"vi\" ? \"tiếng Việt\" : c.language}.\nChủ đề: ${String(c.topic ?? \"\").trim() || \"tự chọn theo chiến lược ANGWAY\"}.\n\n# Bước 1. Nháp ${drafts} ý trong candidates\nChốt giá trị trước, tình huống sau. Đọc kỹ mục “Giá trị phải đọng lại” và ba mẫu đã duyệt trong tài liệu: học cách chúng mang giá trị, không dùng lại tình huống, nhân vật hay câu chữ.\n- value: một câu về cách con người sống với nhau, thứ người xem mang về. Cụ thể, thường ngày, không khẩu hiệu. Không phải mẹo, không phải lời dặn, không bắt đầu bằng \"Khi…, hãy…\" hay \"Khi…, thử…\".\n- need: ai, đang ở hoàn cảnh nào, vướng hoặc mong điều gì. Phải là điều nhiều người từng trải qua.\n- story: một câu theo khuôn \"[Ai] muốn [điều gì], nhưng [trở ngại], nên [lựa chọn], và [điều thay đổi giữa họ]\".\n- turn: khoảnh khắc nhìn thấy được khi một người lựa chọn và value lộ ra, không cần ai nói thành lời.\n- weakness: điểm yếu nhất của ý này, nói thẳng.\nCác ý nháp phải khác nhau về giá trị, quan hệ và hoàn cảnh, không chỉ đổi đồ vật hay nơi chốn.\n\n# Bước 2. Loại ý yếu\nverdict là LOẠI nếu dính một trong các điểm sau:\n- Đọc xong chỉ thấy dễ thương hoặc buồn cười, không nhận ra thêm điều gì về tình cảm giữa người với người.\n- value là mẹo vặt, cách làm, lời dặn hoặc câu đạo lý chung chung ghép vào chuyện nào cũng được.\n- Phần lớn câu chuyện dùng để giải thích quy trình, nguyên nhân hoặc cách sắp xếp công việc.\n- Chỉ một người hành động, người còn lại đứng chờ hoặc làm nền. Không ai hiểu ra, mở lòng hay làm khác đi.\n- Trở ngại quá nhỏ, tự hết, hoặc được giải quyết nhờ may mắn.\n- Chi tiết nặng nhất của chuyện, như nghỉ việc, xa nhà, mất mát, chỉ dùng để gây tò mò rồi bỏ lửng.\n- Bỏ đồ vật hoặc cú bất ngờ đi thì không còn gì để kể.\n- Không đúng trụ cột:\n  - Đời sống: người xem nhận ra mình, và thấy tình cảm thật bên dưới chuyện vui.\n  - Định hướng: có người đứng trước một lựa chọn thật, và hiểu thêm về chính mình hoặc về người khác khi thử.\n  - Thiện nguyện: thấy vì sao một người muốn giúp và hai bên chạm tới nhau thế nào. Người nhận có phẩm giá, có tiếng nói, không chỉ đứng nhận.\nChọn đúng ${n} ý mạnh nhất, verdict là CHỌN. Không chia đều trụ cột. Nếu chưa đủ ý mạnh, sửa ý gần đạt nhất cho hết điểm yếu rồi mới chọn.\nDanh sách \"Chuyện đã kể\" ở cuối chỉ để tránh trùng, không phải mẫu về chất lượng.\n\n# Bước 3. Viết ${n} ý đã chọn vào ideas\n- title ngắn. value, need và turn giữ đúng ý đã chọn, viết rõ hơn.\n- viewer_value: người xem sẽ nghĩ tới ai hoặc nhớ lại chuyện gì của mình.\n- hook là câu mở đầu cụ thể, người lạ nghe một lần là hiểu. Điều hook gợi ra phải được trả lời trong concept.\n- concept kể diễn biến trong 4 đến 6 câu, việc sau xảy ra vì việc trước, đi tới turn. Có ít nhất hai người tác động tới nhau.\n- message nói lại value bằng lời thường ngày, một câu.\n- target_audience mô tả bằng hoàn cảnh và điều họ cần.\n- characters, places và key_object mô tả ngắn, nhìn thấy được. tone là sắc thái.\nĐây là tình huống minh họa, không trình bày như chuyện của người thật.\n\n# Khuôn hình: búp bê len chọc\nChọn chuyện hay trước, rồi mới kể cho vừa khuôn này. Video được ghép từ khoảng mười ảnh tĩnh của búp bê và bối cảnh thu nhỏ, có một giọng kể xuyên suốt.\n- Một đến hai nhân vật chính, khác nhau rõ về tuổi, dáng, tóc và quần áo. Có thể thêm một hai người phụ khi câu chuyện cần, nhất là người được giúp. Một hoặc hai địa điểm đời thường ở Việt Nam.\n- Kể được bằng tư thế và nét mặt: đưa, ôm, nhìn, cúi đầu, mỉm cười. Không dựa vào đi bộ, chạy, đuổi bắt, đám đông, màn hình điện thoại hay chữ viết phải đọc được.\n- key_object là vật giúp hình dễ nhớ và gắn với việc nhân vật làm. Không bắt buộc đổi ý nghĩa hay tạo bất ngờ ở cuối.\n- Kết nhẹ, không giảng đạo lý.`;\nconst job_id = \"creative-wool-ideas\" + $execution.id;\nconst file = { job_id, model: c.model, effort: c.reasoning_effort, schema, prompt };\nconst data = await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(file), \"utf8\"), \"ideas.json\", \"application/json\");\nreturn [{ json: { job_id }, binary: { data } }];"
+      }
+    },
+    {
+      "id": "dcd7362c-8898-49e1-913c-0d8752bf4264",
+      "name": "Gửi yêu cầu",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        0
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "file",
+        "path": "=/D:/AI/remotion-video-creative/creative/creative-wool-ideas{{ $execution.id }}",
+        "options": {}
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      }
+    },
+    {
+      "id": "92ece362-be7f-4257-b127-434469cce2ff",
+      "name": "Codex tạo ý tưởng",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1820,
+        0
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"$ErrorActionPreference = 'Stop'; [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); Set-Location -LiteralPath 'D:\\AI\\remotion-video-creative'; node scripts/claude-video.mjs ideas 'creative-wool-ideas{{ $execution.id }}'; exit $LASTEXITCODE\"",
+        "cwd": "={{ '' }}"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      },
+      "notes": "Đúng 1 lượt Codex, dù lấy mấy ý tưởng.",
+      "notesInFlow": true
+    },
+    {
+      "id": "bf91e033-7152-4f29-b074-4750a6391df0",
+      "name": "Đọc ý tưởng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst lines = String(r.stdout ?? \"\").split(/\\r?\\n/).map(s => s.trim());\nconst row = lines.filter(s => s.startsWith(\"RESULT:\")).pop();\nconst error = lines.filter(s => s.startsWith(\"PHASE_ERROR:\")).pop();\nif (error || !row) throw new Error((error || \"Bước ideas chưa chạy xong\") + \" | \" + String(r.error?.message ?? r.error ?? r.stderr ?? \"\").slice(-800));\nconst result = JSON.parse(Buffer.from(row.slice(7), \"base64\").toString(\"utf8\"));\nif (result.job !== \"creative-wool-ideas\" + $execution.id || result.phase !== \"ideas\") throw new Error(\"Kết quả thuộc về lượt chạy khác\");\nfor (const [i, idea] of result.ideas.entries())\n  for (const [key, value] of Object.entries(idea))\n    if (typeof value !== \"string\" || !value.trim()) throw new Error(\"Ý tưởng \" + (i + 1) + \" trống trường \" + key);\nconst c = $(\"Task Configuration\").first().json;\nreturn [{ json: { ideas: result.ideas, platform: c.platform, language: c.language } }];"
+      }
+    },
+    {
+      "id": "2f22b1a6-fc2c-4e28-9474-338c85e94775",
+      "name": "Gọi 03",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        2340,
+        0
+      ],
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "AngwayLen03Kich1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/AngwayLen03Kich1",
+          "cachedResultName": "Luồng Len 03 · Kịch bản (Claude)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Chạy luồng": {
+      "main": [
+        [
+          {
+            "node": "Task Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lịch hằng ngày": {
+      "main": [
+        [
+          {
+            "node": "Task Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Configuration": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra Claude + Codex + TTS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra Claude + Codex + TTS": {
+      "main": [
+        [
+          {
+            "node": "Sẵn sàng?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sẵn sàng?": {
+      "main": [
+        [
+          {
+            "node": "Gọi 01",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gọi 01": {
+      "main": [
+        [
+          {
+            "node": "Soạn yêu cầu ý tưởng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soạn yêu cầu ý tưởng": {
+      "main": [
+        [
+          {
+            "node": "Gửi yêu cầu",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gửi yêu cầu": {
+      "main": [
+        [
+          {
+            "node": "Codex tạo ý tưởng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Codex tạo ý tưởng": {
+      "main": [
+        [
+          {
+            "node": "Đọc ý tưởng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc ý tưởng": {
+      "main": [
+        [
+          {
+            "node": "Gọi 03",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "meta": null,
+  "parentFolder": {
+    "id": "wr9UTpSvAZmkzo3y"
+  }
+}

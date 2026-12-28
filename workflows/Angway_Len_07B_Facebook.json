@@ -1,0 +1,673 @@
+{
+  "id": "AngwayLen07Face1",
+  "name": "Luồng Len 07B · Facebook (Reel)",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7d1c0001-0000-4000-8000-000000000001",
+      "name": "Chạy đăng thử",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "job_id",
+              "value": "creative-wool-441-1",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "caption",
+              "value": "Phòng con, mẹ ngồi thử đi\n\nCó khi mình cứ sợ mất chỗ của mình trong nhà, mà không thấy mẹ đã chịu chật bấy lâu để giữ chỗ ấy cho mình.\n\n#angway #gocnhin",
+              "type": "string"
+            },
+            {
+              "id": "f3",
+              "name": "che_do",
+              "value": "nhap",
+              "type": "string"
+            },
+            {
+              "id": "f4",
+              "name": "nhan_ai",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000002",
+      "name": "Cấu hình đăng",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000003",
+      "name": "Nhận từ 07",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        224,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const PAGE_ID = '714912078381994';\nconst x = $input.first().json;\nconst job_id = String(x.job_id ?? '').trim();\nconst caption = String(x.caption ?? '').trim();\nconst che_do = String(x.che_do ?? '').trim();\nif (!/^[A-Za-z0-9_-]+$/.test(job_id)) throw new Error('job_id không hợp lệ. Ví dụ: creative-wool-441-1');\nif (!['nhap', 'dang_thang'].includes(che_do)) throw new Error('che_do chỉ nhận nhap hoặc dang_thang');\nif (!caption) throw new Error('Chưa có caption');\nreturn [{ json: { page_id: PAGE_ID, job_id, caption, che_do, nhan_ai: x.nhan_ai !== false, file: '/D:/AI/remotion-video-creative/out/' + job_id + '.mp4' } }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000004",
+      "name": "Kiểm tra cấu hình",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://graph.facebook.com/v27.0/me?fields=id,name",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000005",
+      "name": "Facebook · Kiểm tra Trang",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        672,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "xhkFTmfQwePhsByX",
+          "name": "Facebook Page Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {}, e = b.error ?? b.debug_info;\n  if (c >= 200 && c < 300 && !e) return b;\n  const goi_y = e?.code === 190 ? ' | Token sai hoặc đã hết hiệu lực, lấy lại token của Trang'\n    : [10, 200].includes(e?.code) ? ' | Token thiếu quyền, cần pages_manage_posts' : '';\n  throw new Error(step + ' | HTTP ' + (c ?? 'không tới được Facebook') + ' | ' + String(e?.error_user_msg ?? e?.message ?? JSON.stringify(e ?? r.error ?? b)).slice(0, 600) + goi_y);\n};\nconst t = need($input.first().json, 'Kiểm tra Trang');\nconst c = $('Kiểm tra cấu hình').first().json;\nif (String(t.id) !== c.page_id) throw new Error('Token không phải của Trang Angway mà của: ' + t.name + '. Hãy dán token của Trang, không phải token người dùng.');\nreturn [{ json: { trang: t.name } }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000006",
+      "name": "Đúng Trang?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=powershell.exe -NoProfile -NonInteractive -Command \"(Get-Item -LiteralPath 'D:/AI/remotion-video-creative/out/{{ $('Kiểm tra cấu hình').first().json.job_id }}.mp4' -ErrorAction Stop).Length\"",
+        "cwd": "={{ '' }}"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000007",
+      "name": "Đo file video",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        0
+      ],
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst bytes = Number(String(r.stdout ?? '').trim());\nif (!Number.isInteger(bytes) || bytes <= 0) throw new Error('Không tìm thấy video ' + $('Kiểm tra cấu hình').first().json.job_id + '.mp4 trong thư mục out');\nreturn [{ json: { bytes } }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000008",
+      "name": "Đọc dung lượng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "file",
+        "operation": "download",
+        "path": "={{ $('Kiểm tra cấu hình').first().json.file }}",
+        "binaryPropertyName": "video",
+        "options": {
+          "fileName": "={{ $('Kiểm tra cấu hình').first().json.job_id }}.mp4"
+        }
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000009",
+      "name": "Lấy video gốc",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        0
+      ],
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v27.0/714912078381994/video_reels",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ upload_phase: 'start' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000010",
+      "name": "Facebook · Mở phiên tải",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1792,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "xhkFTmfQwePhsByX",
+          "name": "Facebook Page Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {}, e = b.error ?? b.debug_info;\n  if (c >= 200 && c < 300 && !e) return b;\n  const goi_y = e?.code === 190 ? ' | Token sai hoặc đã hết hiệu lực, lấy lại token của Trang'\n    : [10, 200].includes(e?.code) ? ' | Token thiếu quyền, cần pages_manage_posts' : '';\n  throw new Error(step + ' | HTTP ' + (c ?? 'không tới được Facebook') + ' | ' + String(e?.error_user_msg ?? e?.message ?? JSON.stringify(e ?? r.error ?? b)).slice(0, 600) + goi_y);\n};\nconst b = need($input.first().json, 'Mở phiên tải');\nif (!b.video_id || !/^https:\\/\\/rupload\\.facebook\\.com\\//.test(b.upload_url ?? '')) throw new Error('Facebook không trả về chỗ tải lên');\nreturn [{ json: { video_id: String(b.video_id), upload_url: b.upload_url }, binary: $('Lấy video gốc').first().binary }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000011",
+      "name": "Đọc phiên tải",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2016,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $json.upload_url }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "offset",
+              "value": "0"
+            },
+            {
+              "name": "file_size",
+              "value": "={{ String($('Đọc dung lượng').first().json.bytes) }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "video",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 600000
+        }
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000012",
+      "name": "Tải video lên",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "xhkFTmfQwePhsByX",
+          "name": "Facebook Page Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {}, e = b.error ?? b.debug_info;\n  if (c >= 200 && c < 300 && !e) return b;\n  const goi_y = e?.code === 190 ? ' | Token sai hoặc đã hết hiệu lực, lấy lại token của Trang'\n    : [10, 200].includes(e?.code) ? ' | Token thiếu quyền, cần pages_manage_posts' : '';\n  throw new Error(step + ' | HTTP ' + (c ?? 'không tới được Facebook') + ' | ' + String(e?.error_user_msg ?? e?.message ?? JSON.stringify(e ?? r.error ?? b)).slice(0, 600) + goi_y);\n};\nconst u = need($input.first().json, 'Tải video lên');\nif (u.success !== true) throw new Error('Facebook chưa nhận đủ video: ' + JSON.stringify(u).slice(0, 300));\nconst c = $('Kiểm tra cấu hình').first().json;\nreturn [{ json: { bai: {\n  upload_phase: 'finish',\n  video_id: $('Đọc phiên tải').first().json.video_id,\n  video_state: c.che_do === 'dang_thang' ? 'PUBLISHED' : 'DRAFT',\n  description: c.caption,\n  is_ai_generated: c.nhan_ai,\n} } }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000013",
+      "name": "Soạn bài đăng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2464,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://graph.facebook.com/v27.0/714912078381994/video_reels",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.bai) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000014",
+      "name": "Facebook · Gửi bài",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2688,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "xhkFTmfQwePhsByX",
+          "name": "Facebook Page Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {}, e = b.error ?? b.debug_info;\n  if (c >= 200 && c < 300 && !e) return b;\n  const goi_y = e?.code === 190 ? ' | Token sai hoặc đã hết hiệu lực, lấy lại token của Trang'\n    : [10, 200].includes(e?.code) ? ' | Token thiếu quyền, cần pages_manage_posts' : '';\n  throw new Error(step + ' | HTTP ' + (c ?? 'không tới được Facebook') + ' | ' + String(e?.error_user_msg ?? e?.message ?? JSON.stringify(e ?? r.error ?? b)).slice(0, 600) + goi_y);\n};\nconst b = need($input.first().json, 'Gửi bài');\nif (b.success !== true) throw new Error('Facebook không nhận bài: ' + JSON.stringify(b).slice(0, 300));\nreturn [{ json: { video_id: $('Đọc phiên tải').first().json.video_id } }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000015",
+      "name": "Đã nhận bài",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2912,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000016",
+      "name": "Chờ 20 giây",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3136,
+        0
+      ],
+      "webhookId": "7d1c0001-0000-4000-8000-0000000000ff"
+    },
+    {
+      "parameters": {
+        "url": "=https://graph.facebook.com/v27.0/{{ $('Đã nhận bài').first().json.video_id }}?fields=status,permalink_url",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000017",
+      "name": "Facebook · Xem trạng thái",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3360,
+        0
+      ],
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "xhkFTmfQwePhsByX",
+          "name": "Facebook Page Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Bài đã gửi rồi: lỗi khi xem trạng thái chỉ chờ xem lại, không báo là đăng hỏng.\nconst r = $input.first().json;\nconst b = r.body ?? {};\nconst s = b.status ?? {};\nconst c = $('Kiểm tra cấu hình').first().json;\nconst nhap = c.che_do === 'nhap';\nconst phase = [s.uploading_phase, s.processing_phase, s.publishing_phase].filter(Boolean);\nconst hong = ['error', 'expired', 'upload_failed'].includes(s.video_status) || phase.some(p => p.status === 'error') || s.publishing_phase?.publish_status === 'error';\nconst xu_ly_xong = s.video_status === 'ready' || s.processing_phase?.status === 'complete';\nconst len = s.publishing_phase?.publish_status === 'published' && s.publishing_phase?.status === 'complete';\nconst xong = !hong && (nhap ? xu_ly_xong : len);\nlet ket_qua = 'CHƯA XONG SAU 10 PHÚT, xem tiếp trong Meta Business Suite. Đừng chạy lại ngay để khỏi đăng trùng.';\nif (hong) ket_qua = 'GỬI KHÔNG THÀNH CÔNG';\nelse if (xong) ket_qua = nhap ? 'ĐÃ VÀO BẢN NHÁP FACEBOOK' : 'ĐÃ ĐĂNG LÊN TRANG';\nconst loi = phase.flatMap(p => [p.error, ...(p.errors ?? [])]).filter(Boolean).map(e => e.message ?? JSON.stringify(e)).join(' | ');\nconst p = b.permalink_url;\nreturn [{ json: {\n  dung: hong || xong || $runIndex + 1 >= 30,\n  ket_qua,\n  trang: $('Đúng Trang?').first().json.trang,\n  video: c.job_id,\n  trang_thai: s.video_status ?? null,\n  link: p ? (p.startsWith('http') ? p : 'https://www.facebook.com' + p) : null,\n  loi: hong ? (loi || 'Facebook không nói rõ lý do') : (b.error?.message ?? null),\n  viec_tiep_theo: !xong ? null : nhap ? 'Mở Meta Business Suite > Nội dung > Bản nháp để xem.' : 'Mở link bằng cửa sổ ẩn danh. Không xem được thì app Meta còn ở chế độ Development.',\n  post_id: $('Đã nhận bài').first().json.video_id,\n} }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000018",
+      "name": "Đọc trạng thái",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3584,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "d1",
+              "leftValue": "={{ $json.dung }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000019",
+      "name": "Xong chưa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3808,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { dung, ...ket } = $input.first().json;\nreturn [{ json: ket }];"
+      },
+      "id": "7d1c0001-0000-4000-8000-000000000020",
+      "name": "Kết quả",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4032,
+        -80
+      ]
+    }
+  ],
+  "connections": {
+    "Chạy đăng thử": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình đăng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình đăng": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra cấu hình": {
+      "main": [
+        [
+          {
+            "node": "Facebook · Kiểm tra Trang",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook · Kiểm tra Trang": {
+      "main": [
+        [
+          {
+            "node": "Đúng Trang?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đúng Trang?": {
+      "main": [
+        [
+          {
+            "node": "Đo file video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đo file video": {
+      "main": [
+        [
+          {
+            "node": "Đọc dung lượng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc dung lượng": {
+      "main": [
+        [
+          {
+            "node": "Lấy video gốc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy video gốc": {
+      "main": [
+        [
+          {
+            "node": "Facebook · Mở phiên tải",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook · Mở phiên tải": {
+      "main": [
+        [
+          {
+            "node": "Đọc phiên tải",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc phiên tải": {
+      "main": [
+        [
+          {
+            "node": "Tải video lên",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tải video lên": {
+      "main": [
+        [
+          {
+            "node": "Soạn bài đăng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soạn bài đăng": {
+      "main": [
+        [
+          {
+            "node": "Facebook · Gửi bài",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook · Gửi bài": {
+      "main": [
+        [
+          {
+            "node": "Đã nhận bài",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đã nhận bài": {
+      "main": [
+        [
+          {
+            "node": "Chờ 20 giây",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chờ 20 giây": {
+      "main": [
+        [
+          {
+            "node": "Facebook · Xem trạng thái",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Facebook · Xem trạng thái": {
+      "main": [
+        [
+          {
+            "node": "Đọc trạng thái",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc trạng thái": {
+      "main": [
+        [
+          {
+            "node": "Xong chưa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xong chưa?": {
+      "main": [
+        [
+          {
+            "node": "Kết quả",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chờ 20 giây",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận từ 07": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
