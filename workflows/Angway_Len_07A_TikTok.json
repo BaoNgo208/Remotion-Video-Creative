@@ -1,0 +1,736 @@
+{
+  "id": "AngwayLen07Dang1",
+  "name": "Luồng Len 07A · TikTok (Zernio)",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7b1c0001-0000-4000-8000-000000000001",
+      "name": "Chạy đăng thử",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1",
+              "name": "job_id",
+              "value": "creative-wool-399-2",
+              "type": "string"
+            },
+            {
+              "id": "c2",
+              "name": "caption",
+              "value": "Con vẽ con gì vậy chú? 🐰\nKhi đưa ai xem thứ mình làm, bạn sẽ hỏi họ câu gì?\n\n#angway #gocnhin #hocgopy",
+              "type": "string"
+            },
+            {
+              "id": "c3",
+              "name": "che_do",
+              "value": "inbox",
+              "type": "string"
+            },
+            {
+              "id": "c4",
+              "name": "nhan_ai",
+              "value": true,
+              "type": "boolean"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000002",
+      "name": "Cấu hình đăng",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        224,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "che_do: inbox (chỉ mình bạn thấy) hoặc dang_thang (CÔNG KHAI NGAY). job_id là tên file trong out, bỏ đuôi .mp4."
+    },
+    {
+      "parameters": {
+        "jsCode": "const x = $input.first().json;\nconst job_id = String(x.job_id ?? '').trim();\nconst caption = String(x.caption ?? '').trim();\nconst che_do = String(x.che_do ?? '').trim();\nif (!/^[A-Za-z0-9_-]+$/.test(job_id)) throw new Error('job_id không hợp lệ. Ví dụ: creative-wool-399-2');\nif (!['inbox', 'dang_thang'].includes(che_do)) throw new Error('che_do chỉ nhận inbox hoặc dang_thang');\nif (!caption) throw new Error('Chưa có caption');\nif (caption.length > 2200) throw new Error('Caption dài quá 2200 ký tự');\nreturn [{ json: { job_id, caption, che_do, nhan_ai: x.nhan_ai !== false, file: '/D:/AI/remotion-video-creative/out/' + job_id + '.mp4' } }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000003",
+      "name": "Kiểm tra cấu hình",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.zernio.com/v2/accounts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000004",
+      "name": "Zernio · Lấy tài khoản",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        656,
+        0
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "BWLaOBBz2uQ3x5oy",
+          "name": "Zernio Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {};\n  if (c >= 200 && c < 300) return b;\n  throw new Error(step + ' | HTTP ' + (c ?? '?') + ' | ' + (b.error?.message ?? JSON.stringify(b.error ?? b)).slice(0, 600));\n};\nconst b = need($input.first().json, 'Lấy tài khoản');\nconst list = [b, b.data, b.accounts, b.items].find(Array.isArray) ?? [];\nconst tiktok = list.filter(a => a.platform === 'tiktok' && a.status === 'connected');\nif (tiktok.length !== 1) throw new Error('Cần đúng 1 tài khoản TikTok đang kết nối, hiện có ' + tiktok.length);\nreturn [{ json: { account_id: tiktok[0].id ?? tiktok[0]._id, ten: tiktok[0].username ?? tiktok[0].displayName } }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000005",
+      "name": "Chọn TikTok",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.zernio.com/v2/media/uploads",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "=angway-{{ $execution.id }}-upload"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ filename: $('Kiểm tra cấu hình').first().json.job_id + '.mp4', contentType: 'video/mp4' }) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000006",
+      "name": "Zernio · Xin chỗ tải lên",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1104,
+        0
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "BWLaOBBz2uQ3x5oy",
+          "name": "Zernio Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {};\n  if (c >= 200 && c < 300) return b;\n  throw new Error(step + ' | HTTP ' + (c ?? '?') + ' | ' + (b.error?.message ?? JSON.stringify(b.error ?? b)).slice(0, 600));\n};\nconst b = need($input.first().json, 'Xin chỗ tải lên');\nif (!b.id || !/^https:\\/\\//.test(b.uploadUrl ?? '')) throw new Error('Zernio không trả về chỗ tải lên');\nreturn [{ json: { upload_id: b.id, upload_url: b.uploadUrl } }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000007",
+      "name": "Đọc chỗ tải lên",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1328,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "file",
+        "operation": "download",
+        "path": "={{ $('Kiểm tra cấu hình').first().json.file }}",
+        "binaryPropertyName": "video",
+        "options": {
+          "fileName": "={{ $('Kiểm tra cấu hình').first().json.job_id }}.mp4"
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000008",
+      "name": "Lấy video gốc",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1536,
+        0
+      ],
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "PUT",
+        "url": "={{ $('Đọc chỗ tải lên').first().json.upload_url }}",
+        "sendBody": true,
+        "contentType": "binaryData",
+        "inputDataFieldName": "video",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "responseFormat": "text"
+            }
+          },
+          "timeout": 600000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000009",
+      "name": "Tải video lên",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1760,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "Không gắn API key ở bước này."
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.zernio.com/v2/media/uploads/{{ $('Đọc chỗ tải lên').first().json.upload_id }}/complete",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000010",
+      "name": "Zernio · Xác nhận tải lên",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1984,
+        0
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "BWLaOBBz2uQ3x5oy",
+          "name": "Zernio Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {};\n  if (c >= 200 && c < 300) return b;\n  throw new Error(step + ' | HTTP ' + (c ?? '?') + ' | ' + (b.error?.message ?? JSON.stringify(b.error ?? b)).slice(0, 600));\n};\nconst m = need($input.first().json, 'Xác nhận tải lên');\nif (!m.url) throw new Error('Zernio không trả về link video');\nconst c = $('Kiểm tra cấu hình').first().json;\nconst t = $('Chọn TikTok').first().json;\n// Bản nháp: TikTok bỏ qua caption và nhãn AI, phải thêm trong app.\nconst platformOptions = c.che_do === 'inbox'\n  ? { draft: true }\n  : { privacyLevel: 'PUBLIC_TO_EVERYONE', videoMadeWithAi: c.nhan_ai };\nreturn [{ json: { bai: {\n  content: c.caption,\n  mediaItems: [{ type: 'video', url: m.url }],\n  publishNow: true,\n  platforms: [{ platform: 'tiktok', accountId: t.account_id, platformOptions }],\n} } }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000011",
+      "name": "Soạn bài đăng",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2208,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.zernio.com/v2/posts/validations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.bai) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000012",
+      "name": "Zernio · Kiểm bài",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2416,
+        0
+      ],
+      "notesInFlow": true,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "BWLaOBBz2uQ3x5oy",
+          "name": "Zernio Angway"
+        }
+      },
+      "notes": "Chỉ kiểm tra, chưa đăng."
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {};\n  if (c >= 200 && c < 300) return b;\n  throw new Error(step + ' | HTTP ' + (c ?? '?') + ' | ' + (b.error?.message ?? JSON.stringify(b.error ?? b)).slice(0, 600));\n};\nconst v = need($input.first().json, 'Kiểm bài');\nif (v.valid !== true) throw new Error('Bài chưa hợp lệ: ' + (v.issues ?? []).map(i => i.message).join(' | '));\nreturn [{ json: { bai: $('Soạn bài đăng').first().json.bai, canh_bao: (v.issues ?? []).map(i => i.message) } }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000013",
+      "name": "Bài hợp lệ?",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2640,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.zernio.com/v2/posts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "=angway-{{ $execution.id }}-post"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.bai) }}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000014",
+      "name": "Zernio · Gửi lên TikTok",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2864,
+        0
+      ],
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "BWLaOBBz2uQ3x5oy",
+          "name": "Zernio Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {};\n  if (c >= 200 && c < 300) return b;\n  throw new Error(step + ' | HTTP ' + (c ?? '?') + ' | ' + (b.error?.message ?? JSON.stringify(b.error ?? b)).slice(0, 600));\n};\nconst p = need($input.first().json, 'Gửi lên TikTok');\nif (!p.id) throw new Error('Zernio không trả về mã bài');\nreturn [{ json: { post_id: p.id } }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000015",
+      "name": "Đã nhận bài",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3088,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "amount": 20
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000016",
+      "name": "Chờ 20 giây",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        3296,
+        0
+      ],
+      "webhookId": "7b1c0001-0000-4000-8000-0000000000ff"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.zernio.com/v2/posts/{{ $('Đã nhận bài').first().json.post_id }}",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          },
+          "timeout": 60000
+        }
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000017",
+      "name": "Zernio · Xem trạng thái",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        3520,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "BWLaOBBz2uQ3x5oy",
+          "name": "Zernio Angway"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const need = (r, step) => {\n  const c = r.statusCode, b = r.body ?? {};\n  if (c >= 200 && c < 300) return b;\n  throw new Error(step + ' | HTTP ' + (c ?? '?') + ' | ' + (b.error?.message ?? JSON.stringify(b.error ?? b)).slice(0, 600));\n};\nconst p = need($input.first().json, 'Xem trạng thái');\nconst leg = (p.platforms ?? []).find(x => x.platform === 'tiktok') ?? {};\nconst c = $('Kiểm tra cấu hình').first().json;\nconst lan = $runIndex + 1;\nconst xong = ['published', 'failed', 'cancelled'].includes(leg.status);\nconst inbox = c.che_do === 'inbox';\nlet ket_qua = 'CHƯA XONG SAU 10 PHÚT, xem tiếp trong Zernio. Đừng chạy lại ngay để khỏi gửi trùng.';\nif (leg.status === 'published') ket_qua = inbox ? 'ĐÃ VÀO INBOX TIKTOK' : 'ĐÃ ĐĂNG CÔNG KHAI';\nelse if (xong) ket_qua = 'GỬI KHÔNG THÀNH CÔNG';\nreturn [{ json: {\n  dung: xong || lan >= 30,\n  ket_qua,\n  tai_khoan: $('Chọn TikTok').first().json.ten,\n  video: c.job_id,\n  trang_thai: leg.status ?? p.status,\n  link: leg.platformPostUrl ?? null,\n  loi: leg.status === 'failed' ? (leg.error?.message ?? leg.error ?? leg.platformError ?? null) : null,\n  viec_tiep_theo: inbox && leg.status === 'published' ? 'Mở TikTok > Hộp thư > Thông báo hệ thống, dán caption, bật nhãn AI rồi bấm đăng.' : null,\n  caption: c.caption,\n  post_id: p.id,\n} }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000018",
+      "name": "Đọc trạng thái",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3744,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 1
+          },
+          "conditions": [
+            {
+              "id": "d1",
+              "leftValue": "={{ $json.dung }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000019",
+      "name": "Xong chưa?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        3968,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const { dung, ...ket } = $input.first().json;\nreturn [{ json: ket }];"
+      },
+      "id": "7b1c0001-0000-4000-8000-000000000020",
+      "name": "Kết quả",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        4176,
+        -80
+      ]
+    },
+    {
+      "id": "7b1c0001-0000-4000-8000-000000000100",
+      "name": "Nhận từ 07",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        220,
+        200
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    }
+  ],
+  "connections": {
+    "Chạy đăng thử": {
+      "main": [
+        [
+          {
+            "node": "Cấu hình đăng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cấu hình đăng": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra cấu hình": {
+      "main": [
+        [
+          {
+            "node": "Zernio · Lấy tài khoản",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zernio · Lấy tài khoản": {
+      "main": [
+        [
+          {
+            "node": "Chọn TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chọn TikTok": {
+      "main": [
+        [
+          {
+            "node": "Zernio · Xin chỗ tải lên",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zernio · Xin chỗ tải lên": {
+      "main": [
+        [
+          {
+            "node": "Đọc chỗ tải lên",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc chỗ tải lên": {
+      "main": [
+        [
+          {
+            "node": "Lấy video gốc",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy video gốc": {
+      "main": [
+        [
+          {
+            "node": "Tải video lên",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tải video lên": {
+      "main": [
+        [
+          {
+            "node": "Zernio · Xác nhận tải lên",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zernio · Xác nhận tải lên": {
+      "main": [
+        [
+          {
+            "node": "Soạn bài đăng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soạn bài đăng": {
+      "main": [
+        [
+          {
+            "node": "Zernio · Kiểm bài",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zernio · Kiểm bài": {
+      "main": [
+        [
+          {
+            "node": "Bài hợp lệ?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Bài hợp lệ?": {
+      "main": [
+        [
+          {
+            "node": "Zernio · Gửi lên TikTok",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zernio · Gửi lên TikTok": {
+      "main": [
+        [
+          {
+            "node": "Đã nhận bài",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đã nhận bài": {
+      "main": [
+        [
+          {
+            "node": "Chờ 20 giây",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chờ 20 giây": {
+      "main": [
+        [
+          {
+            "node": "Zernio · Xem trạng thái",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Zernio · Xem trạng thái": {
+      "main": [
+        [
+          {
+            "node": "Đọc trạng thái",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc trạng thái": {
+      "main": [
+        [
+          {
+            "node": "Xong chưa?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Xong chưa?": {
+      "main": [
+        [
+          {
+            "node": "Kết quả",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chờ 20 giây",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận từ 07": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra cấu hình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {}
+}

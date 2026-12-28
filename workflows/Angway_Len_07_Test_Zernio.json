@@ -1,0 +1,48 @@
+{
+  "id": "AngwayLen07Test1",
+  "name": "Luồng Len 07 · Kiểm tra kết nối Zernio",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "7a1c0001-0000-4000-8000-000000000001",
+      "name": "Chạy kiểm tra",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 0]
+    },
+    {
+      "parameters": {
+        "url": "https://api.zernio.com/v2/accounts",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "options": {
+          "timeout": 30000,
+          "response": { "response": { "fullResponse": true, "neverError": true, "responseFormat": "json" } }
+        }
+      },
+      "id": "7a1c0001-0000-4000-8000-000000000002",
+      "name": "Zernio · Lấy tài khoản",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [240, 0],
+      "onError": "continueRegularOutput",
+      "credentials": { "httpBearerAuth": { "id": "BWLaOBBz2uQ3x5oy", "name": "Zernio Angway" } }
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst code = r.statusCode;\nif (!code) {\n  return [{ json: { ket_qua: 'KHÔNG TỚI ĐƯỢC ZERNIO', goi_y: 'Kiểm tra mạng của n8n', chi_tiet: r.error ?? r } }];\n}\nconst body = r.body ?? {};\nif (code < 200 || code >= 300) {\n  const goi_y = code === 401 ? 'Key sai hoặc đã bị xóa. Dán lại key, không thêm chữ Bearer.'\n    : code === 403 ? 'Key thiếu quyền xem tài khoản (Accounts).'\n    : code === 429 ? 'Gọi quá nhanh, chờ một phút rồi thử lại.'\n    : 'Xem chi_tiet.';\n  return [{ json: { ket_qua: 'TỚI ĐƯỢC ZERNIO NHƯNG BỊ TỪ CHỐI', ma_http: code, goi_y, chi_tiet: body.error ?? body } }];\n}\nconst list = [body, body.data, body.accounts, body.items].find(Array.isArray);\nif (!list) {\n  return [{ json: { ket_qua: 'KẾT NỐI ĐƯỢC, CHƯA ĐỌC ĐƯỢC DANH SÁCH', ma_http: code, chi_tiet: body } }];\n}\nconst tai_khoan = list.map((a) => ({\n  nen_tang: a.platform,\n  ten: a.username ?? a.displayName ?? a.name,\n  account_id: a.id ?? a._id ?? a.accountId,\n  trang_thai: a.status,\n}));\nconst tiktok = tai_khoan.filter((a) => a.nen_tang === 'tiktok');\nreturn [{ json: {\n  ket_qua: tiktok.length ? 'KẾT NỐI ĐƯỢC, ĐÃ CÓ TIKTOK' : 'KẾT NỐI ĐƯỢC, CHƯA CÓ TIKTOK',\n  ma_http: code,\n  tai_khoan,\n} }];"
+      },
+      "id": "7a1c0001-0000-4000-8000-000000000003",
+      "name": "Kết quả",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0]
+    }
+  ],
+  "connections": {
+    "Chạy kiểm tra": { "main": [[{ "node": "Zernio · Lấy tài khoản", "type": "main", "index": 0 }]] },
+    "Zernio · Lấy tài khoản": { "main": [[{ "node": "Kết quả", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,280 @@
+{
+  "id": "AngwayLen06Mail1",
+  "name": "Luồng Len 06 · Gửi video qua mail",
+  "active": false,
+  "nodes": [
+    {
+      "id": "828abcec-02f5-47d8-b83e-ec2e200350f5",
+      "name": "Gửi lại bằng tay",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "3086a61a-3aea-4f57-ae30-08922fbf16f4",
+      "name": "Video cần gửi lại",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ],
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4417fc4b-0c93-43e9-826c-56f20637b68c",
+              "name": "job_id",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "e57caae9-df46-468f-be43-40022ecdfada",
+              "name": "to",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "notes": "Chỉ dùng khi chạy tay. job_id là tên file trong thư mục out, bỏ đuôi .mp4. to là email nhận, cách nhau bằng dấu phẩy.",
+      "notesInFlow": true
+    },
+    {
+      "id": "316057c2-98ed-43ae-b1be-b7bd4fd4cd49",
+      "name": "Nhận video từ 05",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        260,
+        200
+      ],
+      "parameters": {
+        "inputSource": "passthrough"
+      }
+    },
+    {
+      "id": "da149b5e-3a09-4b4a-a1b1-3c621e27c238",
+      "name": "Kiểm tra đầu vào",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const x = $input.first().json;\nconst job_id = String(x.job_id ?? \"\").trim();\nif (!/^creative-wool-[A-Za-z0-9_-]+$/.test(job_id)) throw new Error(\"Mã video không hợp lệ. Ví dụ: creative-wool-392-1\");\nconst list = String(x.to ?? \"\").split(/[,;\\s]+/).filter(Boolean);\nif (!list.length) throw new Error(\"Chưa có email người nhận\");\nif (list.some(e => !/^[-a-z0-9._+]+@[-a-z0-9.]+$/i.test(e))) throw new Error(\"Email người nhận không hợp lệ\");\nreturn [{ json: { job_id, to: list.join(\", \") } }];"
+      }
+    },
+    {
+      "id": "7383f59f-c2e6-4be6-bf21-e6e721e7eed6",
+      "name": "Nén video cho mail",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        780,
+        100
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"$ErrorActionPreference = 'Stop'; [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); Set-Location -LiteralPath 'D:\\AI\\remotion-video-creative'; node scripts/claude-video.mjs mail '{{ $('Kiểm tra đầu vào').first().json.job_id }}'; exit $LASTEXITCODE\"",
+        "cwd": "={{ '' }}"
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      },
+      "notes": "Bản gốc giữ nguyên. Bản gửi mail tối đa khoảng 17 MB.",
+      "notesInFlow": true
+    },
+    {
+      "id": "b6f022f8-74cc-4d74-a8ff-6d3d2c34159e",
+      "name": "Soạn mail",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const { job_id, to } = $(\"Kiểm tra đầu vào\").first().json;\nconst r = $input.first().json;\nconst lines = String(r.stdout ?? \"\").split(/\\r?\\n/).map(s => s.trim());\nconst row = lines.filter(s => s.startsWith(\"RESULT:\")).pop();\nconst error = lines.filter(s => s.startsWith(\"PHASE_ERROR:\")).pop();\nif (error || !row) throw new Error((error || \"Chưa nén được video\") + \" | \" + String(r.stderr ?? \"\").slice(-600));\nconst v = JSON.parse(Buffer.from(row.slice(7), \"base64\").toString(\"utf8\"));\nif (v.job !== job_id || v.phase !== \"mail\") throw new Error(\"Kết quả thuộc về video khác\");\nconst esc = s => String(s ?? \"\").replaceAll(\"&\", \"&amp;\").replaceAll(\"<\", \"&lt;\").replaceAll(\">\", \"&gt;\").replaceAll('\"', \"&quot;\").replaceAll(\"\\n\", \"<br>\");\nconst body = '<div style=\"background:#f2f5fa;padding:14px 6px;font:15px/1.55 Arial,sans-serif;color:#192944\"><div style=\"max-width:630px;margin:auto\">'\n  + '<div style=\"padding:18px;background:#142d52;color:white;border-radius:14px\"><b style=\"letter-spacing:2px;color:#7ce6d4\">ANGWAY</b><h2 style=\"margin:8px 0\">Video đã dựng xong</h2>Mở file đính kèm để xem. Mail này chỉ để xem, không cần trả lời.</div>'\n  + '<div style=\"background:white;border:1px solid #dde4ef;margin-top:14px;border-radius:14px;padding:16px\"><b style=\"color:#13675e;font-size:12px\">' + Math.round(v.seconds) + ' GIÂY &nbsp;·&nbsp; ' + (v.size / 1e6).toFixed(0) + ' MB</b><h2 style=\"margin:4px 0 12px;font-size:21px\">' + esc(v.title) + '</h2>'\n  + '<div style=\"font-size:14px;margin:6px 0\"><b>Thông điệp</b> &nbsp;' + esc(v.message) + '</div>'\n  + '<div style=\"background:#f1f6ff;padding:12px;margin:8px 0;border-left:3px solid #5076bd\"><b style=\"font-size:12px;color:#385b8a\">LỜI ĐỌC</b><br>' + esc(v.narration) + '</div>'\n  + '<div style=\"font-size:13px;color:#5b6b82\">File đính kèm là bản nén để gửi mail. Bản gốc nằm trên PC: out/' + esc(job_id) + '.mp4</div></div></div></div>';\nreturn [{ json: { job_id, to, title: v.title, subject: \"[ANGWAY] Video: \" + v.title, body, file: \"/D:/AI/remotion-video-creative/\" + v.video } }];"
+      }
+    },
+    {
+      "id": "4424eb50-f3cc-43d3-abbe-d4fcaf8f78c2",
+      "name": "Lấy bản nén",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1300,
+        100
+      ],
+      "parameters": {
+        "authentication": "privateKey",
+        "resource": "file",
+        "operation": "download",
+        "path": "={{ $json.file }}",
+        "binaryPropertyName": "video",
+        "options": {
+          "fileName": "={{ $json.job_id }}.mp4"
+        }
+      },
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      }
+    },
+    {
+      "id": "043776de-dfd0-46a7-b8ac-9db1e45d9cd3",
+      "name": "Gmail · Gửi video",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1560,
+        100
+      ],
+      "parameters": {
+        "sendTo": "={{ $('Soạn mail').first().json.to }}",
+        "subject": "={{ $('Soạn mail').first().json.subject }}",
+        "message": "={{ $('Soạn mail').first().json.body }}",
+        "options": {
+          "appendAttribution": false,
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "video"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l0kbeLsJuDjUvWwI",
+          "name": "ANGWAY Gmail"
+        }
+      }
+    },
+    {
+      "id": "3b856fe4-6975-450c-9e11-f4fb4c0669cd",
+      "name": "Kết quả 06",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        100
+      ],
+      "parameters": {
+        "jsCode": "const { job_id, to, title } = $(\"Soạn mail\").first().json;\nreturn [{ json: { job_id, title, mail: \"Đã gửi\", mail_to: to } }];"
+      }
+    }
+  ],
+  "connections": {
+    "Gửi lại bằng tay": {
+      "main": [
+        [
+          {
+            "node": "Video cần gửi lại",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Video cần gửi lại": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra đầu vào",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nhận video từ 05": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra đầu vào",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra đầu vào": {
+      "main": [
+        [
+          {
+            "node": "Nén video cho mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Nén video cho mail": {
+      "main": [
+        [
+          {
+            "node": "Soạn mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soạn mail": {
+      "main": [
+        [
+          {
+            "node": "Lấy bản nén",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy bản nén": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Gửi video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Gửi video": {
+      "main": [
+        [
+          {
+            "node": "Kết quả 06",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "meta": null,
+  "parentFolder": {
+    "id": "wr9UTpSvAZmkzo3y"
+  }
+}

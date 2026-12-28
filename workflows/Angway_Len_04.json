@@ -1,0 +1,617 @@
+{
+  "id": "AngwayLen04Duye1",
+  "name": "Luồng Len 04 · Duyệt Gmail",
+  "active": false,
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "name": "Nhận từ 03",
+      "id": "8f5b190c-dc60-4c25-bb50-6474b2b1fb86",
+      "position": [
+        4288,
+        960
+      ],
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows=$input.all()\nif(rows.length!==1)throw Error('Cần đúng một kết quả Return Scripts từ 03.')\nconst {scripts,errors,total,success,failed}=rows[0].json\nif(!Array.isArray(scripts)||!Array.isArray(errors)||scripts.length!==success||errors.length!==failed||success+failed!==total)throw Error('Sai cấu trúc Return Scripts.')\nif(!scripts.length)return [{json:{skip:true,errors}}]\nconst seen=new Set()\nscripts.map((s,i)=>{\nif(s.status!=='DRAFT'||s.idea_number==null||seen.has(String(s.idea_number))||!s.title||!/^creative-wool-[A-Za-z0-9_-]+$/.test(s.job_id)||!s.brief?.narration||!s.brief.beats?.length)throw Error('Bản nháp sai hoặc trùng ở vị trí '+(i+1))\nseen.add(String(s.idea_number))\nreturn {json:{errors:i===0?errors:[],skip:false,script:s,progress:(i+1)+'/'+success}}\n})\nreturn [{json:{scripts,errors,skip:false}}]"
+      },
+      "name": "Kiểm tra 03",
+      "id": "c8807ecd-865d-4fbc-a68a-009fac07cae8",
+      "position": [
+        4528,
+        880
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a2099fde-9b85-426c-be33-700eec597c18",
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Có bản nháp?",
+      "id": "e2923931-b61f-4a98-ae1c-f3e797ccdc1f",
+      "position": [
+        4752,
+        880
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "url": "https://gmail.googleapis.com/gmail/v1/users/me/profile",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {}
+      },
+      "name": "Gmail · Tài khoản",
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "e8ed079c-cb98-4244-bce8-2104e0d467a9",
+      "position": [
+        4992,
+        720
+      ],
+      "typeVersion": 4.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l0kbeLsJuDjUvWwI",
+          "name": "ANGWAY Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email=$input.first().json.emailAddress\nif(!email||!/^[-a-z0-9._+]+@[-a-z0-9.]+$/i.test(email))throw Error('Kiểm tra địa chỉ Gmail.')\nconst list=String($input.first().json.nguoi_duyet??'').split(/[,;\\s]+/).filter(Boolean)\nif(list.some(x=>!/^[-a-z0-9._+]+@[-a-z0-9.]+$/i.test(x)))throw Error('Kiểm tra email trong node Người duyệt.')\nconst to=(list.length?list:[email]).join(', ')\nconst allowed=[...new Set([email,...list].map(x=>x.toLowerCase()))]\nconst {scripts,errors}=$('Kiểm tra 03').first().json\nconst start=Date.now(),deadline=start+86400000,key='AW'+start+'X'+$execution.id\nconst esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('\"','&quot;').replaceAll('\\n','<br>')\nlet body='<div style=\"background:#f2f5fa;padding:14px 6px;font:15px/1.55 Arial,sans-serif;color:#192944\"><div style=\"max-width:630px;margin:auto\"><div style=\"padding:18px;background:#142d52;color:white;border-radius:14px\"><b style=\"letter-spacing:2px;color:#7ce6d4\">ANGWAY</b><h2 style=\"margin:8px 0\">'+scripts.length+' kịch bản chờ duyệt</h2>Chọn nút dưới từng kịch bản rồi nhấn <b>Gửi</b> từ một trong các Gmail được duyệt: '+esc([...new Set([...(list.length?list:[]),email])].join(', '))+'. Giữ nguyên tiêu đề. Bạn có thể thêm góp ý khi yêu cầu sửa.<br><small>Hạn 24 giờ · Mỗi bản nhận lựa chọn đầu tiên đã gửi.'+(errors.length?' Có '+errors.length+' ý tưởng không viết được kịch bản.':'')+'</small></div>'\nscripts.forEach((s,i)=>{\nconst num=i+1\nbody+='<div style=\"background:white;border:1px solid #dde4ef;margin-top:14px;border-radius:14px;padding:16px\"><b style=\"color:#13675e;font-size:12px\">KỊCH BẢN '+num+' &nbsp; / &nbsp; '+'KHOẢNG '+esc(s.duration_seconds)+' GIÂY &nbsp; · &nbsp; V'+esc(s.version)+'</b><h2 style=\"margin:4px 0 12px;font-size:21px\">'+esc(s.title)+'</h2>'\nfor(const warning of s.warnings||[])body+='<p style=\"color:#92400e\">'+esc(warning)+'</p>'\nconst t=s.brief\nbody+='<div style=\"background:#f1f6ff;padding:12px;margin:8px 0;border-left:3px solid #5076bd\"><b style=\"font-size:12px;color:#385b8a\">LỜI ĐỌC · '+esc(s.words)+' chữ · video dùng đúng nguyên văn</b><br>'+esc(t.narration)+'</div>'\nfor(const [label,val] of [['Thông điệp',t.core_message],['Hình ảnh',t.visual_direction],['Cảm xúc',t.emotional_arc],['Âm thanh',t.sound_direction],['Kết',t.ending]])if(val)body+='<div style=\"font-size:14px;margin:6px 0\"><b>'+label+'</b> &nbsp;'+esc(val)+'</div>'\nbody+='<div style=\"border-top:1px solid #e3e9ef;margin-top:10px;padding:10px 0\"><b style=\"color:#385b8a\">Các nhịp hình</b>'\nt.beats.forEach((x,n)=>{body+='<div style=\"font-size:14px;margin:6px 0\"><b>'+(n+1)+'. “'+esc(x.spoken_cue)+'…”</b><br>'+esc([x.place,x.people,x.action].filter(Boolean).join(' · '))+'</div>'})\nbody+='</div>'\nbody+='<table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\"><tr>'\nfor(const [act,label,color,bg,width] of [['DUYET','Duyệt','#ffffff','#067560',28],['SUA','Yêu cầu sửa','#884100','#ffedcc',44],['LOAI','Loại','#ab263c','#ffe9ec',28]]){\nconst subject=key+' KB'+num+' '+act\nconst href='mailto:'+email.replaceAll('+','%2B')+'?subject='+encodeURIComponent(subject)+'&amp;body='+encodeURIComponent(act==='SUA'?'Góp ý: ':label+' kịch bản '+num+'.')\nbody+='<td width=\"'+width+'%\" style=\"padding:3px\"><a href=\"'+href+'\" style=\"display:block;padding:13px 0;font:bold 14px Arial;text-align:center;border-radius:9px;background:'+bg+';color:'+color+';text-decoration:none\">'+label+'</a></td>'\n}\nbody+='</tr></table></div>'\n})\nbody+='</div></div>'\nif(Buffer.byteLength(body)>96000)throw Error('Email dài quá 96 KB. Chia nhỏ đợt duyệt.')\nreturn [{json:{to,allowed,email,body,scripts,errors,start,deadline,key}}]"
+      },
+      "name": "Soạn email",
+      "type": "n8n-nodes-base.code",
+      "id": "df54a836-c0f4-46b8-a7c4-767a3cedf6be",
+      "position": [
+        5216,
+        720
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.to }}",
+        "subject": "=[ANGWAY #{{ $execution.id }}] Duyệt {{ $json.scripts.length }} kịch bản",
+        "message": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "name": "Gmail · Gửi cho mình",
+      "type": "n8n-nodes-base.gmail",
+      "id": "203965c1-6b14-4828-a85f-1fd07bb256d9",
+      "position": [
+        5456,
+        720
+      ],
+      "typeVersion": 2.1,
+      "webhookId": "e75504b2-8d65-4e50-a695-c825e24ab14c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l0kbeLsJuDjUvWwI",
+          "name": "ANGWAY Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 2,
+        "unit": "minutes"
+      },
+      "name": "Chờ 2 phút",
+      "type": "n8n-nodes-base.wait",
+      "id": "b489d304-4e9b-4309-918b-23362e1d567b",
+      "position": [
+        5696,
+        720
+      ],
+      "typeVersion": 1.1,
+      "webhookId": "86c5710c-8089-416f-b2f1-639275e625a8"
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages?includeSpamTrash=true&maxResults=500&q=subject%3A{{ $('Soạn email').first().json.key }}",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {}
+      },
+      "name": "Gmail · Tìm lựa chọn",
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "d285cd53-be3b-494e-943a-58eb09780d21",
+      "position": [
+        5936,
+        720
+      ],
+      "typeVersion": 4.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l0kbeLsJuDjUvWwI",
+          "name": "ANGWAY Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const box=$input.first().json\nif(box.nextPageToken)throw Error('Quá nhiều thư phản hồi.')\nreturn (box.messages?.length?box.messages:[{id:$('Gmail · Gửi cho mình').first().json.id}]).map(m=>({json:{id:m.id}}))"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "id": "22f77a71-f483-4911-a928-409259206414",
+      "position": [
+        6160,
+        720
+      ],
+      "name": "Danh sách thư"
+    },
+    {
+      "parameters": {
+        "url": "=https://gmail.googleapis.com/gmail/v1/users/me/messages/{{ $json.id }}?format=full",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "gmailOAuth2",
+        "options": {}
+      },
+      "name": "Gmail · Đọc lựa chọn",
+      "type": "n8n-nodes-base.httpRequest",
+      "id": "cf6083ba-fa26-461f-b3c8-d6b97d885c74",
+      "position": [
+        6384,
+        720
+      ],
+      "typeVersion": 4.2,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "l0kbeLsJuDjUvWwI",
+          "name": "ANGWAY Gmail"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch=$('Soạn email').first().json,answers=new Map()\nfunction plain(p){\n if(p.filename)return ''\n if(p.mimeType==='text/plain'&&p.body?.data)return Buffer.from(p.body.data,'base64url').toString('utf8')\n if(p.mimeType?.startsWith('multipart/'))for(const part of p.parts||[]){const t=plain(part);if(t)return t}\n return ''\n}\nfor(const m of $input.all().map(x=>x.json).sort((a,b)=>a.internalDate-b.internalDate)){\n if(m.labelIds?.some(x=>['DRAFT','TRASH'].includes(x))||!(+m.internalDate<=batch.deadline&&+m.internalDate>=batch.start-60000))continue\n const header=name=>m.payload.headers.find(h=>h.name.toLowerCase()===name)?.value||''\n const address=name=>{const v=header(name);return (v.match(/<([^<>]+)>\\s*$/)?.[1]||v).trim().toLowerCase()}\n if(!batch.allowed.includes(address('from'))||address('to')!==batch.email.toLowerCase())continue\n const match=header('subject').trim().match(/^(AW\\w+) KB(\\d+) (DUYET|SUA|LOAI)$/)\n if(!match||match[1]!==batch.key)continue\n const idx=Number(match[2])-1\n if(!batch.scripts[idx]||answers.has(idx))continue\n const status={DUYET:'APPROVED',SUA:'REVISION_REQUESTED',LOAI:'REJECTED'}[match[3]]\n const feedback=match[3]==='SUA'?plain(m.payload).split(/\\r?\\n-- ?\\r?\\n/)[0].replace(/^\\s*Góp ý\\s*:\\s*/i,'').trim():''\n answers.set(idx,{...batch.scripts[idx],feedback,status,reviewed_at:new Date(+m.internalDate).toISOString(),message_id:m.id,reviewed_by:address('from')})\n}\nconst rows=[...answers.values()],pending=batch.scripts.filter((_,i)=>!answers.has(i))\nreturn [{json:{skip:pending.length>0&&Date.now()<batch.deadline,reviewed:rows.length,approved:rows.filter(s=>s.status==='APPROVED'),revision_requested:rows.filter(s=>s.status==='REVISION_REQUESTED'),rejected:rows.filter(s=>s.status==='REJECTED'),pending,errors:batch.errors}}]"
+      },
+      "name": "Đọc quyết định",
+      "type": "n8n-nodes-base.code",
+      "id": "5fc5dc19-d8fb-4d85-98b7-2dc017be993c",
+      "position": [
+        6624,
+        720
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "a2099fde-9b85-426c-be33-700eec597c18",
+              "leftValue": "={{ $json.skip }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "Đủ phản hồi hoặc hết hạn?",
+      "type": "n8n-nodes-base.if",
+      "id": "888a2c27-15a5-40bc-ac14-15a9cbc97f40",
+      "position": [
+        6864,
+        720
+      ],
+      "typeVersion": 2.2
+    },
+    {
+      "parameters": {
+        "jsCode": "const {skip,...result}=$input.first().json\nreturn [{json:{reviewed:0,approved:[],revision_requested:[],rejected:[],pending:[],...result}}]"
+      },
+      "name": "Kết quả duyệt",
+      "type": "n8n-nodes-base.code",
+      "id": "437a36ce-0a38-47b1-923b-92c67b8b33ba",
+      "position": [
+        7104,
+        544
+      ],
+      "typeVersion": 2
+    },
+    {
+      "parameters": {
+        "jsCode": "// Người nhận mail kịch bản cũng nhận video (node Người duyệt).\nconst mail_to = $(\"Soạn email\").first().json.to;\nreturn $input.first().json.approved.map(s => ({ json: { ...s, mail_to } }));"
+      },
+      "id": "3068656e-e3b8-4c43-8021-ad0ddd72bbf7",
+      "name": "Lấy bản đã duyệt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7360,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "AngwayLen05Vide1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/AngwayLen05Vide1",
+          "cachedResultName": "Luồng Len 05 · Remotion Len từng video"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "id": "bb691321-f7e5-4d92-a361-847ece12f87c",
+      "name": "Gọi 05 · từng video",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        7616,
+        432
+      ],
+      "notesInFlow": true,
+      "onError": "continueRegularOutput",
+      "notes": "Xong video này mới sang video kế tiếp. Một video lỗi không chặn các video còn lại."
+    },
+    {
+      "parameters": {
+        "jsCode": "const rows = $input.all().map(x => x.json);\nconst videos = rows.filter(r => r.video_path);\nconst errors = rows.filter(r => r.error).map(r => String(r.error?.message ?? r.error));\nif (!videos.length) throw new Error(\"Không dựng được video nào: \" + errors.join(\" ; \").slice(0, 1500));\nreturn [{ json: { success: videos.length, failed: errors.length, videos, errors } }];"
+      },
+      "id": "f1bcf5f8-0788-4a61-a94d-69137a5efac1",
+      "name": "Kết quả video",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7888,
+        432
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const revisions = $input.first().json.revision_requested;\nreturn revisions.length ? [{ json: { revisions } }] : [];"
+      },
+      "id": "1416be1a-8bb5-484c-a495-c33a1560f8bb",
+      "name": "Lấy bản cần sửa",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        7360,
+        672
+      ]
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "AngwayLen03Kich1",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/AngwayLen03Kich1",
+          "cachedResultName": "Luồng Len 03 · Kịch bản (Claude)"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {
+          "waitForSubWorkflow": false
+        }
+      },
+      "id": "c6d41689-83bb-4b43-abd9-0fcf49cde364",
+      "name": "Gọi lại 03 để sửa",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        7616,
+        672
+      ],
+      "notesInFlow": true,
+      "notes": "Chạy sau khi các video đã duyệt dựng xong, để không dựng hai video cùng lúc."
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "9a1b91a3-da83-49c2-9a54-6be62e6efc00",
+              "name": "nguoi_duyet",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "b88f1a43-f176-4686-a0e1-2f9eb9605da1",
+      "name": "Người duyệt",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        5104,
+        896
+      ],
+      "notesInFlow": true,
+      "notes": "Email nhận mail và được duyệt, cách nhau bằng dấu phẩy. Để trống thì gửi cho Gmail của n8n."
+    }
+  ],
+  "connections": {
+    "Nhận từ 03": {
+      "main": [
+        [
+          {
+            "node": "Kiểm tra 03",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kiểm tra 03": {
+      "main": [
+        [
+          {
+            "node": "Có bản nháp?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Có bản nháp?": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Tài khoản",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Kết quả duyệt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Tài khoản": {
+      "main": [
+        [
+          {
+            "node": "Người duyệt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Soạn email": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Gửi cho mình",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Gửi cho mình": {
+      "main": [
+        [
+          {
+            "node": "Chờ 2 phút",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chờ 2 phút": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Tìm lựa chọn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc quyết định": {
+      "main": [
+        [
+          {
+            "node": "Đủ phản hồi hoặc hết hạn?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đủ phản hồi hoặc hết hạn?": {
+      "main": [
+        [
+          {
+            "node": "Kết quả duyệt",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Chờ 2 phút",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Tìm lựa chọn": {
+      "main": [
+        [
+          {
+            "node": "Danh sách thư",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Danh sách thư": {
+      "main": [
+        [
+          {
+            "node": "Gmail · Đọc lựa chọn",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gmail · Đọc lựa chọn": {
+      "main": [
+        [
+          {
+            "node": "Đọc quyết định",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kết quả duyệt": {
+      "main": [
+        [
+          {
+            "node": "Lấy bản đã duyệt",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Lấy bản cần sửa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy bản đã duyệt": {
+      "main": [
+        [
+          {
+            "node": "Gọi 05 · từng video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gọi 05 · từng video": {
+      "main": [
+        [
+          {
+            "node": "Kết quả video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lấy bản cần sửa": {
+      "main": [
+        [
+          {
+            "node": "Gọi lại 03 để sửa",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Người duyệt": {
+      "main": [
+        [
+          {
+            "node": "Soạn email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "pinData": {},
+  "meta": null,
+  "parentFolder": {
+    "id": "wr9UTpSvAZmkzo3y"
+  }
+}

@@ -30,7 +30,7 @@ const read = (file) =>
 const save = (file, value) =>
   writeFileSync(file, JSON.stringify(value, null, 2));
 
-const codexScript = () =>
+export const codexScript = () =>
   [
     process.env.CODEX_JS,
     join(
