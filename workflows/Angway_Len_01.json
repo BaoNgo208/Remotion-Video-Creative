@@ -65,20 +65,20 @@
     },
     {
       "parameters": {
-        "jsCode": " const input=$input.all();\n if(input.length!==1) throw new Error('Mỗi lần gọi cần đúng 1 item. Với nhiều item, chọn Run once for each item ở workflow cha.');\n const task=String(input[0].json.task??'').trim();\n const common=['ANGWAY.md','rules/content.md','rules/knowledge.md'];\n const script=['rules/storytelling.md','rules/script.md'];\n const tasks={'generate-ideas':[],'generate-script':script};\n if(!Object.prototype.hasOwnProperty.call(tasks,task)) throw new Error('Giá trị task hợp lệ gồm '+Object.keys(tasks).join(', '));\n // Kịch bản: prompt của 03 đã đủ hướng dẫn, nên không gửi prompts/generate-script.md\n // và các mục chỉ dùng để tìm ý tưởng hoặc viết lời đăng. File gốc vẫn giữ nguyên.\n const prompts={'generate-ideas':['prompts/generate-ideas.md'],'generate-script':[]}[task];\n const skip=task==='generate-script'?{'rules/content.md':['Tìm và chọn ý tưởng','Lời đăng theo kênh','Xu hướng','Tránh trùng lặp']}:{};\n return [{json:{request:input[0].json,task,paths:[...common,...tasks[task],...prompts],required:['ANGWAY.md',...prompts],skip}}];"
+        "jsCode": " const input=$input.all();\n if(input.length!==1) throw new Error('Mỗi lần gọi cần đúng 1 item. Với nhiều item, chọn Run once for each item ở workflow cha.');\n const task=String(input[0].json.task??'').trim();\n // Luồng Len chỉ làm kênh Đời sống. Nội dung kênh nằm trong file Word, node sau đọc.\n // Tài liệu chung dưới đây giữ nguyên cho các kênh khác.\n const common=['ANGWAY.md','rules/content.md','rules/knowledge.md'];\n const script=['rules/storytelling.md','rules/script.md'];\n const tasks={'generate-ideas':[],'generate-script':script};\n if(!Object.prototype.hasOwnProperty.call(tasks,task)) throw new Error('Giá trị task hợp lệ gồm '+Object.keys(tasks).join(', '));\n // Prompt của 02 và 03 đã đủ hướng dẫn, nên không gửi hai file trong prompts/\n // và các mục chỉ dùng để tìm ý tưởng hoặc viết lời đăng. File gốc vẫn giữ nguyên.\n const skip={\n  'ANGWAY.md':['Bản sắc','Chọn góc kể'],\n  'rules/content.md':['Chiến lược','Trụ cột',...(task==='generate-script'?['Tìm và chọn ý tưởng','Lời đăng theo kênh','Xu hướng','Tránh trùng lặp']:[])],\n  'rules/knowledge.md':['Ba trụ cột'],\n  'rules/storytelling.md':['Theo trụ cột']\n };\n return [{json:{request:input[0].json,task,paths:[...common,...tasks[task]],required:['ANGWAY.md'],skip}}];"
       },
       "id": "7b5af9de-c9c9-4d80-b449-9c1d19ca2470",
       "name": "Select Context",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1408,
+        1360,
         544
       ]
     },
     {
       "parameters": {
-        "jsCode": " const {task,paths,required,skip}=$('Select Context').first().json;\n const {files,total}=$input.first().json;\n const index=new Map(files.map(f=>[f.path,f.content.trim()]));\n const missing=paths.filter(p=>!index.has(p));\n const empty=paths.filter(p=>index.has(p)&&!index.get(p));\n const invalid=required.filter(p=>!index.get(p));\n if(invalid.length) throw new Error('File bắt buộc bị thiếu hoặc trống — '+invalid.join(', '));\n const selectedFiles=paths.filter(p=>index.get(p));\n // Bỏ các mục \"## ...\" có tên trong skip, giữ mọi phần khác.\n const trim=p=>index.get(p).split(/\\r?\\n(?=## )/).filter(s=>!(skip[p]??[]).includes(s.split(/\\r?\\n/)[0].replace(/^## /,'').trim())).join('\\n').trim();\n const context=selectedFiles.map(p=>'## '+p+'\\n\\n'+trim(p)).join('\\n\\n---\\n\\n');\n const request={...$('Select Context').first().json.request};\n return [{json:{...request,task,selectedFiles,missing,empty,totalRead:total,contextLength:context.length,context}}];"
+        "jsCode": " const {task,paths,required,skip}=$('Select Context').first().json;\n // Bản Word mới nhất, đọc ngay trong lượt chạy này.\n const word=$('Đọc file Word Đời sống').first().json;\n const lines=String(word.stdout??'').split(/\\r?\\n/).map(s=>s.trim());\n const row=lines.filter(s=>s.startsWith('RESULT:')).pop();\n const problem=lines.filter(s=>s.startsWith('PHASE_ERROR:')).pop();\n if(problem||!row) throw new Error((problem||'Chưa đọc được file Word Đời sống')+' | '+String(word.error?.message??word.error??word.stderr??'').slice(-600));\n const channel=JSON.parse(Buffer.from(row.slice(7),'base64').toString('utf8'));\n if(channel.task!==task||!channel.text?.trim()) throw new Error('Nội dung file Word không đúng với bước '+task);\n const {files,total}=$input.first().json;\n const index=new Map(files.map(f=>[f.path,f.content.trim()]));\n const missing=paths.filter(p=>!index.has(p));\n const empty=paths.filter(p=>index.has(p)&&!index.get(p));\n const invalid=required.filter(p=>!index.get(p));\n if(invalid.length) throw new Error('File bắt buộc bị thiếu hoặc trống — '+invalid.join(', '));\n const selectedFiles=paths.filter(p=>index.get(p));\n // Bỏ các mục \"## ...\" có tên trong skip, giữ mọi phần khác.\n // Bỏ các gạch đầu dòng và dòng bảng nói về hai trụ cột kia.\n const other=/^\\s*[-|].*(Định hướng|Thiện nguyện|INSPIRATION|CHARITY|[Bb]a trụ cột|Cả ba)/;\n const clean=s=>s.split(/\\r?\\n/).filter(l=>!other.test(l)).join('\\n');\n const trim=p=>clean(index.get(p).split(/\\r?\\n(?=## )/).filter(s=>!(skip[p]??[]).includes(s.split(/\\r?\\n/)[0].replace(/^## /,'').trim())).join('\\n')).trim();\n const context=['## Kênh Đời sống\\n\\nPhần quan trọng nhất. Tài liệu nào phía sau khác với phần này thì làm theo phần này.\\n\\n'+channel.text,...selectedFiles.map(p=>'## '+p+'\\n\\n'+trim(p))].join('\\n\\n---\\n\\n');\n const request={...$('Select Context').first().json.request};\n return [{json:{...request,task,selectedFiles,missing,empty,totalRead:total,contextLength:context.length,context}}];"
       },
       "id": "71742af8-0692-4e3a-8f61-1486f2c6090e",
       "name": "Return Context",
@@ -99,7 +99,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1,
       "position": [
-        1664,
+        1776,
         544
       ],
       "alwaysOutputData": true
@@ -113,7 +113,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1920,
+        1984,
         544
       ]
     },
@@ -127,6 +127,28 @@
       ],
       "id": "30e9064b-8ef2-4e06-8360-a8592c0a24ee",
       "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "authentication": "privateKey",
+        "command": "=powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command \"$ErrorActionPreference = 'Stop'; [Console]::OutputEncoding = [System.Text.UTF8Encoding]::new($false); Set-Location -LiteralPath 'D:\\AI\\remotion-video-creative'; node scripts/angway-doc.mjs '{{ $json.task }}'; exit $LASTEXITCODE\"",
+        "cwd": "={{ '' }}"
+      },
+      "id": "c1d5a0e2-6b1f-4c55-9f0e-3a7d1e5b9c42",
+      "name": "Đọc file Word Đời sống",
+      "type": "n8n-nodes-base.ssh",
+      "typeVersion": 1,
+      "position": [
+        1568,
+        544
+      ],
+      "credentials": {
+        "sshPrivateKey": {
+          "id": "5fecNwjox3g8QzFO",
+          "name": "SSH Private Key account"
+        }
+      },
+      "onError": "continueRegularOutput"
     }
   ],
   "connections": {
@@ -156,7 +178,7 @@
       "main": [
         [
           {
-            "node": "Đọc các file Markdown1",
+            "node": "Đọc file Word Đời sống",
             "type": "main",
             "index": 0
           }
@@ -190,6 +212,17 @@
         [
           {
             "node": "Task Configuration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Đọc file Word Đời sống": {
+      "main": [
+        [
+          {
+            "node": "Đọc các file Markdown1",
             "type": "main",
             "index": 0
           }
